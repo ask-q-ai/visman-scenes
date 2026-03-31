@@ -1,0 +1,279 @@
+---
+type: visualization
+viewport:
+  fit: cover
+background:
+  skydome: true
+  builtInTexture: stars
+  skydomeRadius: 1200
+atmosphere:
+  preset: night
+  fogColor: "#0C1224"
+  fogNear: 70
+  fogFar: 520
+  density: 0.0028
+  exposure: 0.84
+camera:
+  position:
+    x: 0
+    y: 2
+    z: 34
+  lookAt:
+    x: 0
+    y: 0
+    z: 0
+  fov: 58
+  enableControls: true
+  minDistance: 8
+  maxDistance: 180
+lights:
+- type: ambient
+  color: 16777215
+  intensity: 0.85
+- type: directional
+  color: 16777215
+  intensity: 1.6
+  position:
+    x: 24
+    y: 18
+    z: 30
+- type: directional
+  color: 8956671
+  intensity: 0.6
+  position:
+    x: -30
+    y: -12
+    z: -22
+threeJsLayer:
+- id: q-ring-instanced
+  context: threejs
+  type: sphere
+  size:
+    radius: 1.0
+  material:
+    color: "#F6F8FF"
+    usePbr: true
+    roughness: 0.78
+    metalness: 0.06
+    mapTextureUrl: moon
+  instanceGroup:
+    seed: 7331
+    instances:
+    - position:
+        x: 0.0
+        y: 11.5
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: 5.7
+        y: 10.0
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: 9.9
+        y: 5.8
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: 11.4
+        y: 0.0
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: 9.9
+        y: -5.8
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: 5.7
+        y: -10.0
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: 0.0
+        y: -11.5
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: -5.7
+        y: -10.0
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: -9.9
+        y: -5.8
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: -11.4
+        y: 0.0
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: -9.9
+        y: 5.8
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: -5.7
+        y: 10.0
+        z: 0.0
+      scale:
+        x: 2.25
+        y: 2.25
+        z: 2.25
+      color: "#f6f8ff"
+    - position:
+        x: 7.6
+        y: -7.6
+        z: 0.4
+      scale:
+        x: 1.9
+        y: 1.9
+        z: 1.9
+      color: "#f7fbff"
+    - position:
+        x: 10.1
+        y: -10.1
+        z: 0.8
+      scale:
+        x: 1.5
+        y: 1.5
+        z: 1.5
+      color: "#f7fbff"
+    - position:
+        x: 12.0
+        y: -12.0
+        z: 1.1
+      scale:
+        x: 1.2
+        y: 1.2
+        z: 1.2
+      color: "#f7fbff"
+    variation:
+      positionJitter:
+        x: 0.02
+        y: 0.02
+        z: 0.02
+      rotationJitter:
+        x: 0.01
+        y: 0.01
+        z: 0.01
+      scaleJitter:
+        x: 0.01
+        y: 0.01
+        z: 0.01
+- id: q-core
+  context: threejs
+  type: sphere
+  position:
+    x: 0
+    y: 0
+    z: -1.3
+  size:
+    radius: 2.0
+  material:
+    color: "#7ECBFF"
+    usePbr: true
+    roughness: 0.7
+    metalness: 0.1
+    mapTextureUrl: earth
+- id: asteroid-{row}-{col}
+  repeat:
+    rows: 2
+    cols: 5
+  context: threejs
+  type: sphere
+  position:
+    x: "{{ -55 + (col * 24) }}"
+    y: "{{ -7 + (row * 7) }}"
+    z: "{{ -85 + (row * 18) + (col * 7) }}"
+  size:
+    radius: "{{ 0.55 + (row * 0.35) }}"
+  material:
+    color: "{{ row == 0 ? '#8f8f92' : row == 1 ? '#757578' : '#5f5f63' }}"
+    usePbr: true
+    roughness: 0.88
+    metalness: 0.08
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: "{{ 8 + (col * 1.4) }}"
+    vy: "{{ (row - 1) * 0.7 }}"
+    vz: "{{ 20 + (row * 6) }}"
+    wrapEdges: true
+    bounds:
+      minX: -70
+      maxX: 70
+      minY: -35
+      maxY: 35
+  callbacks:
+    onInterval:
+      seconds: "{{ 0.9 + (row * 0.2) }}"
+      action: spin
+  actions:
+    spin:
+      transform:
+        rotate:
+          x: "{{ 0.01 + (row * 0.01) }}"
+          y: "{{ 0.02 + (col * 0.005) }}"
+          z: "{{ 0.006 + (row * 0.004) }}"
+domLayer:
+- id: mother-home-title
+  context: dom
+  type: div
+  position:
+    x: 24
+    y: 24
+  properties:
+    text: MOTHER
+  style:
+    color: "#f5f8ff"
+    fontSize: 34
+    fontWeight: '700'
+    fontFamily: monospace
+    textShadow: 0 0 14px rgba(138,190,255,0.8)

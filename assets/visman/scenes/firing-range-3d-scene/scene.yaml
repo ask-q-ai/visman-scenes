@@ -1,0 +1,166 @@
+---
+camera:
+  position:
+    x: 0
+    y: 5
+    z: 20
+  lookAt:
+    x: 0
+    y: 4
+    z: -10
+  fov: 60
+  enableControls: false
+background:
+  color: "#87CEEB"
+atmosphere:
+  preset: day
+  fogColor: "#B8D7F2"
+  fogNear: 55
+  fogFar: 260
+  exposure: 1.0
+lights:
+- type: ambient
+  color: "#FFFFFF"
+  intensity: 0.5
+- type: directional
+  color: "#FFFFFF"
+  intensity: 1.2
+  position:
+    x: 14
+    y: 24
+    z: 10
+threeJsLayer:
+- id: ground
+  context: threejs
+  type: box
+  position:
+    x: 0
+    y: -0.5
+    z: 0
+  size:
+    width: 100
+    height: 1
+    depth: 100
+  material:
+    color: "#4CAF50"
+    usePbr: true
+    roughness: 0.9
+    metalness: 0.05
+- id: cannon
+  context: threejs
+  type: box
+  position:
+    x: 0
+    y: 0.5
+    z: 8
+  size:
+    width: 1.2
+    height: 0.8
+    depth: 2.4
+  material:
+    color: "#333333"
+    usePbr: true
+    roughness: 0.32
+    metalness: 0.74
+  physics:
+    kinematic: true
+    bodyType: kinematic
+  actions:
+    aim_left:
+      transform:
+        rotate:
+          y: 0.05
+    aim_right:
+      transform:
+        rotate:
+          y: -0.05
+    aim_up:
+      transform:
+        rotate:
+          x: 0.05
+    aim_down:
+      transform:
+        rotate:
+          x: -0.05
+    fire:
+      spawn:
+        template:
+          context: threejs
+          type: sphere
+          size:
+            radius: 0.25
+          style:
+            color: "#FFD54F"
+          physics:
+            kinematic: true
+            bodyType: dynamic
+            ay: -5.0
+            destroyOutOfBounds: true
+            bounds:
+              minX: -50
+              maxX: 50
+              minY: -1
+              maxY: 50
+          collision:
+            collidable: true
+            collisionGroups:
+            - bullets
+            collidesWith:
+            - targets
+            onCollision: destroy_self
+          actions:
+            destroy_self:
+              destroy: true
+        speed: 35
+        velocityRelativeToRotation: true
+        offset:
+          z: -1.5
+        offsetFrom: center
+  callbacks:
+    onKeyHeld:
+      ArrowLeft: aim_left
+      ArrowRight: aim_right
+      ArrowUp: aim_up
+      ArrowDown: aim_down
+    onKeyDown:
+      " ": fire
+- id: target-{row}-{col}
+  repeat:
+    rows: 3
+    cols: 5
+  context: threejs
+  type: box
+  position:
+    x: "{{ -6 + col * 3 }}"
+    y: "{{ 6 + row * 2 }}"
+    z: -30
+  size:
+    width: 1.5
+    height: 1.5
+    depth: 0.3
+  material:
+    color: "{{ row == 0 ? '#F44336' : row == 1 ? '#FF9800' : '#FFC107' }}"
+    usePbr: true
+    roughness: 0.58
+    metalness: 0.28
+  collision:
+    collidable: true
+    collisionGroups:
+    - targets
+    onCollision: destroy_self
+  actions:
+    destroy_self:
+      destroy: true
+domLayer:
+- id: instructions
+  context: dom
+  type: div
+  position:
+    x: 180
+    y: 330
+  properties:
+    text: ARROWS to aim (Yaw/Pitch) | SPACE to fire
+  style:
+    color: "#888888"
+    fontSize: 14
+    fontFamily: monospace

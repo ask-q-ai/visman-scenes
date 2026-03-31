@@ -1,0 +1,16 @@
+{
+  "id": "sketchy-stickman-scene",
+  "name": "Sketchy Stickman Scene",
+  "description": "Exported from embedded Flutter VisMan demo scene \"sketchy-stickman-scene\".",
+  "tags": [
+    "scene",
+    "sketchy",
+    "stickman"
+  ],
+  "source": "flutter-embedded-demo",
+  "generatedAt": "2026-02-23T08:11:45.557246Z",
+  "sceneFile": "scene.yaml",
+  "objectCount": 1,
+  "hasPhysics": false,
+  "has3D": false
+}

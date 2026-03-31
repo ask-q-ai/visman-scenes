@@ -1,0 +1,219 @@
+---
+name: Pinball
+objects:
+- id: ball
+  type: circle
+  position:
+    x: 600
+    y: 300
+  size:
+    radius: 8
+  style:
+    fillStyle: "#CCCCCC"
+    strokeStyle: "#FFFFFF"
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: 0
+    vy: -100
+    ay: 500
+    bounce: 0.6
+    friction: 0.1
+    bounded: true
+  collision:
+    collisionGroups:
+    - ball
+    collidesWith:
+    - bumpers
+    - flippers
+    - walls
+    - spinner
+- id: bumper-{index}
+  repeat:
+    count: 3
+  type: polygon
+  position:
+    x: "{{ 200 + index * 120 }}"
+    y: 150
+  properties:
+    sides: 8
+    radius: 30
+  style:
+    fillStyle: "#FF00FF"
+    strokeStyle: "#FFFFFF"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    bodyType: static
+    bounce: 1.5
+  collision:
+    collisionGroups:
+    - bumpers
+    collidesWith:
+    - ball
+    stateMutations:
+    - path: vm.score
+      operation: increment
+      value: 100
+- id: spinner
+  type: polygon
+  position:
+    x: 320
+    y: 80
+  properties:
+    sides: 4
+    radius: 40
+  style:
+    fillStyle: "#FFFF00"
+    strokeStyle: "#FF8800"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    bodyType: kinematic
+    angularVelocity: 2.0
+    fixedRotation: false
+    bounce: 0.8
+  collision:
+    collisionGroups:
+    - spinner
+    collidesWith:
+    - ball
+    stateMutations:
+    - path: vm.score
+      operation: increment
+      value: 10
+- id: flipper-left
+  type: rectangle
+  position:
+    x: 200
+    y: 320
+  size:
+    width: 80
+    height: 15
+  rotation:
+    z: 0.5
+  style:
+    fillStyle: "#FF0000"
+    strokeStyle: "#880000"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    bodyType: kinematic
+    bounce: 1.2
+  callbacks:
+    onKeyDown:
+      ArrowLeft: flip_up
+    onKeyUp:
+      ArrowLeft: flip_down
+  actions:
+    flip_up:
+      transform:
+        rotation:
+          z: -0.5
+    flip_down:
+      transform:
+        rotation:
+          z: 0.5
+  collision:
+    collisionGroups:
+    - flippers
+    collidesWith:
+    - ball
+- id: flipper-right
+  type: rectangle
+  position:
+    x: 360
+    y: 320
+  size:
+    width: 80
+    height: 15
+  rotation:
+    z: -0.5
+  style:
+    fillStyle: "#FF0000"
+    strokeStyle: "#880000"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    bodyType: kinematic
+    bounce: 1.2
+  callbacks:
+    onKeyDown:
+      ArrowRight: flip_up
+    onKeyUp:
+      ArrowRight: flip_down
+  actions:
+    flip_up:
+      transform:
+        rotation:
+          z: 0.5
+    flip_down:
+      transform:
+        rotation:
+          z: -0.5
+  collision:
+    collisionGroups:
+    - flippers
+    collidesWith:
+    - ball
+- id: score
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 10
+  properties:
+    text: 'SCORE: {{ @vm.score }}'
+  style:
+    color: "#FFFFFF"
+    fontSize: 24
+    fontWeight: bold
+- id: restart-btn
+  context: dom
+  type: div
+  position:
+    x: 250
+    y: 180
+  size:
+    width: 140
+    height: 40
+  properties:
+    text: RESTART
+  showWhen:
+    "@vm.ballLost": true
+  style:
+    fillStyle: "#4CAF50"
+    color: "#FFFFFF"
+    fontSize: 20
+    fontWeight: bold
+  callbacks:
+    onClick: restart_game
+  actions:
+    restart_game:
+      restart: true
+- id: drain
+  type: rectangle
+  position:
+    x: 0
+    y: 350
+  size:
+    width: 640
+    height: 10
+  style:
+    fillStyle: transparent
+    strokeStyle: transparent
+    lineWidth: 0
+  collision:
+    collisionGroups:
+    - walls
+    collidesWith:
+    - ball
+    trigger: true
+    stateMutations:
+    - path: vm.ballLost
+      operation: set
+      value: true
+initial_vm_state:
+  score: 0
+  ballLost: false

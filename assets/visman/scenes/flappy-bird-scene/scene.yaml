@@ -1,0 +1,690 @@
+---
+initial_vm_state:
+  score: 0
+  gameOver: false
+pulse:
+  bpm: 30
+canvasLayer:
+- id: bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 640
+    height: 360
+  style:
+    fillStyle: "#70C5CE"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: ceiling
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: -10
+  size:
+    width: 640
+    height: 10
+  visible: false
+  physics:
+    bodyType: static
+  collision:
+    collisionGroups:
+    - pipes
+- id: floor
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 350
+  size:
+    width: 640
+    height: 10
+  style:
+    fillStyle: "#DED895"
+    strokeStyle: "#73BF2E"
+    lineWidth: 2
+  physics:
+    bodyType: static
+  collision:
+    collisionGroups:
+    - pipes
+- id: bird
+  context: canvas
+  type: polygon
+  position:
+    x: 100
+    y: 170
+  size:
+    width: 40
+    height: 28
+  properties:
+    points:
+    - x: 0
+      y: 14
+    - x: 5
+      y: 6
+    - x: 10
+      y: 6
+    - x: 14
+      y: -4
+    - x: 18
+      y: 6
+    - x: 24
+      y: 2
+    - x: 28
+      y: 4
+    - x: 30
+      y: 8
+    - x: 28
+      y: 10
+    - x: 32
+      y: 10
+    - x: 40
+      y: 14
+    - x: 32
+      y: 18
+    - x: 26
+      y: 24
+    - x: 14
+      y: 28
+    - x: 5
+      y: 22
+  style:
+    fillStyle: "#F7D308"
+    strokeStyle: "#222222"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    ay: 750
+    fixedRotation: true
+  collision:
+    collisionGroups:
+    - bird
+    collidesWith:
+    - pipes
+    onCollision: die
+  callbacks:
+    onKeyDown:
+      Space: flap
+      ArrowUp: flap
+    onClick: flap
+  actions:
+    flap:
+      physics:
+        vy: -280
+    die:
+      stateMutations:
+      - path: vm.gameOver
+        operation: set
+        value: true
+      sequence:
+      - stop_world
+      - hide_bird
+    stop_world:
+      target: bird
+      physics:
+        ay: 0
+        vy: 0
+        vx: 0
+    hide_bird:
+      transform:
+        translate:
+          y: 1000
+- id: bird-eye
+  context: canvas
+  type: circle
+  position:
+    x: 129
+    y: 177
+  size:
+    radius: 2
+  style:
+    fillStyle: "#000000"
+    strokeStyle: "#000000"
+    lineWidth: 1
+- id: spawner
+  context: canvas
+  type: circle
+  visible: false
+  position:
+    x: 640
+    y: 0
+  callbacks:
+    onBeat: spawn_pipes
+  actions:
+    spawn_pipes:
+      randomPick:
+      - spawn_low
+      - spawn_mid_low
+      - spawn_mid
+      - spawn_mid_high
+      - spawn_high
+    spawn_low:
+      sequence:
+      - s_top_80
+      - s_bot_200
+      - s_score_low
+    spawn_mid_low:
+      sequence:
+      - s_top_110
+      - s_bot_230
+      - s_score_mid_low
+    spawn_mid:
+      sequence:
+      - s_top_140
+      - s_bot_260
+      - s_score_mid
+    spawn_mid_high:
+      sequence:
+      - s_top_170
+      - s_bot_290
+      - s_score_mid_high
+    spawn_high:
+      sequence:
+      - s_top_200
+      - s_bot_320
+      - s_score_high
+    s_top_80:
+      spawn:
+        offset:
+          y: 0.0
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 50
+            height: 80.0
+          style:
+            fillStyle: "#73BF2E"
+            strokeStyle: "#000000"
+            lineWidth: 2
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - pipes
+    s_bot_200:
+      spawn:
+        offset:
+          y: 200.0
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 50
+            height: 150.0
+          style:
+            fillStyle: "#73BF2E"
+            strokeStyle: "#000000"
+            lineWidth: 2
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - pipes
+    s_top_110:
+      spawn:
+        offset:
+          y: 0.0
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 50
+            height: 110.0
+          style:
+            fillStyle: "#73BF2E"
+            strokeStyle: "#000000"
+            lineWidth: 2
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - pipes
+    s_bot_230:
+      spawn:
+        offset:
+          y: 230.0
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 50
+            height: 120.0
+          style:
+            fillStyle: "#73BF2E"
+            strokeStyle: "#000000"
+            lineWidth: 2
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - pipes
+    s_top_140:
+      spawn:
+        offset:
+          y: 0.0
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 50
+            height: 140.0
+          style:
+            fillStyle: "#73BF2E"
+            strokeStyle: "#000000"
+            lineWidth: 2
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - pipes
+    s_bot_260:
+      spawn:
+        offset:
+          y: 260.0
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 50
+            height: 90.0
+          style:
+            fillStyle: "#73BF2E"
+            strokeStyle: "#000000"
+            lineWidth: 2
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - pipes
+    s_top_170:
+      spawn:
+        offset:
+          y: 0.0
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 50
+            height: 170.0
+          style:
+            fillStyle: "#73BF2E"
+            strokeStyle: "#000000"
+            lineWidth: 2
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - pipes
+    s_bot_290:
+      spawn:
+        offset:
+          y: 290.0
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 50
+            height: 60.0
+          style:
+            fillStyle: "#73BF2E"
+            strokeStyle: "#000000"
+            lineWidth: 2
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - pipes
+    s_top_200:
+      spawn:
+        offset:
+          y: 0.0
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 50
+            height: 200.0
+          style:
+            fillStyle: "#73BF2E"
+            strokeStyle: "#000000"
+            lineWidth: 2
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - pipes
+    s_bot_320:
+      spawn:
+        offset:
+          y: 320.0
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 50
+            height: 30.0
+          style:
+            fillStyle: "#73BF2E"
+            strokeStyle: "#000000"
+            lineWidth: 2
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - pipes
+    s_score_low:
+      spawn:
+        offset:
+          x: 25
+          y: 80.0
+        template:
+          type: rectangle
+          context: canvas
+          visible: false
+          size:
+            width: 10
+            height: 120.0
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - sensors
+            trigger: true
+            triggerOnce: true
+            collidesWith:
+            - bird
+            stateMutations:
+            - path: vm.score
+              operation: increment
+              value: 1
+    s_score_mid_low:
+      spawn:
+        offset:
+          x: 25
+          y: 110.0
+        template:
+          type: rectangle
+          context: canvas
+          visible: false
+          size:
+            width: 10
+            height: 120.0
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - sensors
+            trigger: true
+            triggerOnce: true
+            collidesWith:
+            - bird
+            stateMutations:
+            - path: vm.score
+              operation: increment
+              value: 1
+    s_score_mid:
+      spawn:
+        offset:
+          x: 25
+          y: 140.0
+        template:
+          type: rectangle
+          context: canvas
+          visible: false
+          size:
+            width: 10
+            height: 120.0
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - sensors
+            trigger: true
+            triggerOnce: true
+            collidesWith:
+            - bird
+            stateMutations:
+            - path: vm.score
+              operation: increment
+              value: 1
+    s_score_mid_high:
+      spawn:
+        offset:
+          x: 25
+          y: 170.0
+        template:
+          type: rectangle
+          context: canvas
+          visible: false
+          size:
+            width: 10
+            height: 120.0
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - sensors
+            trigger: true
+            triggerOnce: true
+            collidesWith:
+            - bird
+            stateMutations:
+            - path: vm.score
+              operation: increment
+              value: 1
+    s_score_high:
+      spawn:
+        offset:
+          x: 25
+          y: 200.0
+        template:
+          type: rectangle
+          context: canvas
+          visible: false
+          size:
+            width: 10
+            height: 120.0
+          physics:
+            kinematic: true
+            bodyType: kinematic
+            vx: -140
+            destroyOutOfBounds: true
+            bounds:
+              minX: -100
+              maxX: 750
+              minY: -50
+              maxY: 410
+          collision:
+            collisionGroups:
+            - sensors
+            trigger: true
+            triggerOnce: true
+            collidesWith:
+            - bird
+            stateMutations:
+            - path: vm.score
+              operation: increment
+              value: 1
+domLayer:
+- id: score-display
+  context: dom
+  type: div
+  position:
+    x: 300
+    y: 20
+  properties:
+    text: "{{ @vm.score }}"
+  style:
+    color: "#FFFFFF"
+    fontSize: 48
+    fontWeight: bold
+    fontFamily: monospace
+- id: game-over
+  context: dom
+  type: div
+  position:
+    x: 220
+    y: 120
+  showWhen:
+    "@vm.gameOver": true
+  properties:
+    text: GAME OVER
+  style:
+    color: "#FF0000"
+    fontSize: 48
+    fontWeight: bold
+    fontFamily: monospace
+- id: restart-btn
+  context: dom
+  type: div
+  position:
+    x: 250
+    y: 200
+  size:
+    width: 140
+    height: 40
+  showWhen:
+    "@vm.gameOver": true
+  properties:
+    text: RESTART
+  style:
+    fillStyle: "#4CAF50"
+    color: "#FFFFFF"
+    fontSize: 20
+    fontWeight: bold
+  callbacks:
+    onClick: restart_game
+  actions:
+    restart_game:
+      restart: true
+- id: title
+  context: dom
+  type: div
+  position:
+    x: 10
+    y: 10
+  properties:
+    text: FLAPPY BIRD
+  style:
+    color: "#FFFFFF"
+    fontSize: 12
+    fontWeight: bold
+    fontFamily: monospace

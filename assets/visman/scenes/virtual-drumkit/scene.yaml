@@ -1,0 +1,284 @@
+---
+vm_state:
+  lastDrum: None
+canvasLayer:
+- id: kick
+  context: canvas
+  type: circle
+  position:
+    x: 320
+    y: 280
+  size:
+    radius: 70
+  style:
+    fillStyle: "#222222"
+    strokeStyle: "#ff0000"
+    lineWidth: 4
+  watchHub: tracker.hands.left.gestures.tap
+  callbacks:
+    onHubHit: play_kick
+    onClick: play_kick
+  actions:
+    play_kick:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/kick-01.wav
+        volume: 1.0
+      stateMutations:
+      - path: vm.lastDrum
+        operation: set
+        value: Kick
+- id: snare
+  context: canvas
+  type: circle
+  position:
+    x: 200
+    y: 240
+  size:
+    radius: 50
+  style:
+    fillStyle: "#444444"
+    strokeStyle: "#ffffff"
+    lineWidth: 3
+  watchHub: tracker.hands.left.gestures.tap
+  callbacks:
+    onHubHit: play_snare
+    onClick: play_snare
+  actions:
+    play_snare:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/snare-01.wav
+        volume: 1.0
+      stateMutations:
+      - path: vm.lastDrum
+        operation: set
+        value: Snare
+- id: hihat-closed
+  context: canvas
+  type: circle
+  position:
+    x: 100
+    y: 200
+  size:
+    radius: 40
+  style:
+    fillStyle: "#ccaa00"
+    strokeStyle: "#ffff00"
+    lineWidth: 2
+  watchHub: tracker.hands.left.gestures.tap
+  callbacks:
+    onHubHit: play_hihat_closed
+    onClick: play_hihat_closed
+  actions:
+    play_hihat_closed:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/hihat-closed.wav
+        volume: 0.8
+      stateMutations:
+      - path: vm.lastDrum
+        operation: set
+        value: Hi-Hat Closed
+- id: hihat-open
+  context: canvas
+  type: circle
+  position:
+    x: 100
+    y: 140
+  size:
+    radius: 30
+  style:
+    fillStyle: "#eecc44"
+    strokeStyle: "#ffff00"
+    lineWidth: 2
+  watchHub: tracker.hands.left.gestures.tap
+  callbacks:
+    onHubHit: play_hihat_open
+    onClick: play_hihat_open
+  actions:
+    play_hihat_open:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/hihat-open.wav
+        volume: 0.8
+      stateMutations:
+      - path: vm.lastDrum
+        operation: set
+        value: Hi-Hat Open
+- id: tom1
+  context: canvas
+  type: circle
+  position:
+    x: 260
+    y: 160
+  size:
+    radius: 45
+  style:
+    fillStyle: "#333333"
+    strokeStyle: "#00ff00"
+    lineWidth: 3
+  watchHub: tracker.hands.right.gestures.tap
+  callbacks:
+    onHubHit: play_tom1
+    onClick: play_tom1
+  actions:
+    play_tom1:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/tom-01.wav
+        volume: 0.9
+      stateMutations:
+      - path: vm.lastDrum
+        operation: set
+        value: Tom 1
+- id: tom2
+  context: canvas
+  type: circle
+  position:
+    x: 380
+    y: 160
+  size:
+    radius: 45
+  style:
+    fillStyle: "#333333"
+    strokeStyle: "#00ff00"
+    lineWidth: 3
+  watchHub: tracker.hands.right.gestures.tap
+  callbacks:
+    onHubHit: play_tom2
+    onClick: play_tom2
+  actions:
+    play_tom2:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/tom-02.wav
+        volume: 0.9
+      stateMutations:
+      - path: vm.lastDrum
+        operation: set
+        value: Tom 2
+- id: tom3
+  context: canvas
+  type: circle
+  position:
+    x: 460
+    y: 240
+  size:
+    radius: 55
+  style:
+    fillStyle: "#333333"
+    strokeStyle: "#00ff00"
+    lineWidth: 3
+  watchHub: tracker.hands.right.gestures.tap
+  callbacks:
+    onHubHit: play_tom3
+    onClick: play_tom3
+  actions:
+    play_tom3:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/tom-03.wav
+        volume: 0.9
+      stateMutations:
+      - path: vm.lastDrum
+        operation: set
+        value: Tom 3
+- id: crash
+  context: canvas
+  type: circle
+  position:
+    x: 180
+    y: 80
+  size:
+    radius: 50
+  style:
+    fillStyle: "#ccaa00"
+    strokeStyle: "#ffff00"
+    lineWidth: 2
+  watchHub: tracker.hands.left.gestures.tap
+  callbacks:
+    onHubHit: play_crash
+    onClick: play_crash
+  actions:
+    play_crash:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/crash-01.wav
+        volume: 0.7
+      stateMutations:
+      - path: vm.lastDrum
+        operation: set
+        value: Crash Cymbal
+- id: ride
+  context: canvas
+  type: circle
+  position:
+    x: 480
+    y: 100
+  size:
+    radius: 60
+  style:
+    fillStyle: "#ccaa00"
+    strokeStyle: "#ffff00"
+    lineWidth: 2
+  watchHub: tracker.hands.right.gestures.tap
+  callbacks:
+    onHubHit: play_ride
+    onClick: play_ride
+  actions:
+    play_ride:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/ride-01.wav
+        volume: 0.7
+      stateMutations:
+      - path: vm.lastDrum
+        operation: set
+        value: Ride Cymbal
+- id: left-stick
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (@hub.tracker.hands.left.position.x ?? 0.5) * 640 }}"
+    y: "{{ (@hub.tracker.hands.left.position.y ?? 0.5) * 360 }}"
+  size:
+    radius: 10
+  style:
+    fillStyle: rgba(0, 255, 0, 0.5)
+    strokeStyle: "#00ff00"
+    lineWidth: 2
+- id: right-stick
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (@hub.tracker.hands.right.position.x ?? 0.5) * 640 }}"
+    y: "{{ (@hub.tracker.hands.right.position.y ?? 0.5) * 360 }}"
+  size:
+    radius: 10
+  style:
+    fillStyle: rgba(255, 0, 0, 0.5)
+    strokeStyle: "#ff0000"
+    lineWidth: 2
+domLayer:
+- id: title
+  context: dom
+  type: div
+  position:
+    x: 0
+    y: 20
+  size:
+    width: 640
+  properties:
+    text: VIRTUAL DRUMKIT
+  style:
+    color: "#ffffff"
+    fontSize: 32
+    fontWeight: bold
+    textAlign: center
+- id: last-drum
+  context: dom
+  type: div
+  position:
+    x: 0
+    y: 60
+  size:
+    width: 640
+  properties:
+    text: 'LAST: {{ @vm.lastDrum }}'
+  style:
+    color: "#ffff00"
+    fontSize: 24
+    fontWeight: bold
+    textAlign: center

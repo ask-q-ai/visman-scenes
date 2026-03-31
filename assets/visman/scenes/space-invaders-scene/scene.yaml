@@ -1,0 +1,141 @@
+---
+vm_state:
+  score: 0
+canvasLayer:
+- id: player
+  context: canvas
+  type: path
+  position:
+    x: 295
+    y: 320
+  size:
+    width: 50
+    height: 16
+  properties:
+    pathData: M18 0 h14 v4 h4 v8 h-4 v4 h-14 v-4 h-4 v-8 h4 z
+  style:
+    fillStyle: "#00FF00"
+    strokeStyle: "#00CC00"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    bodyType: kinematic
+    bounds:
+      minX: 0
+      maxX: 640
+      minY: 0
+      maxY: 360
+  actions:
+    move_left:
+      transform:
+        translate:
+          x: -8
+    move_right:
+      transform:
+        translate:
+          x: 8
+    shoot:
+      spawn:
+        template:
+          type: rectangle
+          context: canvas
+          size:
+            width: 4
+            height: 15
+          style:
+            fillStyle: "#FFFF00"
+            strokeStyle: "#FFFF00"
+            lineWidth: 0
+          physics:
+            kinematic: true
+            bodyType: dynamic
+            vy: -400
+            destroyOutOfBounds: true
+            bounds:
+              minX: 0
+              maxX: 640
+              minY: -50
+              maxY: 400
+          collision:
+            collisionGroups:
+            - bullets
+            collidesWith:
+            - enemies
+            onCollision: destroy_on_collision
+            stateMutations:
+            - path: vm.score
+              operation: increment
+              value: 10
+          actions:
+            destroy_on_collision:
+              destroy: true
+  callbacks:
+    onKeyHeld:
+      ArrowLeft: move_left
+      ArrowRight: move_right
+    onKeyDown:
+      Space: shoot
+  collision:
+    collisionGroups:
+    - player
+    collidesWith:
+    - enemies
+- id: alien-{row}-{col}
+  repeat:
+    rows: 5
+    cols: 11
+  context: canvas
+  type: path
+  position:
+    x: "{{ 40 + col * 50 }}"
+    y: "{{ 40 + row * 40 }}"
+  size:
+    width: 24
+    height: 16
+  properties:
+    pathData: "{{ row < 2 ? 'M4 0 h8 v2 h4 v2 h2 v4 h-2 v2 h-4 v2 h-8 v-2 h-4 v-2
+      h-2 v-4 h2 v-2 h4 z' : row < 4 ? 'M2 0 h12 v2 h2 v2 h4 v4 h-4 v2 h-2 v2 h-8
+      v-2 h-2 v-2 h-4 v-4 h4 v-2 h2 z' : 'M6 0 h4 v2 h2 v2 h2 v2 h2 v4 h-2 v2 h-2
+      v2 h-2 v2 h-4 v-2 h-2 v-2 h-2 v-2 h-2 v-4 h2 v-2 h2 v-2 h2 z' }}"
+  style:
+    fillStyle: "{{ row < 2 ? '#FF0000' : row < 4 ? '#FF8800' : '#00FFFF' }}"
+    strokeStyle: "#FFFFFF"
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: 50
+    vy: 0
+    physicsGroup: alien-swarm
+    bounded: true
+    dropOnBounce: 20
+    bounce: 1.0
+    bounds:
+      minX: 10
+      maxX: 630
+      minY: 0
+      maxY: 360
+  collision:
+    collisionGroups:
+    - enemies
+    collidesWith:
+    - bullets
+    - player
+    onCollision: destroy_self
+  actions:
+    destroy_self:
+      destroy: true
+domLayer:
+- id: score
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 20
+  properties:
+    text: 'SCORE: {{ @vm.score }}'
+  style:
+    color: "#00FF00"
+    fontSize: 28
+    fontFamily: monospace
+    fontWeight: bold

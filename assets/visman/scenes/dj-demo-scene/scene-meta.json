@@ -1,0 +1,16 @@
+{
+  "id": "dj-demo-scene",
+  "name": "Dj Demo Scene",
+  "description": "Exported from embedded Flutter VisMan demo scene \"dj-demo-scene\".",
+  "tags": [
+    "demo",
+    "dj",
+    "scene"
+  ],
+  "source": "flutter-embedded-demo",
+  "generatedAt": "2026-02-28T03:08:02.859041Z",
+  "sceneFile": "scene.yaml",
+  "objectCount": 117,
+  "hasPhysics": false,
+  "has3D": false
+}

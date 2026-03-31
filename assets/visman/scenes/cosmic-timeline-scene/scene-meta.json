@@ -1,0 +1,16 @@
+{
+  "id": "cosmic-timeline-scene",
+  "name": "Cosmic Timeline Scene",
+  "description": "Exported from embedded Flutter VisMan demo scene \"cosmic-timeline-scene\".",
+  "tags": [
+    "cosmic",
+    "scene",
+    "timeline"
+  ],
+  "source": "flutter-embedded-demo",
+  "generatedAt": "2026-02-26T15:06:10Z",
+  "sceneFile": "scene.yaml",
+  "objectCount": 37,
+  "hasPhysics": false,
+  "has3D": false
+}

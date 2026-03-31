@@ -1,0 +1,200 @@
+---
+name: Breakout
+objects:
+- id: ball
+  type: circle
+  position:
+    x: 320
+    y: 300
+  size:
+    radius: 8
+  style:
+    fillStyle: "#FFFFFF"
+    strokeStyle: "#CCCCCC"
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: 200
+    vy: -200
+    bounce: 1.0
+    friction: 0
+    bounded: true
+    bounds:
+      minX: 0
+      maxX: 640
+      minY: 0
+      maxY: 400
+    minVelocity: 150
+  collision:
+    collisionGroups:
+    - ball
+    collidesWith:
+    - paddle
+    - bricks
+    - walls
+- id: paddle
+  type: rectangle
+  position:
+    x: 270
+    y: 340
+  size:
+    width: 100
+    height: 15
+  style:
+    fillStyle: "#00FF00"
+    strokeStyle: "#008800"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    bodyType: kinematic
+    bounded: true
+  callbacks:
+    onKeyHeld:
+      ArrowLeft: move_left
+      ArrowRight: move_right
+  actions:
+    move_left:
+      transform:
+        translate:
+          x: -10
+    move_right:
+      transform:
+        translate:
+          x: 10
+  collision:
+    collisionGroups:
+    - paddle
+    collidesWith:
+    - ball
+- id: brick-{row}-{col}
+  repeat:
+    rows: 4
+    cols: 10
+  type: rectangle
+  position:
+    x: "{{ 40 + col * 56 }}"
+    y: "{{ 40 + row * 25 }}"
+  size:
+    width: 50
+    height: 20
+  style:
+    fillStyle: '{{ row == 0 ? "#FF0000" : row == 1 ? "#FF8800" : row == 2 ? "#FFFF00"
+      : "#00FF00" }}'
+    strokeStyle: rgba(0,0,0,0.3)
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: static
+  collision:
+    collisionGroups:
+    - bricks
+    collidesWith:
+    - ball
+    onCollision: destroy_self
+    stateMutations:
+    - path: vm.score
+      operation: increment
+      value: 10
+  actions:
+    destroy_self:
+      destroy: true
+- id: score
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 10
+  properties:
+    text: 'SCORE: {{ @vm.score }}'
+  style:
+    color: "#FFFFFF"
+    fontSize: 20
+    fontWeight: bold
+- id: game-manager
+  type: circle
+  position:
+    x: -100
+    y: -100
+  size:
+    radius: 1
+  style:
+    fillStyle: transparent
+    strokeStyle: transparent
+    lineWidth: 0
+  callbacks:
+    onInterval:
+      seconds: 0.5
+      action: check_win
+  actions:
+    check_win:
+      stateMutations:
+      - path: vm.bricksCount
+        operation: set
+        value: '{{ countTags("bricks") }}'
+- id: drain
+  type: rectangle
+  position:
+    x: 0
+    y: 360
+  size:
+    width: 640
+    height: 10
+  style:
+    fillStyle: transparent
+    strokeStyle: transparent
+    lineWidth: 0
+  collision:
+    collisionGroups:
+    - walls
+    collidesWith:
+    - ball
+    trigger: true
+    stateMutations:
+    - path: vm.ballLost
+      operation: set
+      value: true
+    - path: vm.gameOver
+      operation: set
+      value: true
+- id: game-over-text
+  context: dom
+  type: div
+  position:
+    x: 250
+    y: 150
+  showWhen:
+    "@vm.gameOver": true
+  properties:
+    text: GAME OVER
+  style:
+    color: "#FF0000"
+    fontSize: 40
+    fontWeight: bold
+- id: restart-btn
+  context: dom
+  type: div
+  position:
+    x: 250
+    y: 220
+  size:
+    width: 140
+    height: 40
+  properties:
+    text: RESTART
+  showWhen:
+    "@vm.gameOver": true
+  style:
+    fillStyle: "#4CAF50"
+    color: "#FFFFFF"
+    fontSize: 20
+    fontWeight: bold
+  callbacks:
+    onClick: restart_game
+  actions:
+    restart_game:
+      restart: true
+initial_vm_state:
+  score: 0
+  gameOver: false
+  ballLost: false

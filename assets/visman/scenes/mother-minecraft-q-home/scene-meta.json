@@ -1,0 +1,17 @@
+{
+  "id": "mother-minecraft-q-home",
+  "name": "Mother Minecraft Q Home",
+  "description": "Exported from embedded Flutter VisMan demo scene \"mother-minecraft-q-home\".",
+  "tags": [
+    "home",
+    "minecraft",
+    "mother",
+    "q"
+  ],
+  "source": "flutter-embedded-demo",
+  "generatedAt": "2026-02-23T08:11:45.557246Z",
+  "sceneFile": "scene.yaml",
+  "objectCount": 2,
+  "hasPhysics": false,
+  "has3D": true
+}

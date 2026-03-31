@@ -1,0 +1,17 @@
+{
+  "id": "cosmic-depth-grid-scene",
+  "name": "Cosmic Depth Grid Scene",
+  "description": "Exported from embedded Flutter VisMan demo scene \"cosmic-depth-grid-scene\".",
+  "tags": [
+    "cosmic",
+    "depth",
+    "grid",
+    "scene"
+  ],
+  "source": "flutter-embedded-demo",
+  "generatedAt": "2026-02-27T14:10:28.222226Z",
+  "sceneFile": "scene.yaml",
+  "objectCount": 13,
+  "hasPhysics": false,
+  "has3D": false
+}

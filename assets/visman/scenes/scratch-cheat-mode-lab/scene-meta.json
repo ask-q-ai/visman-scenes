@@ -1,0 +1,19 @@
+{
+  "id": "scratch-cheat-mode-lab",
+  "name": "Scratch Core Minimal",
+  "description": "One-feature scratchControl demo using resource-backed timeline presets and user-selected source.",
+  "tags": [
+    "scratch",
+    "minimal",
+    "controls",
+    "audio",
+    "source-selector",
+    "demo"
+  ],
+  "featured": true,
+  "hasPhysics": false,
+  "has3D": false,
+  "resources": [
+    { "path": "presets/scratch/core-v1.json" }
+  ]
+}

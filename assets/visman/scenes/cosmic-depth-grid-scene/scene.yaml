@@ -1,0 +1,254 @@
+---
+viewport:
+  width: 960
+  height: 540
+  fit: contain
+  align: center
+pulse:
+  bpm: 84
+  beatsPerBar: 4
+objects:
+- id: depth-bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 960
+    height: 540
+  style:
+    fillGradient:
+      type: linear
+      from:
+        x: 0.0
+        y: 0.0
+      to:
+        x: 0.0
+        y: 1.0
+      colors:
+      - "#0D2E9F"
+      - "#0A268C"
+      - "#081D70"
+      stops:
+      - 0.0
+      - 0.55
+      - 1.0
+    fillStyle: "#0A257E"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: depth-fog
+  context: canvas
+  type: circle
+  position:
+    x: 520
+    y: 260
+  size:
+    radius: 520
+  opacity: "{{ 0.3 + (Math.sin(@vm.time.seconds * 0.25 + 0.8) * 0.04) }}"
+  style:
+    fillGradient:
+      type: radial
+      center:
+        x: 0.5
+        y: 0.48
+      radius: 1.0
+      colors:
+      - rgba(146,194,255,0.34)
+      - rgba(94,150,240,0.12)
+      - rgba(32,70,166,0.0)
+      stops:
+      - 0.0
+      - 0.55
+      - 1.0
+    fillStyle: rgba(120,172,248,0.18)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: depth-grid-left-{i}
+  repeat:
+    count: 22
+  context: canvas
+  type: line
+  position:
+    x: "{{ -240 + i * 62 }}"
+    y: 560
+  properties:
+    x2: "{{ 420 + i * 18 }}"
+    y2: 68
+  style:
+    strokeStyle: rgba(136,194,255,0.16)
+    lineWidth: 1.0
+- id: depth-grid-right-{i}
+  repeat:
+    count: 22
+  context: canvas
+  type: line
+  position:
+    x: "{{ 1200 - i * 62 }}"
+    y: 560
+  properties:
+    x2: "{{ 540 - i * 18 }}"
+    y2: 68
+  style:
+    strokeStyle: rgba(128,186,255,0.14)
+    lineWidth: 1.0
+- id: depth-grid-z-{i}
+  repeat:
+    count: 18
+  context: canvas
+  type: line
+  position:
+    x: "{{ -220 + i * 24 }}"
+    y: "{{ 548 - i * 27.5 + Math.sin(@vm.time.seconds * 0.35 + i * 0.45) * 1.8 }}"
+  properties:
+    x2: "{{ 1180 - i * 24 }}"
+    y2: "{{ 548 - i * 27.5 + Math.sin(@vm.time.seconds * 0.35 + i * 0.45) * 1.8 }}"
+  style:
+    strokeStyle: rgba(118,176,250,0.16)
+    lineWidth: 1.0
+- id: depth-grid-z-strong-{i}
+  repeat:
+    count: 10
+  context: canvas
+  type: line
+  position:
+    x: "{{ -120 + i * 48 }}"
+    y: "{{ 552 - i * 46 }}"
+  properties:
+    x2: "{{ 1080 - i * 48 }}"
+    y2: "{{ 552 - i * 46 }}"
+  style:
+    strokeStyle: rgba(159,210,255,0.2)
+    lineWidth: 1.4
+- id: depth-grid-columns-{i}
+  repeat:
+    count: 14
+  context: canvas
+  type: line
+  position:
+    x: "{{ 120 + i * 54 }}"
+    y: 540
+  properties:
+    x2: "{{ 336 + i * 20 }}"
+    y2: 110
+  style:
+    strokeStyle: rgba(141,198,255,0.12)
+    lineWidth: 0.9
+- id: depth-stars-near-{i}
+  repeat:
+    count: 170
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (i * 53 + 31) % 960 }}"
+    y: "{{ (i * 89 + 47) % 540 }}"
+  size:
+    radius: "{{ 0.7 + ((i * 0.19) % 1.4) }}"
+  opacity: "{{ 0.52 + (Math.sin(@vm.time.seconds * 1.2 + i * 0.55) * 0.3) }}"
+  style:
+    fillStyle: rgba(242,250,255,0.95)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+    shadowColor: rgba(211,234,255,0.5)
+    shadowBlur: 7
+- id: depth-stars-far-{i}
+  repeat:
+    count: 110
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (i * 97 + 13) % 960 }}"
+    y: "{{ (i * 41 + 79) % 540 }}"
+  size:
+    radius: "{{ 0.35 + ((i * 0.11) % 0.7) }}"
+  opacity: "{{ 0.26 + (Math.sin(@vm.time.seconds * 0.7 + i * 0.4) * 0.14) }}"
+  style:
+    fillStyle: rgba(212,236,255,0.82)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: depth-galaxy-knot-{i}
+  repeat:
+    count: 20
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (i * 149 + 77) % 940 + 10 }}"
+    y: "{{ (i * 113 + 29) % 500 + 20 }}"
+  size:
+    radius: "{{ 2.6 + ((i * 0.37) % 4.6) }}"
+  opacity: "{{ 0.34 + (Math.sin(@vm.time.seconds * 0.9 + i * 0.6) * 0.16) }}"
+  style:
+    fillGradient:
+      type: radial
+      center:
+        x: 0.45
+        y: 0.45
+      radius: 1.0
+      colors:
+      - rgba(250,252,255,0.95)
+      - rgba(176,214,255,0.45)
+      - rgba(120,176,245,0.0)
+      stops:
+      - 0.0
+      - 0.46
+      - 1.0
+    fillStyle: rgba(176,214,255,0.42)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: depth-void-cell-{i}
+  repeat:
+    count: 8
+  context: canvas
+  type: rectangle
+  position:
+    x: "{{ 80 + (i * 119) % 760 }}"
+    y: "{{ 100 + (i * 157) % 300 }}"
+  size:
+    width: "{{ 16 + (i % 3) * 8 }}"
+    height: "{{ 14 + ((i + 1) % 4) * 7 }}"
+  opacity: "{{ 0.18 + (Math.sin(@vm.time.seconds * 0.6 + i * 0.9) * 0.06) }}"
+  style:
+    fillStyle: rgba(6,14,42,0.9)
+    strokeStyle: rgba(91,142,222,0.2)
+    lineWidth: 1
+- id: depth-cluster
+  context: canvas
+  type: circle
+  position:
+    x: 560
+    y: 250
+  size:
+    radius: "{{ 88 + (Math.sin(@vm.time.seconds * 0.5 + 0.4) * 4) }}"
+  opacity: "{{ 0.42 + (Math.sin(@vm.time.seconds * 1.1 + 0.9) * 0.08) }}"
+  style:
+    fillGradient:
+      type: radial
+      center:
+        x: 0.48
+        y: 0.44
+      radius: 1.0
+      colors:
+      - rgba(232,245,255,0.8)
+      - rgba(147,199,255,0.3)
+      - rgba(80,140,230,0.0)
+      stops:
+      - 0.0
+      - 0.4
+      - 1.0
+    fillStyle: rgba(155,208,255,0.3)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: depth-cluster-core
+  context: canvas
+  type: circle
+  position:
+    x: 560
+    y: 250
+  size:
+    radius: "{{ 22 + (Math.sin(@vm.time.seconds * 1.6) * 1.6) }}"
+  style:
+    fillStyle: rgba(245,252,255,0.96)
+    strokeStyle: rgba(223,242,255,0.7)
+    lineWidth: 1.2
+    shadowColor: rgba(210,236,255,0.82)
+    shadowBlur: 20

@@ -1,0 +1,265 @@
+---
+viewport:
+  width: 960
+  height: 540
+  fit: contain
+  align: center
+pulse:
+  bpm: 66
+  beatsPerBar: 4
+objects:
+- id: halo-bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 960
+    height: 540
+  style:
+    fillGradient:
+      type: linear
+      from:
+        x: 0.0
+        y: 0.0
+      to:
+        x: 0.0
+        y: 1.0
+      colors:
+      - "#0C5ED6"
+      - "#0A4FC6"
+      - "#093FB5"
+      stops:
+      - 0.0
+      - 0.58
+      - 1.0
+    fillStyle: "#0A4EC3"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: halo-aura
+  context: canvas
+  type: circle
+  position:
+    x: 480
+    y: 270
+  size:
+    radius: 560
+  opacity: "{{ 0.16 + (Math.sin(@vm.time.seconds * 0.2 + 0.6) * 0.02) }}"
+  style:
+    blendMode: screen
+    fillGradient:
+      type: radial
+      center:
+        x: 0.5
+        y: 0.5
+      radius: 1.0
+      colors:
+      - rgba(214,238,255,0.2)
+      - rgba(132,192,255,0.07)
+      - rgba(42,104,214,0.01)
+      - rgba(0,0,0,0.0)
+      stops:
+      - 0.0
+      - 0.4
+      - 0.74
+      - 1.0
+    fillStyle: rgba(146,200,255,0.1)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: halo-stars-far-{i}
+  repeat:
+    count: 230
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (i * 53 + 19) % 960 }}"
+    y: "{{ (i * 97 + 41) % 540 }}"
+  size:
+    radius: "{{ 0.36 + ((i * 0.13) % 0.86) }}"
+  opacity: "{{ 0.12 + (Math.sin(@vm.time.seconds * 0.55 + i * 0.23) * 0.06) }}"
+  style:
+    fillStyle: rgba(220,240,255,0.66)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: halo-stars-near-{i}
+  repeat:
+    count: 140
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (i * 73 + 11) % 960 }}"
+    y: "{{ (i * 131 + 67) % 540 }}"
+  size:
+    radius: "{{ 0.62 + ((i * 0.19) % 1.35) }}"
+  opacity: "{{ 0.22 + (Math.sin(@vm.time.seconds * 1.0 + i * 0.42) * 0.12) }}"
+  style:
+    blendMode: screen
+    fillStyle: rgba(228,243,255,0.82)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+    shadowColor: rgba(206,235,255,0.26)
+    shadowBlur: 3
+- id: halo-dust-a-{i}
+  repeat:
+    count: 320
+  context: canvas
+  type: circle
+  position:
+    x: "{{ 480 + Math.cos((i / 320) * Math.PI * 2 + @vm.time.seconds * 0.08) * (214
+      + Math.sin(i * 0.41 + @vm.time.seconds * 1.25) * 34) }}"
+    y: "{{ 270 + Math.sin((i / 320) * Math.PI * 2 + @vm.time.seconds * 0.08) * (148
+      + Math.sin(i * 0.29 + @vm.time.seconds * 1.05) * 24) }}"
+  size:
+    radius: "{{ 0.65 + ((i * 0.21) % 1.7) }}"
+  opacity: "{{ 0.16 + (Math.sin(@vm.time.seconds * 1.3 + i * 0.55) * 0.08) }}"
+  style:
+    blendMode: screen
+    fillStyle: rgba(208,233,255,0.7)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+    shadowColor: rgba(180,221,255,0.25)
+    shadowBlur: 5
+- id: halo-dust-b-{i}
+  repeat:
+    count: 240
+  context: canvas
+  type: circle
+  position:
+    x: "{{ 480 + Math.cos((i / 240) * Math.PI * 2 + 1.4 - @vm.time.seconds * 0.06)
+      * (188 + Math.sin(i * 0.53 + @vm.time.seconds * 0.9) * 28) }}"
+    y: "{{ 270 + Math.sin((i / 240) * Math.PI * 2 + 1.4 - @vm.time.seconds * 0.06)
+      * (134 + Math.sin(i * 0.33 + @vm.time.seconds * 0.76) * 20) }}"
+  size:
+    radius: "{{ 0.72 + ((i * 0.18) % 1.3) }}"
+  opacity: "{{ 0.15 + (Math.sin(@vm.time.seconds * 1.6 + i * 0.47) * 0.08) }}"
+  style:
+    blendMode: screen
+    fillStyle: rgba(194,224,255,0.66)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+    shadowColor: rgba(165,210,255,0.2)
+    shadowBlur: 4
+- id: halo-clumps-{i}
+  repeat:
+    count: 84
+  context: canvas
+  type: circle
+  position:
+    x: "{{ 480 + Math.cos((i / 84) * Math.PI * 2 + 0.3 + @vm.time.seconds * 0.04)
+      * (198 + Math.sin(i * 0.77 + @vm.time.seconds * 0.6) * 36) }}"
+    y: "{{ 270 + Math.sin((i / 84) * Math.PI * 2 + 0.3 + @vm.time.seconds * 0.04)
+      * (140 + Math.sin(i * 0.64 + @vm.time.seconds * 0.48) * 24) }}"
+  size:
+    radius: "{{ 2.2 + ((i * 0.37) % 3.8) }}"
+  opacity: "{{ 0.16 + (Math.sin(@vm.time.seconds * 1.0 + i * 0.4) * 0.08) }}"
+  style:
+    blendMode: screen
+    fillGradient:
+      type: radial
+      center:
+        x: 0.45
+        y: 0.45
+      radius: 1.0
+      colors:
+      - rgba(248,253,255,0.95)
+      - rgba(178,220,255,0.35)
+      - rgba(120,175,245,0.0)
+      stops:
+      - 0.0
+      - 0.45
+      - 1.0
+    fillStyle: rgba(180,224,255,0.26)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: halo-core-bloom
+  context: canvas
+  type: circle
+  position:
+    x: 480
+    y: 270
+  size:
+    radius: "{{ 96 + (Math.sin(@vm.time.seconds * 0.7 + 0.5) * 5) }}"
+  opacity: "{{ 0.48 + (Math.sin(@vm.time.seconds * 1.7) * 0.04) }}"
+  style:
+    blendMode: screen
+    fillGradient:
+      type: radial
+      center:
+        x: 0.5
+        y: 0.5
+      radius: 1.0
+      colors:
+      - rgba(246,255,255,0.9)
+      - rgba(210,238,255,0.46)
+      - rgba(138,194,252,0.1)
+      - rgba(0,0,0,0.0)
+      stops:
+      - 0.0
+      - 0.24
+      - 0.58
+      - 1.0
+    fillStyle: rgba(214,241,255,0.64)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: halo-core-hot
+  context: canvas
+  type: circle
+  position:
+    x: 480
+    y: 270
+  size:
+    radius: "{{ 31 + (Math.sin(@vm.time.seconds * 1.5 + 0.7) * 1.5) }}"
+  opacity: "{{ 0.84 + (Math.sin(@vm.time.seconds * 2.1 + 0.4) * 0.03) }}"
+  style:
+    blendMode: screen
+    fillStyle: "#F4FDFF"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+    shadowColor: rgba(224,247,255,0.78)
+    shadowBlur: 18
+- id: halo-core-dot
+  context: canvas
+  type: circle
+  position:
+    x: 480
+    y: 270
+  size:
+    radius: "{{ 13 + (Math.sin(@vm.time.seconds * 2.4) * 0.8) }}"
+  style:
+    blendMode: screen
+    fillStyle: "#FBFFFF"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: halo-lens-haze
+  context: canvas
+  type: rectangle
+  position:
+    x: 248
+    y: 258
+  size:
+    width: 464
+    height: 26
+  opacity: "{{ 0.06 + (Math.sin(@vm.time.seconds * 1.1 + 1.2) * 0.02) }}"
+  style:
+    blendMode: screen
+    borderRadius: 16
+    fillGradient:
+      type: linear
+      from:
+        x: 0.0
+        y: 0.5
+      to:
+        x: 1.0
+        y: 0.5
+      colors:
+      - rgba(255,255,255,0.0)
+      - rgba(228,247,255,0.22)
+      - rgba(255,255,255,0.0)
+      stops:
+      - 0.0
+      - 0.5
+      - 1.0
+    fillStyle: rgba(226,245,255,0.1)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0

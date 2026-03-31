@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "timelines": [
+    {
+      "id": "baby",
+      "name": "Baby",
+      "description": "Basic back-and-forth scratch motion.",
+      "tags": [
+        "domain:audio",
+        "feature:scratch",
+        "interaction:realtime"
+      ],
+      "defaults": {
+        "quantizeGrid": "off",
+        "swing": 0,
+        "humanizeMs": 0
+      },
+      "cycleMicros": 120000,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "scratch-main",
+          "adapter": "scratch",
+          "events": [
+            {
+              "timeMicros": 0,
+              "values": {
+                "velocityNorm": 0.7,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 60000,
+              "values": {
+                "velocityNorm": -0.7,
+                "gate": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chirp",
+      "name": "Chirp",
+      "description": "Short open bursts around stroke starts.",
+      "tags": [
+        "domain:audio",
+        "feature:scratch",
+        "interaction:realtime"
+      ],
+      "defaults": {
+        "quantizeGrid": "1/16",
+        "swing": 0,
+        "humanizeMs": 1
+      },
+      "cycleMicros": 120000,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "scratch-main",
+          "adapter": "scratch",
+          "events": [
+            {
+              "timeMicros": 0,
+              "values": {
+                "velocityNorm": 0.75,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 26000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 60000,
+              "values": {
+                "velocityNorm": -0.75,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 86000,
+              "values": {
+                "gate": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer",
+      "description": "Gated chop pattern over steady motion.",
+      "tags": [
+        "domain:audio",
+        "feature:scratch",
+        "interaction:realtime"
+      ],
+      "defaults": {
+        "quantizeGrid": "1/16",
+        "swing": 0,
+        "humanizeMs": 0.5
+      },
+      "cycleMicros": 120000,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "scratch-main",
+          "adapter": "scratch",
+          "events": [
+            {
+              "timeMicros": 0,
+              "values": {
+                "velocityNorm": 0.45,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 15000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 30000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 45000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 60000,
+              "values": {
+                "velocityNorm": -0.45,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 75000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 90000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 105000,
+              "values": {
+                "gate": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flare-1",
+      "name": "Flare 1",
+      "description": "Single closure inside each half stroke.",
+      "tags": [
+        "domain:audio",
+        "feature:scratch",
+        "interaction:realtime"
+      ],
+      "defaults": {
+        "quantizeGrid": "1/16",
+        "swing": 0,
+        "humanizeMs": 1.5
+      },
+      "cycleMicros": 120000,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "scratch-main",
+          "adapter": "scratch",
+          "events": [
+            {
+              "timeMicros": 0,
+              "values": {
+                "velocityNorm": 0.85,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 22000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 30000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 60000,
+              "values": {
+                "velocityNorm": -0.85,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 82000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 90000,
+              "values": {
+                "gate": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flare-2",
+      "name": "Flare 2",
+      "description": "Two closures per half stroke.",
+      "tags": [
+        "domain:audio",
+        "feature:scratch",
+        "interaction:realtime"
+      ],
+      "defaults": {
+        "quantizeGrid": "1/32",
+        "swing": 0,
+        "humanizeMs": 2
+      },
+      "cycleMicros": 120000,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "scratch-main",
+          "adapter": "scratch",
+          "events": [
+            {
+              "timeMicros": 0,
+              "values": {
+                "velocityNorm": 0.9,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 18000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 24000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 36000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 42000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 60000,
+              "values": {
+                "velocityNorm": -0.9,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 78000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 84000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 96000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 102000,
+              "values": {
+                "gate": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orbit-flare",
+      "name": "Orbit Flare",
+      "description": "Mirrored flare pattern across both directions.",
+      "tags": [
+        "domain:audio",
+        "feature:scratch",
+        "interaction:realtime"
+      ],
+      "defaults": {
+        "quantizeGrid": "1/32",
+        "swing": 0,
+        "humanizeMs": 1
+      },
+      "cycleMicros": 120000,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "scratch-main",
+          "adapter": "scratch",
+          "events": [
+            {
+              "timeMicros": 0,
+              "values": {
+                "velocityNorm": 0.8,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 20000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 26000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 40000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 46000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 60000,
+              "values": {
+                "velocityNorm": -0.8,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 80000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 86000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 100000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 106000,
+              "values": {
+                "gate": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crab-burst",
+      "name": "Crab Burst",
+      "description": "Fast burst-gate approximation for crab-like cuts.",
+      "tags": [
+        "domain:audio",
+        "feature:scratch",
+        "interaction:realtime"
+      ],
+      "defaults": {
+        "quantizeGrid": "1/64",
+        "swing": 0,
+        "humanizeMs": 2
+      },
+      "cycleMicros": 120000,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "scratch-main",
+          "adapter": "scratch",
+          "events": [
+            {
+              "timeMicros": 0,
+              "values": {
+                "velocityNorm": 0.35,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 9000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 14000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 19000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 24000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 29000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 34000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 60000,
+              "values": {
+                "velocityNorm": -0.35,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 69000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 74000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 79000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 84000,
+              "values": {
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 89000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 94000,
+              "values": {
+                "gate": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tear",
+      "name": "Tear",
+      "description": "Staggered segmented motion with intermittent gaps.",
+      "tags": [
+        "domain:audio",
+        "feature:scratch",
+        "interaction:realtime"
+      ],
+      "defaults": {
+        "quantizeGrid": "1/16",
+        "swing": 0,
+        "humanizeMs": 1
+      },
+      "cycleMicros": 120000,
+      "loop": true,
+      "tracks": [
+        {
+          "id": "scratch-main",
+          "adapter": "scratch",
+          "events": [
+            {
+              "timeMicros": 0,
+              "values": {
+                "velocityNorm": 0.7,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 18000,
+              "values": {
+                "velocityNorm": 0.2,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 32000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 42000,
+              "values": {
+                "velocityNorm": 0.65,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 60000,
+              "values": {
+                "velocityNorm": -0.7,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 78000,
+              "values": {
+                "velocityNorm": -0.2,
+                "gate": 1
+              }
+            },
+            {
+              "timeMicros": 92000,
+              "values": {
+                "gate": 0
+              }
+            },
+            {
+              "timeMicros": 102000,
+              "values": {
+                "velocityNorm": -0.65,
+                "gate": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "firing-range-3d-scene",
+  "name": "Firing Range 3d Scene",
+  "description": "Exported from embedded Flutter VisMan demo scene \"firing-range-3d-scene\".",
+  "tags": [
+    "3d",
+    "firing",
+    "range",
+    "scene"
+  ],
+  "source": "flutter-embedded-demo",
+  "generatedAt": "2026-02-23T08:11:45.557246Z",
+  "sceneFile": "scene.yaml",
+  "objectCount": 4,
+  "hasPhysics": true,
+  "has3D": true
+}

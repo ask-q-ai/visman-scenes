@@ -1,0 +1,102 @@
+---
+canvasLayer:
+- id: pacman
+  context: canvas
+  type: arc
+  position:
+    x: 140
+    y: 140
+  size:
+    radius: 16
+  properties:
+    startAngle: 0.35
+    endAngle: 5.95
+  style:
+    fillStyle: "#FDD835"
+    strokeStyle: "#FBC02D"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: 120
+    vy: 0
+    bounce: 0
+    bounded: true
+  collision:
+    collisionGroups:
+    - player
+    collidesWith:
+    - food
+    - ghost
+    - walls
+    triggerAction: stop_movement
+  actions:
+    stop_movement:
+      physics:
+        vx: 0
+        vy: 0
+    move_left:
+      physics:
+        vx: -120
+        vy: 0
+    move_right:
+      physics:
+        vx: 120
+        vy: 0
+    move_up:
+      physics:
+        vx: 0
+        vy: -120
+    move_down:
+      physics:
+        vx: 0
+        vy: 120
+  callbacks:
+    onKeyPress:
+      ArrowLeft: move_left
+      ArrowRight: move_right
+      ArrowUp: move_up
+      ArrowDown: move_down
+- id: food-grid
+  repeat:
+    rows: 8
+    cols: 12
+  context: canvas
+  type: circle
+  position:
+    x: "{{ 60 + col * 50 }}"
+    y: "{{ 60 + row * 50 }}"
+  size:
+    radius: 3
+  style:
+    fillStyle: "#FFF59D"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  collision:
+    collisionGroups:
+    - food
+    trigger: true
+    triggerOnce: true
+    stateMutations:
+    - path: vm.score
+      operation: increment
+      value: 10
+- id: wall-1
+  context: canvas
+  type: rectangle
+  position:
+    x: 100
+    y: 100
+  size:
+    width: 20
+    height: 200
+  style:
+    fillStyle: "#3F51B5"
+    strokeStyle: "#1A237E"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    bodyType: static
+  collision:
+    collisionGroups:
+    - walls

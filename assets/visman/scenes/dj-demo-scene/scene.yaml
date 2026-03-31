@@ -1,0 +1,3336 @@
+---
+vm_state:
+  crossfader: 0.0
+  mixLabel: CENTER
+  deckA:
+    playing: false
+    src: assets/audio/voices/verse.mp3
+    sourceLabel: verse.mp3
+    track:
+      bpm: 92.0
+      firstBeatSeconds: 0.08
+      beatsPerBar: 4
+    volume: 0.85
+    pitch: 1.0
+    filterLabel: open
+    filterHz: 16000.0
+    loopLabel: 'off'
+    scratchHits: 0
+  deckB:
+    playing: false
+    src: assets/audio/voices/echo.mp3
+    sourceLabel: echo.mp3
+    track:
+      bpm: 92.0
+      firstBeatSeconds: 0.12
+      beatsPerBar: 4
+    volume: 0.85
+    pitch: 1.0
+    filterLabel: open
+    filterHz: 16000.0
+    loopLabel: 'off'
+    scratchHits: 0
+  lastGesture: none
+viewport:
+  width: 640.0
+  height: 360.0
+  fit: contain
+  align: center
+canvasLayer:
+- id: dj_bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 640.0
+    height: 360.0
+  style:
+    fillStyle: "#101218"
+- id: deck_a_platter
+  context: canvas
+  type: circle
+  position:
+    x: 170
+    y: 170
+  size:
+    radius: 82
+  style:
+    fillStyle: "#1f2736"
+    strokeStyle: "#5aa8ff"
+    lineWidth: 4
+  callbacks:
+    onClick: play_a
+  actions:
+    play_a:
+      target: dj_controls
+      sequence:
+      - play_a
+- id: deck_b_platter
+  context: canvas
+  type: circle
+  position:
+    x: 470
+    y: 170
+  size:
+    radius: 82
+  style:
+    fillStyle: "#2a2131"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 4
+  callbacks:
+    onClick: play_b
+  actions:
+    play_b:
+      target: dj_controls
+      sequence:
+      - play_b
+- id: deck_a_center
+  context: canvas
+  type: circle
+  position:
+    x: 170
+    y: 170
+  size:
+    radius: 18
+  style:
+    fillStyle: "#56a0ff"
+    strokeStyle: "#d9ecff"
+    lineWidth: 2
+- id: deck_b_center
+  context: canvas
+  type: circle
+  position:
+    x: 470
+    y: 170
+  size:
+    radius: 18
+  style:
+    fillStyle: "#ff6ba6"
+    strokeStyle: "#ffe3f0"
+    lineWidth: 2
+- id: deck_a_level_bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 70
+    y: 285
+  size:
+    width: 140
+    height: 8
+  style:
+    fillStyle: "#1d2330"
+    strokeStyle: "#37445d"
+    lineWidth: 1
+- id: deck_a_level_fill
+  context: canvas
+  type: rectangle
+  position:
+    x: 70
+    y: 285
+  size:
+    width: "{{ 140 * (@vm.deckA.volume ?? 0) }}"
+    height: 8
+  style:
+    fillStyle: "#56a0ff"
+- id: deck_b_level_bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 430
+    y: 285
+  size:
+    width: 140
+    height: 8
+  style:
+    fillStyle: "#2b2130"
+    strokeStyle: "#5f4153"
+    lineWidth: 1
+- id: deck_b_level_fill
+  context: canvas
+  type: rectangle
+  position:
+    x: 430
+    y: 285
+  size:
+    width: "{{ 140 * (@vm.deckB.volume ?? 0) }}"
+    height: 8
+  style:
+    fillStyle: "#ff84b5"
+- id: deck_a_filter_lane
+  context: canvas
+  type: rectangle
+  position:
+    x: 36
+    y: 90
+  size:
+    width: 26
+    height: 160
+  style:
+    fillStyle: rgba(86,160,255,0.08)
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+- id: deck_b_filter_lane
+  context: canvas
+  type: rectangle
+  position:
+    x: 578
+    y: 90
+  size:
+    width: 26
+    height: 160
+  style:
+    fillStyle: rgba(255,132,181,0.08)
+    strokeStyle: "#ff84b5"
+    lineWidth: 1
+- id: crossfader_rail
+  context: canvas
+  type: rectangle
+  position:
+    x: 222
+    y: 302
+  size:
+    width: 196
+    height: 10
+  style:
+    fillStyle: "#2a2f3a"
+    strokeStyle: "#8f9aae"
+    lineWidth: 1
+- id: cross_zone_click_0
+  context: canvas
+  type: rectangle
+  position:
+    x: 222.0
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_0
+- id: cross_zone_hub_0_0
+  context: canvas
+  type: rectangle
+  position:
+    x: 222.0
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_0
+- id: cross_zone_hub_1_0
+  context: canvas
+  type: rectangle
+  position:
+    x: 222.0
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_0
+- id: cross_zone_click_1
+  context: canvas
+  type: rectangle
+  position:
+    x: 239.8181818181818
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_1
+- id: cross_zone_hub_0_1
+  context: canvas
+  type: rectangle
+  position:
+    x: 239.8181818181818
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_1
+- id: cross_zone_hub_1_1
+  context: canvas
+  type: rectangle
+  position:
+    x: 239.8181818181818
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_1
+- id: cross_zone_click_2
+  context: canvas
+  type: rectangle
+  position:
+    x: 257.6363636363636
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_2
+- id: cross_zone_hub_0_2
+  context: canvas
+  type: rectangle
+  position:
+    x: 257.6363636363636
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_2
+- id: cross_zone_hub_1_2
+  context: canvas
+  type: rectangle
+  position:
+    x: 257.6363636363636
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_2
+- id: cross_zone_click_3
+  context: canvas
+  type: rectangle
+  position:
+    x: 275.45454545454544
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_3
+- id: cross_zone_hub_0_3
+  context: canvas
+  type: rectangle
+  position:
+    x: 275.45454545454544
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_3
+- id: cross_zone_hub_1_3
+  context: canvas
+  type: rectangle
+  position:
+    x: 275.45454545454544
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_3
+- id: cross_zone_click_4
+  context: canvas
+  type: rectangle
+  position:
+    x: 293.27272727272725
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_4
+- id: cross_zone_hub_0_4
+  context: canvas
+  type: rectangle
+  position:
+    x: 293.27272727272725
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_4
+- id: cross_zone_hub_1_4
+  context: canvas
+  type: rectangle
+  position:
+    x: 293.27272727272725
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_4
+- id: cross_zone_click_5
+  context: canvas
+  type: rectangle
+  position:
+    x: 311.09090909090907
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_5
+- id: cross_zone_hub_0_5
+  context: canvas
+  type: rectangle
+  position:
+    x: 311.09090909090907
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_5
+- id: cross_zone_hub_1_5
+  context: canvas
+  type: rectangle
+  position:
+    x: 311.09090909090907
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_5
+- id: cross_zone_click_6
+  context: canvas
+  type: rectangle
+  position:
+    x: 328.9090909090909
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_6
+- id: cross_zone_hub_0_6
+  context: canvas
+  type: rectangle
+  position:
+    x: 328.9090909090909
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_6
+- id: cross_zone_hub_1_6
+  context: canvas
+  type: rectangle
+  position:
+    x: 328.9090909090909
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_6
+- id: cross_zone_click_7
+  context: canvas
+  type: rectangle
+  position:
+    x: 346.72727272727275
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_7
+- id: cross_zone_hub_0_7
+  context: canvas
+  type: rectangle
+  position:
+    x: 346.72727272727275
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_7
+- id: cross_zone_hub_1_7
+  context: canvas
+  type: rectangle
+  position:
+    x: 346.72727272727275
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_7
+- id: cross_zone_click_8
+  context: canvas
+  type: rectangle
+  position:
+    x: 364.5454545454545
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_8
+- id: cross_zone_hub_0_8
+  context: canvas
+  type: rectangle
+  position:
+    x: 364.5454545454545
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_8
+- id: cross_zone_hub_1_8
+  context: canvas
+  type: rectangle
+  position:
+    x: 364.5454545454545
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_8
+- id: cross_zone_click_9
+  context: canvas
+  type: rectangle
+  position:
+    x: 382.3636363636364
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_9
+- id: cross_zone_hub_0_9
+  context: canvas
+  type: rectangle
+  position:
+    x: 382.3636363636364
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_9
+- id: cross_zone_hub_1_9
+  context: canvas
+  type: rectangle
+  position:
+    x: 382.3636363636364
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_9
+- id: cross_zone_click_10
+  context: canvas
+  type: rectangle
+  position:
+    x: 400.18181818181813
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_10
+- id: cross_zone_hub_0_10
+  context: canvas
+  type: rectangle
+  position:
+    x: 400.18181818181813
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_10
+- id: cross_zone_hub_1_10
+  context: canvas
+  type: rectangle
+  position:
+    x: 400.18181818181813
+    y: 296.0
+  size:
+    width: 17.818181818181817
+    height: 22.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.05
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_step_10
+- id: crossfader_knob
+  context: canvas
+  type: rectangle
+  position:
+    x: "{{ 222 + ((@vm.crossfader + 1) * 0.5) * 180 }}"
+    y: 294
+  size:
+    width: 16
+    height: 24
+  style:
+    fillStyle: "#eef2f7"
+    strokeStyle: "#474f5f"
+    lineWidth: 1.5
+- id: deck_a_transport_0_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 76.0
+    y: 62.0
+  size:
+    width: 42.0
+    height: 18.0
+  style:
+    fillStyle: "#223250"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - play_a
+- id: deck_a_transport_0_label
+  context: canvas
+  type: text
+  position:
+    x: 82.0
+    y: 66.0
+  properties:
+    text: PLAY
+  style:
+    fillStyle: "#e7f1ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - play_a
+- id: deck_a_transport_1_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 122.0
+    y: 62.0
+  size:
+    width: 42.0
+    height: 18.0
+  style:
+    fillStyle: "#223250"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - stop_a
+- id: deck_a_transport_1_label
+  context: canvas
+  type: text
+  position:
+    x: 128.0
+    y: 66.0
+  properties:
+    text: STOP
+  style:
+    fillStyle: "#e7f1ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - stop_a
+- id: deck_a_transport_2_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 168.0
+    y: 62.0
+  size:
+    width: 42.0
+    height: 18.0
+  style:
+    fillStyle: "#223250"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - loop_a_phrase
+- id: deck_a_transport_2_label
+  context: canvas
+  type: text
+  position:
+    x: 174.0
+    y: 66.0
+  properties:
+    text: LOOP
+  style:
+    fillStyle: "#e7f1ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - loop_a_phrase
+- id: deck_a_transport_3_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 214.0
+    y: 62.0
+  size:
+    width: 42.0
+    height: 18.0
+  style:
+    fillStyle: "#223250"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cue_a_drop
+- id: deck_a_transport_3_label
+  context: canvas
+  type: text
+  position:
+    x: 220.0
+    y: 66.0
+  properties:
+    text: CUE
+  style:
+    fillStyle: "#e7f1ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cue_a_drop
+- id: deck_b_transport_0_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 396.0
+    y: 62.0
+  size:
+    width: 42.0
+    height: 18.0
+  style:
+    fillStyle: "#4b213a"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - play_b
+- id: deck_b_transport_0_label
+  context: canvas
+  type: text
+  position:
+    x: 402.0
+    y: 66.0
+  properties:
+    text: PLAY
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - play_b
+- id: deck_b_transport_1_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 442.0
+    y: 62.0
+  size:
+    width: 42.0
+    height: 18.0
+  style:
+    fillStyle: "#4b213a"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - stop_b
+- id: deck_b_transport_1_label
+  context: canvas
+  type: text
+  position:
+    x: 448.0
+    y: 66.0
+  properties:
+    text: STOP
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - stop_b
+- id: deck_b_transport_2_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 488.0
+    y: 62.0
+  size:
+    width: 42.0
+    height: 18.0
+  style:
+    fillStyle: "#4b213a"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - loop_b_phrase
+- id: deck_b_transport_2_label
+  context: canvas
+  type: text
+  position:
+    x: 494.0
+    y: 66.0
+  properties:
+    text: LOOP
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - loop_b_phrase
+- id: deck_b_transport_3_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 534.0
+    y: 62.0
+  size:
+    width: 42.0
+    height: 18.0
+  style:
+    fillStyle: "#4b213a"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cue_b_drop
+- id: deck_b_transport_3_label
+  context: canvas
+  type: text
+  position:
+    x: 540.0
+    y: 66.0
+  properties:
+    text: CUE
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cue_b_drop
+- id: deck_a_pitch_0_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 70.0
+    y: 300.0
+  size:
+    width: 36.0
+    height: 16.0
+  style:
+    fillStyle: "#1d2e49"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_a_down
+- id: deck_a_pitch_0_label
+  context: canvas
+  type: text
+  position:
+    x: 76.0
+    y: 304.0
+  properties:
+    text: A-
+  style:
+    fillStyle: "#d9e9ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_a_down
+- id: deck_a_pitch_1_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 110.0
+    y: 300.0
+  size:
+    width: 36.0
+    height: 16.0
+  style:
+    fillStyle: "#1d2e49"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_a_normal
+- id: deck_a_pitch_1_label
+  context: canvas
+  type: text
+  position:
+    x: 116.0
+    y: 304.0
+  properties:
+    text: A0
+  style:
+    fillStyle: "#d9e9ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_a_normal
+- id: deck_a_pitch_2_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 150.0
+    y: 300.0
+  size:
+    width: 36.0
+    height: 16.0
+  style:
+    fillStyle: "#1d2e49"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_a_up
+- id: deck_a_pitch_2_label
+  context: canvas
+  type: text
+  position:
+    x: 156.0
+    y: 304.0
+  properties:
+    text: A+
+  style:
+    fillStyle: "#d9e9ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_a_up
+- id: deck_b_pitch_0_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 462.0
+    y: 300.0
+  size:
+    width: 36.0
+    height: 16.0
+  style:
+    fillStyle: "#4f233d"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_b_down
+- id: deck_b_pitch_0_label
+  context: canvas
+  type: text
+  position:
+    x: 468.0
+    y: 304.0
+  properties:
+    text: B-
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_b_down
+- id: deck_b_pitch_1_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 502.0
+    y: 300.0
+  size:
+    width: 36.0
+    height: 16.0
+  style:
+    fillStyle: "#4f233d"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_b_normal
+- id: deck_b_pitch_1_label
+  context: canvas
+  type: text
+  position:
+    x: 508.0
+    y: 304.0
+  properties:
+    text: B0
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_b_normal
+- id: deck_b_pitch_2_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 542.0
+    y: 300.0
+  size:
+    width: 36.0
+    height: 16.0
+  style:
+    fillStyle: "#4f233d"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_b_up
+- id: deck_b_pitch_2_label
+  context: canvas
+  type: text
+  position:
+    x: 548.0
+    y: 304.0
+  properties:
+    text: B+
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - pitch_b_up
+- id: cross_buttons_0_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 246.0
+    y: 322.0
+  size:
+    width: 48.0
+    height: 16.0
+  style:
+    fillStyle: "#2c3342"
+    strokeStyle: "#8f9aae"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_left
+- id: cross_buttons_0_label
+  context: canvas
+  type: text
+  position:
+    x: 252.0
+    y: 326.0
+  properties:
+    text: LEFT
+  style:
+    fillStyle: "#eef2f7"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_left
+- id: cross_buttons_1_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 300.0
+    y: 322.0
+  size:
+    width: 48.0
+    height: 16.0
+  style:
+    fillStyle: "#2c3342"
+    strokeStyle: "#8f9aae"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_center
+- id: cross_buttons_1_label
+  context: canvas
+  type: text
+  position:
+    x: 306.0
+    y: 326.0
+  properties:
+    text: CTR
+  style:
+    fillStyle: "#eef2f7"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_center
+- id: cross_buttons_2_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 354.0
+    y: 322.0
+  size:
+    width: 48.0
+    height: 16.0
+  style:
+    fillStyle: "#2c3342"
+    strokeStyle: "#8f9aae"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_right
+- id: cross_buttons_2_label
+  context: canvas
+  type: text
+  position:
+    x: 360.0
+    y: 326.0
+  properties:
+    text: RIGHT
+  style:
+    fillStyle: "#eef2f7"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - cross_right
+- id: deck_a_filter_buttons_0_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 8.0
+    y: 96.0
+  size:
+    width: 24.0
+    height: 42.0
+  style:
+    fillStyle: "#1a2b46"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_a_open
+- id: deck_a_filter_buttons_0_label
+  context: canvas
+  type: text
+  position:
+    x: 14.0
+    y: 100.0
+  properties:
+    text: O
+  style:
+    fillStyle: "#d9e9ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_a_open
+- id: deck_a_filter_buttons_1_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 8.0
+    y: 150.0
+  size:
+    width: 24.0
+    height: 42.0
+  style:
+    fillStyle: "#1a2b46"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_a_sweep
+- id: deck_a_filter_buttons_1_label
+  context: canvas
+  type: text
+  position:
+    x: 14.0
+    y: 154.0
+  properties:
+    text: S
+  style:
+    fillStyle: "#d9e9ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_a_sweep
+- id: deck_a_filter_buttons_2_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 8.0
+    y: 204.0
+  size:
+    width: 24.0
+    height: 42.0
+  style:
+    fillStyle: "#1a2b46"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_a_cut
+- id: deck_a_filter_buttons_2_label
+  context: canvas
+  type: text
+  position:
+    x: 14.0
+    y: 208.0
+  properties:
+    text: C
+  style:
+    fillStyle: "#d9e9ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_a_cut
+- id: deck_b_filter_buttons_0_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 608.0
+    y: 96.0
+  size:
+    width: 24.0
+    height: 42.0
+  style:
+    fillStyle: "#4f233d"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_b_open
+- id: deck_b_filter_buttons_0_label
+  context: canvas
+  type: text
+  position:
+    x: 614.0
+    y: 100.0
+  properties:
+    text: O
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_b_open
+- id: deck_b_filter_buttons_1_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 608.0
+    y: 150.0
+  size:
+    width: 24.0
+    height: 42.0
+  style:
+    fillStyle: "#4f233d"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_b_sweep
+- id: deck_b_filter_buttons_1_label
+  context: canvas
+  type: text
+  position:
+    x: 614.0
+    y: 154.0
+  properties:
+    text: S
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_b_sweep
+- id: deck_b_filter_buttons_2_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 608.0
+    y: 204.0
+  size:
+    width: 24.0
+    height: 42.0
+  style:
+    fillStyle: "#4f233d"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_b_cut
+- id: deck_b_filter_buttons_2_label
+  context: canvas
+  type: text
+  position:
+    x: 614.0
+    y: 208.0
+  properties:
+    text: C
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_b_cut
+- id: deck_a_scratch_0_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 108.0
+    y: 260.0
+  size:
+    width: 54.0
+    height: 16.0
+  style:
+    fillStyle: "#1c2c44"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_a_back
+- id: deck_a_scratch_0_label
+  context: canvas
+  type: text
+  position:
+    x: 114.0
+    y: 264.0
+  properties:
+    text: A <<
+  style:
+    fillStyle: "#d9e9ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_a_back
+- id: deck_a_scratch_1_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 170.0
+    y: 260.0
+  size:
+    width: 54.0
+    height: 16.0
+  style:
+    fillStyle: "#1c2c44"
+    strokeStyle: "#56a0ff"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_a_forward
+- id: deck_a_scratch_1_label
+  context: canvas
+  type: text
+  position:
+    x: 176.0
+    y: 264.0
+  properties:
+    text: A >>
+  style:
+    fillStyle: "#d9e9ff"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_a_forward
+- id: deck_b_scratch_0_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 408.0
+    y: 260.0
+  size:
+    width: 54.0
+    height: 16.0
+  style:
+    fillStyle: "#4c223c"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_b_back
+- id: deck_b_scratch_0_label
+  context: canvas
+  type: text
+  position:
+    x: 414.0
+    y: 264.0
+  properties:
+    text: B <<
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_b_back
+- id: deck_b_scratch_1_button
+  context: canvas
+  type: rectangle
+  position:
+    x: 470.0
+    y: 260.0
+  size:
+    width: 54.0
+    height: 16.0
+  style:
+    fillStyle: "#4c223c"
+    strokeStyle: "#ff8ab8"
+    lineWidth: 1
+    borderRadius: 4
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_b_forward
+- id: deck_b_scratch_1_label
+  context: canvas
+  type: text
+  position:
+    x: 476.0
+    y: 264.0
+  properties:
+    text: B >>
+  style:
+    fillStyle: "#ffe8f3"
+    fontSize: 9
+    fontFamily: monospace
+    fontWeight: bold
+  callbacks:
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_b_forward
+- id: dj_controls
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 1
+    height: 1
+  style:
+    fillStyle: rgba(0,0,0,0)
+  callbacks:
+    onKeyDown:
+      '1': play_a
+      '2': stop_a
+      '3': loop_a_phrase
+      '4': loop_a_clear
+      '5': cue_a_drop
+      '8': play_b
+      '9': stop_b
+      '0': loop_b_phrase
+      "-": loop_b_clear
+      "=": cue_b_drop
+      q: cross_left
+      w: cross_center
+      e: cross_right
+      a: pitch_a_down
+      s: pitch_a_normal
+      d: pitch_a_up
+      j: pitch_b_down
+      k: pitch_b_normal
+      l: pitch_b_up
+      z: filter_a_open
+      x: filter_a_sweep
+      c: filter_a_cut
+      n: filter_b_open
+      m: filter_b_sweep
+      ",": filter_b_cut
+      Space: stop_all
+    onKeyHeld:
+      ArrowLeft: scratch_a_back
+      ArrowRight: scratch_a_forward
+      u: scratch_b_back
+      i: scratch_b_forward
+  actions:
+    play_a:
+      sequence:
+      - play_a_audio
+      - play_a_state
+    play_a_audio:
+      audio:
+        op: play
+        channel: deck_a
+        src: '{{ @vm.deckA.src ?? "assets/audio/voices/verse.mp3" }}'
+        loop: false
+        volume: 0.85
+        pitch: 1.0
+        track:
+          bpm: "{{ @vm.deckA.track.bpm ?? 92.0 }}"
+          firstBeatSeconds: "{{ @vm.deckA.track.firstBeatSeconds ?? 0.08 }}"
+          beatsPerBar: "{{ @vm.deckA.track.beatsPerBar ?? 4 }}"
+        positionBeat: 0.0
+    play_a_state:
+      stateMutations:
+      - path: vm.deckA.playing
+        operation: set
+        value: true
+      - path: vm.deckA.loopLabel
+        operation: set
+        value: 'off'
+    stop_a:
+      sequence:
+      - stop_a_audio
+      - stop_a_state
+    stop_a_audio:
+      audio:
+        op: stop
+        channel: deck_a
+    stop_a_state:
+      stateMutations:
+      - path: vm.deckA.playing
+        operation: set
+        value: false
+      - path: vm.deckA.loopLabel
+        operation: set
+        value: 'off'
+    play_b:
+      sequence:
+      - play_b_audio
+      - play_b_state
+    play_b_audio:
+      audio:
+        op: play
+        channel: deck_b
+        src: '{{ @vm.deckB.src ?? "assets/audio/voices/echo.mp3" }}'
+        loop: false
+        volume: 0.85
+        pitch: 1.0
+        track:
+          bpm: "{{ @vm.deckB.track.bpm ?? 92.0 }}"
+          firstBeatSeconds: "{{ @vm.deckB.track.firstBeatSeconds ?? 0.12 }}"
+          beatsPerBar: "{{ @vm.deckB.track.beatsPerBar ?? 4 }}"
+        positionBeat: 0.0
+    play_b_state:
+      stateMutations:
+      - path: vm.deckB.playing
+        operation: set
+        value: true
+      - path: vm.deckB.loopLabel
+        operation: set
+        value: 'off'
+    stop_b:
+      sequence:
+      - stop_b_audio
+      - stop_b_state
+    stop_b_audio:
+      audio:
+        op: stop
+        channel: deck_b
+    stop_b_state:
+      stateMutations:
+      - path: vm.deckB.playing
+        operation: set
+        value: false
+      - path: vm.deckB.loopLabel
+        operation: set
+        value: 'off'
+    stop_all:
+      sequence:
+      - stop_a
+      - stop_b
+      - stop_all_state
+    stop_all_state:
+      stateMutations:
+      - path: vm.lastGesture
+        operation: set
+        value: stop
+    loop_a_phrase:
+      sequence:
+      - loop_a_phrase_audio
+      - loop_a_phrase_state
+    loop_a_phrase_audio:
+      audio:
+        op: setLoop
+        channel: deck_a
+        startBeat: 0.0
+        endBeat: 32.0
+        track:
+          bpm: "{{ @vm.deckA.track.bpm ?? 92.0 }}"
+          firstBeatSeconds: "{{ @vm.deckA.track.firstBeatSeconds ?? 0.08 }}"
+          beatsPerBar: "{{ @vm.deckA.track.beatsPerBar ?? 4 }}"
+    loop_a_phrase_state:
+      stateMutations:
+      - path: vm.deckA.loopLabel
+        operation: set
+        value: 0-32
+      - path: vm.lastGesture
+        operation: set
+        value: A loop 0-32
+    loop_a_clear:
+      sequence:
+      - loop_a_clear_audio
+      - loop_a_clear_state
+    loop_a_clear_audio:
+      audio:
+        op: clearLoop
+        channel: deck_a
+    loop_a_clear_state:
+      stateMutations:
+      - path: vm.deckA.loopLabel
+        operation: set
+        value: 'off'
+      - path: vm.lastGesture
+        operation: set
+        value: A loop off
+    cue_a_drop:
+      sequence:
+      - cue_a_drop_audio
+      - cue_a_drop_state
+    cue_a_drop_audio:
+      audio:
+        op: seek
+        channel: deck_a
+        positionBeat: 16.0
+        track:
+          bpm: "{{ @vm.deckA.track.bpm ?? 92.0 }}"
+          firstBeatSeconds: "{{ @vm.deckA.track.firstBeatSeconds ?? 0.08 }}"
+          beatsPerBar: "{{ @vm.deckA.track.beatsPerBar ?? 4 }}"
+    cue_a_drop_state:
+      stateMutations:
+      - path: vm.lastGesture
+        operation: set
+        value: A cue @16
+    loop_b_phrase:
+      sequence:
+      - loop_b_phrase_audio
+      - loop_b_phrase_state
+    loop_b_phrase_audio:
+      audio:
+        op: setLoop
+        channel: deck_b
+        startBeat: 16.0
+        endBeat: 48.0
+        track:
+          bpm: "{{ @vm.deckB.track.bpm ?? 92.0 }}"
+          firstBeatSeconds: "{{ @vm.deckB.track.firstBeatSeconds ?? 0.12 }}"
+          beatsPerBar: "{{ @vm.deckB.track.beatsPerBar ?? 4 }}"
+    loop_b_phrase_state:
+      stateMutations:
+      - path: vm.deckB.loopLabel
+        operation: set
+        value: 16-48
+      - path: vm.lastGesture
+        operation: set
+        value: B loop 16-48
+    loop_b_clear:
+      sequence:
+      - loop_b_clear_audio
+      - loop_b_clear_state
+    loop_b_clear_audio:
+      audio:
+        op: clearLoop
+        channel: deck_b
+    loop_b_clear_state:
+      stateMutations:
+      - path: vm.deckB.loopLabel
+        operation: set
+        value: 'off'
+      - path: vm.lastGesture
+        operation: set
+        value: B loop off
+    cue_b_drop:
+      sequence:
+      - cue_b_drop_audio
+      - cue_b_drop_state
+    cue_b_drop_audio:
+      audio:
+        op: seek
+        channel: deck_b
+        positionBeat: 24.0
+        track:
+          bpm: "{{ @vm.deckB.track.bpm ?? 92.0 }}"
+          firstBeatSeconds: "{{ @vm.deckB.track.firstBeatSeconds ?? 0.12 }}"
+          beatsPerBar: "{{ @vm.deckB.track.beatsPerBar ?? 4 }}"
+    cue_b_drop_state:
+      stateMutations:
+      - path: vm.lastGesture
+        operation: set
+        value: B cue @24
+    cross_step_0:
+      sequence:
+      - cross_step_0_deck_a
+      - cross_step_0_deck_b
+      - cross_step_0_state
+    cross_step_0_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 1.0
+    cross_step_0_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 0.15
+    cross_step_0_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: -1.0
+      - path: vm.mixLabel
+        operation: set
+        value: LEFT
+      - path: vm.deckA.volume
+        operation: set
+        value: 1.0
+      - path: vm.deckB.volume
+        operation: set
+        value: 0.15
+    cross_step_1:
+      sequence:
+      - cross_step_1_deck_a
+      - cross_step_1_deck_b
+      - cross_step_1_state
+    cross_step_1_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 0.915
+    cross_step_1_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 0.235
+    cross_step_1_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: -0.8
+      - path: vm.mixLabel
+        operation: set
+        value: LEFT
+      - path: vm.deckA.volume
+        operation: set
+        value: 0.915
+      - path: vm.deckB.volume
+        operation: set
+        value: 0.235
+    cross_step_2:
+      sequence:
+      - cross_step_2_deck_a
+      - cross_step_2_deck_b
+      - cross_step_2_state
+    cross_step_2_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 0.83
+    cross_step_2_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 0.32
+    cross_step_2_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: -0.6
+      - path: vm.mixLabel
+        operation: set
+        value: BLEND 20%B
+      - path: vm.deckA.volume
+        operation: set
+        value: 0.83
+      - path: vm.deckB.volume
+        operation: set
+        value: 0.32
+    cross_step_3:
+      sequence:
+      - cross_step_3_deck_a
+      - cross_step_3_deck_b
+      - cross_step_3_state
+    cross_step_3_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 0.745
+    cross_step_3_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 0.405
+    cross_step_3_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: -0.4
+      - path: vm.mixLabel
+        operation: set
+        value: BLEND 30%B
+      - path: vm.deckA.volume
+        operation: set
+        value: 0.745
+      - path: vm.deckB.volume
+        operation: set
+        value: 0.405
+    cross_step_4:
+      sequence:
+      - cross_step_4_deck_a
+      - cross_step_4_deck_b
+      - cross_step_4_state
+    cross_step_4_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 0.6599999999999999
+    cross_step_4_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 0.49
+    cross_step_4_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: -0.19999999999999996
+      - path: vm.mixLabel
+        operation: set
+        value: BLEND 40%B
+      - path: vm.deckA.volume
+        operation: set
+        value: 0.6599999999999999
+      - path: vm.deckB.volume
+        operation: set
+        value: 0.49
+    cross_step_5:
+      sequence:
+      - cross_step_5_deck_a
+      - cross_step_5_deck_b
+      - cross_step_5_state
+    cross_step_5_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 0.575
+    cross_step_5_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 0.575
+    cross_step_5_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: 0.0
+      - path: vm.mixLabel
+        operation: set
+        value: CENTER
+      - path: vm.deckA.volume
+        operation: set
+        value: 0.575
+      - path: vm.deckB.volume
+        operation: set
+        value: 0.575
+    cross_step_6:
+      sequence:
+      - cross_step_6_deck_a
+      - cross_step_6_deck_b
+      - cross_step_6_state
+    cross_step_6_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 0.49
+    cross_step_6_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 0.66
+    cross_step_6_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: 0.19999999999999996
+      - path: vm.mixLabel
+        operation: set
+        value: BLEND 60%B
+      - path: vm.deckA.volume
+        operation: set
+        value: 0.49
+      - path: vm.deckB.volume
+        operation: set
+        value: 0.66
+    cross_step_7:
+      sequence:
+      - cross_step_7_deck_a
+      - cross_step_7_deck_b
+      - cross_step_7_state
+    cross_step_7_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 0.405
+    cross_step_7_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 0.745
+    cross_step_7_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: 0.3999999999999999
+      - path: vm.mixLabel
+        operation: set
+        value: BLEND 70%B
+      - path: vm.deckA.volume
+        operation: set
+        value: 0.405
+      - path: vm.deckB.volume
+        operation: set
+        value: 0.745
+    cross_step_8:
+      sequence:
+      - cross_step_8_deck_a
+      - cross_step_8_deck_b
+      - cross_step_8_state
+    cross_step_8_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 0.31999999999999995
+    cross_step_8_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 0.8300000000000001
+    cross_step_8_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: 0.6000000000000001
+      - path: vm.mixLabel
+        operation: set
+        value: BLEND 80%B
+      - path: vm.deckA.volume
+        operation: set
+        value: 0.31999999999999995
+      - path: vm.deckB.volume
+        operation: set
+        value: 0.8300000000000001
+    cross_step_9:
+      sequence:
+      - cross_step_9_deck_a
+      - cross_step_9_deck_b
+      - cross_step_9_state
+    cross_step_9_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 0.235
+    cross_step_9_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 0.915
+    cross_step_9_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: 0.8
+      - path: vm.mixLabel
+        operation: set
+        value: RIGHT
+      - path: vm.deckA.volume
+        operation: set
+        value: 0.235
+      - path: vm.deckB.volume
+        operation: set
+        value: 0.915
+    cross_step_10:
+      sequence:
+      - cross_step_10_deck_a
+      - cross_step_10_deck_b
+      - cross_step_10_state
+    cross_step_10_deck_a:
+      audio:
+        op: setVolume
+        channel: deck_a
+        volume: 0.15000000000000002
+    cross_step_10_deck_b:
+      audio:
+        op: setVolume
+        channel: deck_b
+        volume: 1.0
+    cross_step_10_state:
+      stateMutations:
+      - path: vm.crossfader
+        operation: set
+        value: 1.0
+      - path: vm.mixLabel
+        operation: set
+        value: RIGHT
+      - path: vm.deckA.volume
+        operation: set
+        value: 0.15000000000000002
+      - path: vm.deckB.volume
+        operation: set
+        value: 1.0
+    cross_left:
+      sequence:
+      - cross_step_0
+    cross_center:
+      sequence:
+      - cross_step_5
+    cross_right:
+      sequence:
+      - cross_step_10
+    pitch_a_down:
+      sequence:
+      - pitch_a_down_audio
+      - pitch_a_down_state
+    pitch_a_down_audio:
+      audio:
+        op: setPitch
+        channel: deck_a
+        pitch: 0.92
+    pitch_a_down_state:
+      stateMutations:
+      - path: vm.deckA.pitch
+        operation: set
+        value: 0.92
+    pitch_a_normal:
+      sequence:
+      - pitch_a_normal_audio
+      - pitch_a_normal_state
+    pitch_a_normal_audio:
+      audio:
+        op: setPitch
+        channel: deck_a
+        pitch: 1.0
+    pitch_a_normal_state:
+      stateMutations:
+      - path: vm.deckA.pitch
+        operation: set
+        value: 1.0
+    pitch_a_up:
+      sequence:
+      - pitch_a_up_audio
+      - pitch_a_up_state
+    pitch_a_up_audio:
+      audio:
+        op: setPitch
+        channel: deck_a
+        pitch: 1.08
+    pitch_a_up_state:
+      stateMutations:
+      - path: vm.deckA.pitch
+        operation: set
+        value: 1.08
+    pitch_b_down:
+      sequence:
+      - pitch_b_down_audio
+      - pitch_b_down_state
+    pitch_b_down_audio:
+      audio:
+        op: setPitch
+        channel: deck_b
+        pitch: 0.92
+    pitch_b_down_state:
+      stateMutations:
+      - path: vm.deckB.pitch
+        operation: set
+        value: 0.92
+    pitch_b_normal:
+      sequence:
+      - pitch_b_normal_audio
+      - pitch_b_normal_state
+    pitch_b_normal_audio:
+      audio:
+        op: setPitch
+        channel: deck_b
+        pitch: 1.0
+    pitch_b_normal_state:
+      stateMutations:
+      - path: vm.deckB.pitch
+        operation: set
+        value: 1.0
+    pitch_b_up:
+      sequence:
+      - pitch_b_up_audio
+      - pitch_b_up_state
+    pitch_b_up_audio:
+      audio:
+        op: setPitch
+        channel: deck_b
+        pitch: 1.08
+    pitch_b_up_state:
+      stateMutations:
+      - path: vm.deckB.pitch
+        operation: set
+        value: 1.08
+    filter_a_open:
+      sequence:
+      - filter_a_open_audio
+      - filter_a_open_state
+    filter_a_open_audio:
+      audio:
+        op: clearFilter
+        channel: deck_a
+    filter_a_open_state:
+      stateMutations:
+      - path: vm.deckA.filterLabel
+        operation: set
+        value: open
+      - path: vm.deckA.filterHz
+        operation: set
+        value: 16000.0
+      - path: vm.lastGesture
+        operation: set
+        value: A filter open
+    filter_a_sweep:
+      sequence:
+      - filter_a_sweep_audio
+      - filter_a_sweep_state
+    filter_a_sweep_audio:
+      audio:
+        op: setFilter
+        channel: deck_a
+        filter:
+          type: lowpass
+          frequency: 1800.0
+          resonance: 2.2
+          wet: 1.0
+    filter_a_sweep_state:
+      stateMutations:
+      - path: vm.deckA.filterLabel
+        operation: set
+        value: sweep
+      - path: vm.deckA.filterHz
+        operation: set
+        value: 1800.0
+      - path: vm.lastGesture
+        operation: set
+        value: A filter sweep
+    filter_a_cut:
+      sequence:
+      - filter_a_cut_audio
+      - filter_a_cut_state
+    filter_a_cut_audio:
+      audio:
+        op: setFilter
+        channel: deck_a
+        filter:
+          type: lowpass
+          frequency: 420.0
+          resonance: 3.8
+          wet: 1.0
+    filter_a_cut_state:
+      stateMutations:
+      - path: vm.deckA.filterLabel
+        operation: set
+        value: cut
+      - path: vm.deckA.filterHz
+        operation: set
+        value: 420.0
+      - path: vm.lastGesture
+        operation: set
+        value: A filter cut
+    filter_b_open:
+      sequence:
+      - filter_b_open_audio
+      - filter_b_open_state
+    filter_b_open_audio:
+      audio:
+        op: clearFilter
+        channel: deck_b
+    filter_b_open_state:
+      stateMutations:
+      - path: vm.deckB.filterLabel
+        operation: set
+        value: open
+      - path: vm.deckB.filterHz
+        operation: set
+        value: 16000.0
+      - path: vm.lastGesture
+        operation: set
+        value: B filter open
+    filter_b_sweep:
+      sequence:
+      - filter_b_sweep_audio
+      - filter_b_sweep_state
+    filter_b_sweep_audio:
+      audio:
+        op: setFilter
+        channel: deck_b
+        filter:
+          type: lowpass
+          frequency: 1800.0
+          resonance: 2.2
+          wet: 1.0
+    filter_b_sweep_state:
+      stateMutations:
+      - path: vm.deckB.filterLabel
+        operation: set
+        value: sweep
+      - path: vm.deckB.filterHz
+        operation: set
+        value: 1800.0
+      - path: vm.lastGesture
+        operation: set
+        value: B filter sweep
+    filter_b_cut:
+      sequence:
+      - filter_b_cut_audio
+      - filter_b_cut_state
+    filter_b_cut_audio:
+      audio:
+        op: setFilter
+        channel: deck_b
+        filter:
+          type: lowpass
+          frequency: 420.0
+          resonance: 3.8
+          wet: 1.0
+    filter_b_cut_state:
+      stateMutations:
+      - path: vm.deckB.filterLabel
+        operation: set
+        value: cut
+      - path: vm.deckB.filterHz
+        operation: set
+        value: 420.0
+      - path: vm.lastGesture
+        operation: set
+        value: B filter cut
+    scratch_a_back:
+      sequence:
+      - scratch_a_back_audio
+      - scratch_a_back_state
+    scratch_a_back_audio:
+      audio:
+        op: scratch
+        channel: deck_a
+        deltaBeats: -0.0625
+        track:
+          bpm: "{{ @vm.deckA.track.bpm ?? 92.0 }}"
+          firstBeatSeconds: "{{ @vm.deckA.track.firstBeatSeconds ?? 0.08 }}"
+          beatsPerBar: "{{ @vm.deckA.track.beatsPerBar ?? 4 }}"
+    scratch_a_back_state:
+      stateMutations:
+      - path: vm.deckA.scratchHits
+        operation: increment
+        value: 1
+      - path: vm.lastGesture
+        operation: set
+        value: A <<
+    scratch_a_forward:
+      sequence:
+      - scratch_a_forward_audio
+      - scratch_a_forward_state
+    scratch_a_forward_audio:
+      audio:
+        op: scratch
+        channel: deck_a
+        deltaBeats: 0.0625
+        track:
+          bpm: "{{ @vm.deckA.track.bpm ?? 92.0 }}"
+          firstBeatSeconds: "{{ @vm.deckA.track.firstBeatSeconds ?? 0.08 }}"
+          beatsPerBar: "{{ @vm.deckA.track.beatsPerBar ?? 4 }}"
+    scratch_a_forward_state:
+      stateMutations:
+      - path: vm.deckA.scratchHits
+        operation: increment
+        value: 1
+      - path: vm.lastGesture
+        operation: set
+        value: A >>
+    scratch_b_back:
+      sequence:
+      - scratch_b_back_audio
+      - scratch_b_back_state
+    scratch_b_back_audio:
+      audio:
+        op: scratch
+        channel: deck_b
+        deltaBeats: -0.0625
+        track:
+          bpm: "{{ @vm.deckB.track.bpm ?? 92.0 }}"
+          firstBeatSeconds: "{{ @vm.deckB.track.firstBeatSeconds ?? 0.12 }}"
+          beatsPerBar: "{{ @vm.deckB.track.beatsPerBar ?? 4 }}"
+    scratch_b_back_state:
+      stateMutations:
+      - path: vm.deckB.scratchHits
+        operation: increment
+        value: 1
+      - path: vm.lastGesture
+        operation: set
+        value: B <<
+    scratch_b_forward:
+      sequence:
+      - scratch_b_forward_audio
+      - scratch_b_forward_state
+    scratch_b_forward_audio:
+      audio:
+        op: scratch
+        channel: deck_b
+        deltaBeats: 0.0625
+        track:
+          bpm: "{{ @vm.deckB.track.bpm ?? 92.0 }}"
+          firstBeatSeconds: "{{ @vm.deckB.track.firstBeatSeconds ?? 0.12 }}"
+          beatsPerBar: "{{ @vm.deckB.track.beatsPerBar ?? 4 }}"
+    scratch_b_forward_state:
+      stateMutations:
+      - path: vm.deckB.scratchHits
+        operation: increment
+        value: 1
+      - path: vm.lastGesture
+        operation: set
+        value: B >>
+- id: deck_a_scratch_back_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 88.0
+    y: 88.0
+  size:
+    width: 80.0
+    height: 164.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.03
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_a_back
+- id: deck_a_scratch_forward_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 168.0
+    y: 88.0
+  size:
+    width: 84.0
+    height: 164.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.03
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_a_forward
+- id: deck_b_scratch_back_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 388.0
+    y: 88.0
+  size:
+    width: 80.0
+    height: 164.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.03
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_b_back
+- id: deck_b_scratch_forward_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 468.0
+    y: 88.0
+  size:
+    width: 84.0
+    height: 164.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.x
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.03
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - scratch_b_forward
+- id: filter_a_open_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 36.0
+    y: 90.0
+  size:
+    width: 26.0
+    height: 54.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.09
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_a_open
+- id: filter_a_sweep_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 36.0
+    y: 144.0
+  size:
+    width: 26.0
+    height: 54.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.09
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_a_sweep
+- id: filter_a_cut_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 36.0
+    y: 198.0
+  size:
+    width: 26.0
+    height: 52.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.09
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_a_cut
+- id: filter_b_open_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 578.0
+    y: 90.0
+  size:
+    width: 26.0
+    height: 54.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.09
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_b_open
+- id: filter_b_sweep_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 578.0
+    y: 144.0
+  size:
+    width: 26.0
+    height: 54.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.09
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_b_sweep
+- id: filter_b_cut_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 578.0
+    y: 198.0
+  size:
+    width: 26.0
+    height: 52.0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.09
+  callbacks:
+    onHubHit: dispatch
+    onClick: dispatch
+  actions:
+    dispatch:
+      target: dj_controls
+      sequence:
+      - filter_b_cut
+- id: left_hand_cursor
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (@hub.tracker.hands.left.fingers.index.tip.x ?? 0.5) * 640 }}"
+    y: "{{ (@hub.tracker.hands.left.fingers.index.tip.y ?? 0.5) * 360 }}"
+  size:
+    radius: 8
+  style:
+    fillStyle: rgba(86,160,255,0.32)
+    strokeStyle: "#9cccff"
+    lineWidth: 1
+- id: right_hand_cursor
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (@hub.tracker.hands.right.fingers.index.tip.x ?? 0.5) * 640 }}"
+    y: "{{ (@hub.tracker.hands.right.fingers.index.tip.y ?? 0.5) * 360 }}"
+  size:
+    radius: 8
+  style:
+    fillStyle: rgba(255,132,181,0.32)
+    strokeStyle: "#ffc2dc"
+    lineWidth: 1
+domLayer:
+- id: dj_title
+  context: dom
+  type: div
+  position:
+    x: 0
+    y: 10
+  size:
+    width: 640.0
+  properties:
+    text: VISMAN DJ DEMO  |  Deck A/B  +  Crossfader  +  Scratch/Filter
+  style:
+    color: "#f2f5fb"
+    fontSize: 14
+    fontWeight: bold
+    textAlign: center
+- id: dj_state_line
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 330
+  size:
+    width: 600
+  properties:
+    text: Mix {{ @vm.mixLabel }} ({{ @vm.crossfader }})  |  A src={{ @vm.deckA.sourceLabel
+      }} play={{ @vm.deckA.playing }} pitch={{ @vm.deckA.pitch }} loop={{ @vm.deckA.loopLabel
+      }} filter={{ @vm.deckA.filterLabel }} hits={{ @vm.deckA.scratchHits }}  |  B
+      src={{ @vm.deckB.sourceLabel }} play={{ @vm.deckB.playing }} pitch={{ @vm.deckB.pitch
+      }} loop={{ @vm.deckB.loopLabel }} filter={{ @vm.deckB.filterLabel }} hits={{
+      @vm.deckB.scratchHits }}
+  style:
+    color: "#e2e7f0"
+    fontSize: 11
+- id: dj_help_line
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 28
+  size:
+    width: 600
+  properties:
+    text: 'Keys: 1..5 deck A play/stop/loop/cue, 8/9/0/-/= deck B play/stop/loop/cue,
+      Q/W/E crossfader, A/S/D + J/K/L pitch, Z/X/C + N/M/, filter, hold ArrowLeft/ArrowRight
+      and U/I to scratch.'
+  style:
+    color: "#c6cfde"
+    fontSize: 10
+- id: dj_last_gesture
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 46
+  size:
+    width: 420
+  properties:
+    text: 'Last gesture: {{ @vm.lastGesture }}'
+  style:
+    color: "#d4dcef"
+    fontSize: 11

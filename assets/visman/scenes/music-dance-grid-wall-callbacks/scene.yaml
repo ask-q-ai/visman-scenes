@@ -1,0 +1,253 @@
+---
+viewport:
+  width: 960
+  height: 540
+  fit: contain
+  align: center
+pulse:
+  bpm: 124
+  beatsPerBar: 4
+  subdivisions: 16
+  swing: 0
+vm_state:
+  phaseGate: 0
+  accentGate: 0
+  hueFlip: 0
+  slideOffset: 0
+  liftOffset: 0
+objects:
+- id: music-wall-cb-bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 960
+    height: 540
+  style:
+    fillGradient:
+      type: linear
+      from:
+        x: 0.0
+        y: 0.0
+      to:
+        x: 0.0
+        y: 1.0
+      colors:
+      - "#070B18"
+      - "#0E1A34"
+      - "#102646"
+      stops:
+      - 0.0
+      - 0.56
+      - 1.0
+    fillStyle: "#070B18"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: music-wall-cb-aura
+  context: canvas
+  type: circle
+  position:
+    x: 480
+    y: 270
+  size:
+    radius: "{{ 352 + (@vm.accentGate ?? 0) * 28 + Math.sin((@vm.pulse?.beatPhase
+      ?? @vm.pulse?.phase ?? 0) * 6.283185307179586) * 10 }}"
+  opacity: "{{ 0.26 + (@vm.accentGate ?? 0) * 0.08 }}"
+  style:
+    fillGradient:
+      type: radial
+      center:
+        x: 0.5
+        y: 0.5
+      radius: 1.0
+      colors:
+      - rgba(108,246,255,0.36)
+      - rgba(61,225,255,0.15)
+      - rgba(26,164,220,0.02)
+      - rgba(0,0,0,0.0)
+      stops:
+      - 0.0
+      - 0.36
+      - 0.7
+      - 1.0
+    fillStyle: rgba(88,240,255,0.24)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: dance-cb-tile-{row}-{col}
+  repeat:
+    rows: 8
+    cols: 14
+  context: canvas
+  type: rectangle
+  position:
+    x: "{{ 88 + col * 56 + (@vm.slideOffset ?? 0) + (((@hub.tracker?.hands?.left?.fingers?.index?.tip?.x
+      ?? 0.5) - 0.5) * 36) }}"
+    y: "{{ 58 + row * 56 - (@vm.liftOffset ?? 0) + (((@hub.tracker?.hands?.right?.fingers?.index?.tip?.y
+      ?? 0.5) - 0.5) * 28) }}"
+  size:
+    width: "{{ 30 + (@vm.phaseGate ?? 0) * 8 + (@vm.accentGate ?? 0) * 6 + ((@hub.tracker?.gesture?.left?.palm_down_confidence
+      ?? 0) * 7) }}"
+    height: "{{ 30 + (@vm.phaseGate ?? 0) * 8 + (@vm.accentGate ?? 0) * 6 + ((@hub.tracker?.gesture?.left?.palm_down_confidence
+      ?? 0) * 7) }}"
+  opacity: "{{ 0.44 + (@vm.accentGate ?? 0) * 0.32 + (@vm.phaseGate ?? 0) * 0.12 +
+    ((@hub.tracker?.gesture?.right?.palm_down_confidence ?? 0) * 0.12) }}"
+  style:
+    borderRadius: 8
+    fillStyle: "{{ (@vm.hueFlip ?? 0) == 0 ? (((@hub.tracker?.hands?.right?.fingers?.index?.tip?.x
+      ?? 0.5) > 0.5) ? '#FF8AB4' : '#64F7FF') : (((@hub.tracker?.hands?.left?.fingers?.index?.tip?.x
+      ?? 0.5) > 0.5) ? '#FFD36E' : '#9DFF7A') }}"
+    strokeStyle: "{{ (@vm.accentGate ?? 0) > 0.15 ? '#FFFFFF' : 'rgba(224,255,245,0.8)'
+      }}"
+    lineWidth: 1.2
+    shadowColor: rgba(120,255,230,0.44)
+    shadowBlur: 10
+- id: music-wall-cb-frame
+  context: canvas
+  type: rectangle
+  position:
+    x: 68
+    y: 38
+  size:
+    width: 824
+    height: 464
+  style:
+    borderRadius: 16
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(174,248,255,0.28)
+    lineWidth: 2
+- id: music-wall-cb-driver
+  context: canvas
+  type: circle
+  position:
+    x: -30
+    y: -30
+  size:
+    radius: 1
+  opacity: 0
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  callbacks:
+    onBeat: beat_tick
+    onDownbeat: bar_accent
+    on8th: slide_flip
+    on16th: decay_tick
+  actions:
+    beat_tick:
+      stateMutations:
+      - path: vm.phaseGate
+        operation: set
+        value: "{{ (@hub.tracker?.gesture?.left?.palm_down_confidence ?? 0) > 0.35
+          ? 1 : (@vm.phaseGate == 0 ? 1 : 0) }}"
+      - path: vm.hueFlip
+        operation: set
+        value: "{{ @vm.hueFlip == 0 ? 1 : 0 }}"
+    slide_flip:
+      stateMutations:
+      - path: vm.slideOffset
+        operation: set
+        value: "{{ ((@hub.tracker?.hands?.left?.fingers?.index?.tip?.x ?? 0.5) - 0.5)
+          * 20 }}"
+    bar_accent:
+      stateMutations:
+      - path: vm.accentGate
+        operation: set
+        value: "{{ 0.45 + ((@hub.tracker?.gesture?.right?.palm_down_confidence ??
+          0) * 0.55) }}"
+      - path: vm.liftOffset
+        operation: set
+        value: "{{ 6 + ((1 - (@hub.tracker?.hands?.right?.fingers?.index?.tip?.y ??
+          0.5)) * 16) }}"
+    decay_tick:
+      stateMutations:
+      - path: vm.accentGate
+        operation: set
+        value: "{{ (@vm.accentGate ?? 0) > 0 ? ((@vm.accentGate ?? 0) - 0.08) : 0
+          }}"
+      - path: vm.liftOffset
+        operation: set
+        value: "{{ (@vm.liftOffset ?? 0) > 0 ? ((@vm.liftOffset ?? 0) - 1.4) : 0 }}"
+      - path: vm.slideOffset
+        operation: set
+        value: "{{ (@vm.slideOffset ?? 0) * 0.86 }}"
+- id: music-wall-cb-hand-ring
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (((@hub.tracker?.hands?.left?.fingers?.index?.tip?.x ?? 0.5) + (@hub.tracker?.hands?.right?.fingers?.index?.tip?.x
+      ?? 0.5)) * 0.5) * 960 }}"
+    y: "{{ (((@hub.tracker?.hands?.left?.fingers?.index?.tip?.y ?? 0.5) + (@hub.tracker?.hands?.right?.fingers?.index?.tip?.y
+      ?? 0.5)) * 0.5) * 540 }}"
+  size:
+    radius: "{{ 18 + (((@hub.tracker?.hands?.left?.fingers?.index?.tip?.x ?? 0.5)
+      > (@hub.tracker?.hands?.right?.fingers?.index?.tip?.x ?? 0.5) ? ((@hub.tracker?.hands?.left?.fingers?.index?.tip?.x
+      ?? 0.5) - (@hub.tracker?.hands?.right?.fingers?.index?.tip?.x ?? 0.5)) : ((@hub.tracker?.hands?.right?.fingers?.index?.tip?.x
+      ?? 0.5) - (@hub.tracker?.hands?.left?.fingers?.index?.tip?.x ?? 0.5))) * 120)
+      }}"
+  opacity: "{{ 0.14 + (@vm.accentGate ?? 0) * 0.35 }}"
+  style:
+    fillStyle: rgba(0,0,0,0)
+    strokeStyle: rgba(203,248,255,0.85)
+    lineWidth: 2
+    shadowColor: rgba(149,240,255,0.58)
+    shadowBlur: 18
+- id: music-wall-cb-left-cursor
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (@hub.tracker?.hands?.left?.fingers?.index?.tip?.x ?? 0.5) * 960 }}"
+    y: "{{ (@hub.tracker?.hands?.left?.fingers?.index?.tip?.y ?? 0.5) * 540 }}"
+  size:
+    radius: "{{ 8 + ((@hub.tracker?.gesture?.left?.palm_down_confidence ?? 0) * 10)
+      }}"
+  style:
+    fillStyle: rgba(100,247,255,0.74)
+    strokeStyle: "#EFFFFC"
+    lineWidth: 1.4
+    shadowColor: rgba(86,235,255,0.62)
+    shadowBlur: 14
+- id: music-wall-cb-right-cursor
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (@hub.tracker?.hands?.right?.fingers?.index?.tip?.x ?? 0.5) * 960 }}"
+    y: "{{ (@hub.tracker?.hands?.right?.fingers?.index?.tip?.y ?? 0.5) * 540 }}"
+  size:
+    radius: "{{ 8 + ((@hub.tracker?.gesture?.right?.palm_down_confidence ?? 0) * 10)
+      }}"
+  style:
+    fillStyle: rgba(255,138,180,0.72)
+    strokeStyle: "#FFF4FB"
+    lineWidth: 1.4
+    shadowColor: rgba(255,116,176,0.54)
+    shadowBlur: 14
+- id: music-wall-cb-title
+  context: dom
+  type: div
+  position:
+    x: 28
+    y: 16
+  properties:
+    text: PULSE GRID WALL (CALLBACKS)
+  style:
+    color: "#E8FEFF"
+    fontSize: 22
+    fontFamily: monospace
+    fontWeight: bold
+- id: music-wall-cb-readout
+  context: dom
+  type: div
+  position:
+    x: 28
+    y: 44
+  properties:
+    text: BPM {{ @vm.pulse.bpm }} | accent {{ @vm.accentGate ?? 0 }} | Lx {{ @hub.tracker?.hands?.left?.fingers?.index?.tip?.x
+      ?? 0.5 }} | Ry {{ @hub.tracker?.hands?.right?.fingers?.index?.tip?.y ?? 0.5
+      }} | live finger choreography
+  style:
+    color: rgba(232,254,255,0.84)
+    fontSize: 12
+    fontFamily: monospace

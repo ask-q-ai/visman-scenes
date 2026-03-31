@@ -1,0 +1,144 @@
+---
+effects:
+  fluid:
+    enabled: true
+    color: "#1565C0"
+    particleCount: 180
+    renderMode: blobs
+    gravityMagnitude: 0
+    interactionRadius: 50
+    stiffness: 1.0
+    reactToObjects: true
+  shader:
+    preset: vignette
+    intensity: 0.4
+objects:
+- id: ball-big
+  type: circle
+  context: canvas
+  position:
+    x: 320
+    y: 180
+  size:
+    radius: 22
+  style:
+    fillStyle: "#FF9800"
+    strokeStyle: "#E65100"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    vx: 60
+    vy: 45
+    bounce: 1.0
+    bounded: true
+  effects:
+    trail: sparkle
+  collision:
+    collisionGroups:
+    - balls
+    collidesWith:
+    - balls
+- id: ball-fire
+  type: circle
+  context: canvas
+  position:
+    x: 150
+    y: 100
+  size:
+    radius: 16
+  style:
+    fillStyle: "#F44336"
+    strokeStyle: "#B71C1C"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    vx: -70
+    vy: 55
+    bounce: 1.0
+    bounded: true
+  effects:
+    trail: fire
+    onCollision: explosion
+  collision:
+    collisionGroups:
+    - balls
+    collidesWith:
+    - balls
+- id: ball-smoke
+  type: circle
+  context: canvas
+  position:
+    x: 480
+    y: 260
+  size:
+    radius: 12
+  style:
+    fillStyle: "#4CAF50"
+    strokeStyle: "#1B5E20"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    vx: 90
+    vy: -80
+    bounce: 1.0
+    bounded: true
+  effects:
+    trail: smoke-trail
+    onCollision: confetti
+  collision:
+    collisionGroups:
+    - balls
+    collidesWith:
+    - balls
+- id: ball-twinkle
+  type: circle
+  context: canvas
+  position:
+    x: 100
+    y: 280
+  size:
+    radius: 14
+  style:
+    fillStyle: "#9C27B0"
+    strokeStyle: "#4A148C"
+    lineWidth: 2
+  physics:
+    kinematic: true
+    vx: 55
+    vy: 40
+    bounce: 1.0
+    bounded: true
+  effects:
+    trail: twinkle
+    onCollision: sparkle
+  collision:
+    collisionGroups:
+    - balls
+    collidesWith:
+    - balls
+domLayer:
+- id: title
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 5
+  properties:
+    text: Visual Effects Demo
+  style:
+    color: "#90CAF9"
+    fontSize: 14
+    fontFamily: monospace
+    fontWeight: bold
+- id: subtitle
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 25
+  properties:
+    text: Fluid + Trails + Shader (auto)
+  style:
+    color: "#64B5F6"
+    fontSize: 11
+    fontFamily: monospace

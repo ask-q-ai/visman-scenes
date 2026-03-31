@@ -1,0 +1,179 @@
+---
+initial_vm_state:
+  score: 0
+background:
+  color: "#070A16"
+atmosphere:
+  preset: night
+  fogColor: "#0B1328"
+  fogNear: 35
+  fogFar: 220
+  exposure: 0.88
+camera:
+  position:
+    x: 0
+    y: 12
+    z: 30
+  lookAt:
+    x: 0
+    y: 8
+    z: 0
+  fov: 60
+  enableControls: false
+lights:
+- type: ambient
+  color: "#CFE0FF"
+  intensity: 0.45
+- type: directional
+  color: "#FFFFFF"
+  intensity: 1.1
+  position:
+    x: 12
+    y: 24
+    z: 16
+threeJsLayer:
+- id: player
+  context: threejs
+  type: box
+  position:
+    x: 0
+    y: 1
+    z: 0
+  size:
+    width: 1.5
+    height: 0.8
+    depth: 1.5
+  material:
+    color: "#00FF66"
+    usePbr: true
+    roughness: 0.35
+    metalness: 0.62
+    emissive: "#008D3F"
+    emissiveIntensity: 0.4
+  physics:
+    kinematic: true
+    bodyType: kinematic
+    bounded: true
+    bounce: 0
+    bounds:
+      minX: -14
+      maxX: 14
+  actions:
+    move_left:
+      transform:
+        translate:
+          x: -0.8
+    move_right:
+      transform:
+        translate:
+          x: 0.8
+    shoot:
+      spawn:
+        template:
+          context: threejs
+          type: sphere
+          size:
+            radius: 0.2
+          material:
+            color: "#FFFFFF"
+            usePbr: true
+            roughness: 0.18
+            metalness: 0.82
+            emissive: "#FFFFFF"
+            emissiveIntensity: 0.7
+          physics:
+            kinematic: true
+            bodyType: dynamic
+            vy: 30
+            destroyOutOfBounds: true
+            bounds:
+              minX: -20
+              maxX: 20
+              minY: 0
+              maxY: 30
+          collision:
+            collidable: true
+            collisionGroups:
+            - bullets
+            collidesWith:
+            - aliens
+            onCollision: destroy_self
+          actions:
+            destroy_self:
+              destroy: true
+  callbacks:
+    onKeyHeld:
+      ArrowLeft: move_left
+      ArrowRight: move_right
+    onKeyDown:
+      " ": shoot
+- id: alien-{row}-{col}
+  repeat:
+    rows: 5
+    cols: 11
+  context: threejs
+  type: box
+  position:
+    x: "{{ -10 + col * 2 }}"
+    y: "{{ 8 + row * 2 }}"
+    z: 0
+  size:
+    width: 1.5
+    height: 1
+    depth: 1
+  material:
+    color: "{{ row < 2 ? '#FF0000' : row < 4 ? '#FF8800' : '#00FFFF' }}"
+    usePbr: true
+    roughness: 0.48
+    metalness: 0.42
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: 3
+    physicsGroup: alien-swarm
+    bounded: true
+    bounce: 1.0
+    dropOnBounce: 0.5
+    bounds:
+      minX: -14
+      maxX: 14
+  collision:
+    collidable: true
+    collisionGroups:
+    - aliens
+    collidesWith:
+    - bullets
+    onCollision: destroy_self
+  actions:
+    destroy_self:
+      stateMutations:
+      - path: vm.score
+        operation: increment
+        value: 10
+      destroy: true
+domLayer:
+- id: score
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 20
+  properties:
+    text: 'SCORE: {{ @vm.score }}'
+  style:
+    color: "#00FF00"
+    fontSize: 28
+    fontFamily: monospace
+    fontWeight: bold
+- id: instructions
+  context: dom
+  type: div
+  position:
+    x: 200
+    y: 330
+  properties:
+    text: "← → MOVE | SPACE SHOOT"
+  style:
+    color: "#888888"
+    fontSize: 14
+    fontFamily: monospace

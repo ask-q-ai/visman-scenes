@@ -1,0 +1,51 @@
+---
+type: visualization
+viewport:
+  fit: cover
+background:
+  skydome: true
+  builtInTexture: stars
+  skydomeRadius: 1200
+atmosphere:
+  preset: night
+  fogColor: "#0A1124"
+  fogNear: 60
+  fogFar: 450
+  exposure: 0.84
+camera:
+  position:
+    x: 0
+    y: 0
+    z: 20
+  lookAt:
+    x: 0
+    y: 0
+    z: 0
+  fov: 60
+  enableControls: true
+  minDistance: 2
+  maxDistance: 400
+lights:
+- type: ambient
+  color: 16777215
+  intensity: 1.0
+- type: directional
+  color: 16777215
+  intensity: 0.65
+  position:
+    x: 10
+    y: 15
+    z: 6
+threeJsLayer:
+- id: anchor-hidden
+  context: threejs
+  type: sphere
+  visible: false
+  position:
+    x: 0
+    y: 0
+    z: 0
+  size:
+    radius: 1
+  style:
+    color: "#000000"

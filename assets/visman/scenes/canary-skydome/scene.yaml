@@ -1,0 +1,89 @@
+---
+type: visualization
+background:
+  skydome: true
+  builtInTexture: stars
+  skydomeRadius: 1000
+atmosphere:
+  preset: night
+  fogColor: "#0A1124"
+  fogNear: 70
+  fogFar: 420
+  exposure: 0.86
+camera:
+  position:
+    x: 0
+    y: 15
+    z: 30
+  lookAt:
+    x: 0
+    y: 0
+    z: 0
+  enableControls: true
+lights:
+- type: ambient
+  color: "#D6E4FF"
+  intensity: 0.58
+- type: directional
+  color: "#FFFFFF"
+  intensity: 0.95
+  position:
+    x: 18
+    y: 24
+    z: 12
+threeJsLayer:
+- id: sun
+  context: threejs
+  type: sphere
+  position:
+    x: 0
+    y: 0
+    z: 0
+  size:
+    radius: 5
+  material:
+    color: "#FFDDA6"
+    usePbr: true
+    roughness: 0.45
+    metalness: 0.15
+    emissive: "#FFC766"
+    emissiveIntensity: 1.2
+    mapTextureUrl: sun
+- id: earth
+  context: threejs
+  type: sphere
+  position:
+    x: 15
+    y: 0
+    z: 0
+  size:
+    radius: 3
+  material:
+    color: "#FFFFFF"
+    usePbr: true
+    roughness: 0.7
+    metalness: 0.08
+    mapTextureUrl: earth
+  properties:
+    orbitParentId: sun
+    orbitRadius: 15
+    orbitSpeed: 0.2
+- id: moon
+  context: threejs
+  type: sphere
+  position:
+    x: 5
+    y: 0
+    z: 0
+  size:
+    radius: 1
+  material:
+    color: "#E6E9EF"
+    usePbr: true
+    roughness: 0.84
+    metalness: 0.04
+    mapTextureUrl: moon
+  properties:
+    orbitParentId: earth
+    orbitRadius: 5
+    orbitSpeed: 0.8

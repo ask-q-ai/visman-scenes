@@ -1,0 +1,16 @@
+{
+  "id": "space-invaders-scene",
+  "name": "Space Invaders Scene",
+  "description": "Exported from embedded Flutter VisMan demo scene \"space-invaders-scene\".",
+  "tags": [
+    "invaders",
+    "scene",
+    "space"
+  ],
+  "source": "flutter-embedded-demo",
+  "generatedAt": "2026-02-23T08:11:45.557246Z",
+  "sceneFile": "scene.yaml",
+  "objectCount": 3,
+  "hasPhysics": true,
+  "has3D": false
+}

@@ -1,0 +1,960 @@
+---
+vm_state:
+  lastPluck: none
+  harp:
+    left:
+      channel: -1
+      valueY: 0.5
+      tilt: 0.0
+      palmDown: 0.0
+    right:
+      channel: -1
+      valueY: 0.5
+      tilt: 0.0
+      palmDown: 0.0
+canvasLayer:
+- id: air_harp_bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 640.0
+    height: 360.0
+  style:
+    fillStyle: "#0f1118"
+- id: left_harp_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 24
+    y: 70
+  size:
+    width: 270
+    height: 266
+  style:
+    fillStyle: rgba(56, 120, 255, 0.08)
+    strokeStyle: "#3878ff"
+    lineWidth: 1
+- id: right_harp_zone
+  context: canvas
+  type: rectangle
+  position:
+    x: 346
+    y: 70
+  size:
+    width: 270
+    height: 266
+  style:
+    fillStyle: rgba(255, 113, 82, 0.08)
+    strokeStyle: "#ff7152"
+    lineWidth: 1
+- id: left_string_line_0
+  context: canvas
+  type: rectangle
+  position:
+    x: 54.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ?
+      '#7aa8ff' : '#34405f' }}"
+- id: left_string_hit_0
+  context: canvas
+  type: rectangle
+  position:
+    x: 41.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_left_0
+  actions:
+    pluck_left_0:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/kick-01.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.left.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 0.820 + ((1 - (@hub.tracker.hands.left.fingers.index.tip.y ?? 0.5))
+          - 0.5) * 0.72 + ((@hub.tracker.gesture.left.palm_tilt_fb ?? 0) * 0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: L1
+      - path: vm.harp.left.channel
+        operation: set
+        value: 0
+      - path: vm.harp.left.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.left.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.left.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.left.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_down_confidence ?? 0 }}"
+- id: left_string_line_1
+  context: canvas
+  type: rectangle
+  position:
+    x: 92.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ?
+      '#7aa8ff' : '#34405f' }}"
+- id: left_string_hit_1
+  context: canvas
+  type: rectangle
+  position:
+    x: 79.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_left_1
+  actions:
+    pluck_left_1:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/snare-01.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.left.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 0.880 + ((1 - (@hub.tracker.hands.left.fingers.index.tip.y ?? 0.5))
+          - 0.5) * 0.72 + ((@hub.tracker.gesture.left.palm_tilt_fb ?? 0) * 0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: L2
+      - path: vm.harp.left.channel
+        operation: set
+        value: 1
+      - path: vm.harp.left.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.left.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.left.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.left.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_down_confidence ?? 0 }}"
+- id: left_string_line_2
+  context: canvas
+  type: rectangle
+  position:
+    x: 130.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ?
+      '#7aa8ff' : '#34405f' }}"
+- id: left_string_hit_2
+  context: canvas
+  type: rectangle
+  position:
+    x: 117.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_left_2
+  actions:
+    pluck_left_2:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/hihat-closed.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.left.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 0.940 + ((1 - (@hub.tracker.hands.left.fingers.index.tip.y ?? 0.5))
+          - 0.5) * 0.72 + ((@hub.tracker.gesture.left.palm_tilt_fb ?? 0) * 0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: L3
+      - path: vm.harp.left.channel
+        operation: set
+        value: 2
+      - path: vm.harp.left.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.left.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.left.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.left.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_down_confidence ?? 0 }}"
+- id: left_string_line_3
+  context: canvas
+  type: rectangle
+  position:
+    x: 168.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ?
+      '#7aa8ff' : '#34405f' }}"
+- id: left_string_hit_3
+  context: canvas
+  type: rectangle
+  position:
+    x: 155.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_left_3
+  actions:
+    pluck_left_3:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/tom-01.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.left.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 1.000 + ((1 - (@hub.tracker.hands.left.fingers.index.tip.y ?? 0.5))
+          - 0.5) * 0.72 + ((@hub.tracker.gesture.left.palm_tilt_fb ?? 0) * 0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: L4
+      - path: vm.harp.left.channel
+        operation: set
+        value: 3
+      - path: vm.harp.left.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.left.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.left.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.left.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_down_confidence ?? 0 }}"
+- id: left_string_line_4
+  context: canvas
+  type: rectangle
+  position:
+    x: 206.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ?
+      '#7aa8ff' : '#34405f' }}"
+- id: left_string_hit_4
+  context: canvas
+  type: rectangle
+  position:
+    x: 193.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_left_4
+  actions:
+    pluck_left_4:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/kick-01.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.left.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 1.060 + ((1 - (@hub.tracker.hands.left.fingers.index.tip.y ?? 0.5))
+          - 0.5) * 0.72 + ((@hub.tracker.gesture.left.palm_tilt_fb ?? 0) * 0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: L5
+      - path: vm.harp.left.channel
+        operation: set
+        value: 4
+      - path: vm.harp.left.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.left.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.left.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.left.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_down_confidence ?? 0 }}"
+- id: left_string_line_5
+  context: canvas
+  type: rectangle
+  position:
+    x: 244.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ?
+      '#7aa8ff' : '#34405f' }}"
+- id: left_string_hit_5
+  context: canvas
+  type: rectangle
+  position:
+    x: 231.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.left.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.left.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_left_5
+  actions:
+    pluck_left_5:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/snare-01.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.left.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 1.120 + ((1 - (@hub.tracker.hands.left.fingers.index.tip.y ?? 0.5))
+          - 0.5) * 0.72 + ((@hub.tracker.gesture.left.palm_tilt_fb ?? 0) * 0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: L6
+      - path: vm.harp.left.channel
+        operation: set
+        value: 5
+      - path: vm.harp.left.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.left.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.left.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.left.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.left.palm_down_confidence ?? 0 }}"
+- id: right_string_line_0
+  context: canvas
+  type: rectangle
+  position:
+    x: 382.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ?
+      '#ff9f8a' : '#5a3d37' }}"
+- id: right_string_hit_0
+  context: canvas
+  type: rectangle
+  position:
+    x: 369.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_right_0
+  actions:
+    pluck_right_0:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/tom-01.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.right.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 0.720 + ((1 - (@hub.tracker.hands.right.fingers.index.tip.y ??
+          0.5)) - 0.5) * 0.72 + ((@hub.tracker.gesture.right.palm_tilt_fb ?? 0) *
+          0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: R1
+      - path: vm.harp.right.channel
+        operation: set
+        value: 0
+      - path: vm.harp.right.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.right.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.right.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.right.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_down_confidence ?? 0 }}"
+- id: right_string_line_1
+  context: canvas
+  type: rectangle
+  position:
+    x: 412.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ?
+      '#ff9f8a' : '#5a3d37' }}"
+- id: right_string_hit_1
+  context: canvas
+  type: rectangle
+  position:
+    x: 399.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_right_1
+  actions:
+    pluck_right_1:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/tom-02.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.right.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 0.805 + ((1 - (@hub.tracker.hands.right.fingers.index.tip.y ??
+          0.5)) - 0.5) * 0.72 + ((@hub.tracker.gesture.right.palm_tilt_fb ?? 0) *
+          0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: R2
+      - path: vm.harp.right.channel
+        operation: set
+        value: 1
+      - path: vm.harp.right.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.right.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.right.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.right.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_down_confidence ?? 0 }}"
+- id: right_string_line_2
+  context: canvas
+  type: rectangle
+  position:
+    x: 442.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ?
+      '#ff9f8a' : '#5a3d37' }}"
+- id: right_string_hit_2
+  context: canvas
+  type: rectangle
+  position:
+    x: 429.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_right_2
+  actions:
+    pluck_right_2:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/tom-03.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.right.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 0.890 + ((1 - (@hub.tracker.hands.right.fingers.index.tip.y ??
+          0.5)) - 0.5) * 0.72 + ((@hub.tracker.gesture.right.palm_tilt_fb ?? 0) *
+          0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: R3
+      - path: vm.harp.right.channel
+        operation: set
+        value: 2
+      - path: vm.harp.right.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.right.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.right.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.right.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_down_confidence ?? 0 }}"
+- id: right_string_line_3
+  context: canvas
+  type: rectangle
+  position:
+    x: 472.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ?
+      '#ff9f8a' : '#5a3d37' }}"
+- id: right_string_hit_3
+  context: canvas
+  type: rectangle
+  position:
+    x: 459.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_right_3
+  actions:
+    pluck_right_3:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/splash-01.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.right.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 0.975 + ((1 - (@hub.tracker.hands.right.fingers.index.tip.y ??
+          0.5)) - 0.5) * 0.72 + ((@hub.tracker.gesture.right.palm_tilt_fb ?? 0) *
+          0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: R4
+      - path: vm.harp.right.channel
+        operation: set
+        value: 3
+      - path: vm.harp.right.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.right.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.right.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.right.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_down_confidence ?? 0 }}"
+- id: right_string_line_4
+  context: canvas
+  type: rectangle
+  position:
+    x: 502.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ?
+      '#ff9f8a' : '#5a3d37' }}"
+- id: right_string_hit_4
+  context: canvas
+  type: rectangle
+  position:
+    x: 489.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_right_4
+  actions:
+    pluck_right_4:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/ride-01.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.right.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 1.060 + ((1 - (@hub.tracker.hands.right.fingers.index.tip.y ??
+          0.5)) - 0.5) * 0.72 + ((@hub.tracker.gesture.right.palm_tilt_fb ?? 0) *
+          0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: R5
+      - path: vm.harp.right.channel
+        operation: set
+        value: 4
+      - path: vm.harp.right.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.right.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.right.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.right.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_down_confidence ?? 0 }}"
+- id: right_string_line_5
+  context: canvas
+  type: rectangle
+  position:
+    x: 532.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ?
+      '#ff9f8a' : '#5a3d37' }}"
+- id: right_string_hit_5
+  context: canvas
+  type: rectangle
+  position:
+    x: 519.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_right_5
+  actions:
+    pluck_right_5:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/tom-01.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.right.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 1.145 + ((1 - (@hub.tracker.hands.right.fingers.index.tip.y ??
+          0.5)) - 0.5) * 0.72 + ((@hub.tracker.gesture.right.palm_tilt_fb ?? 0) *
+          0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: R6
+      - path: vm.harp.right.channel
+        operation: set
+        value: 5
+      - path: vm.harp.right.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.right.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.right.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.right.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_down_confidence ?? 0 }}"
+- id: right_string_line_6
+  context: canvas
+  type: rectangle
+  position:
+    x: 562.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ?
+      '#ff9f8a' : '#5a3d37' }}"
+- id: right_string_hit_6
+  context: canvas
+  type: rectangle
+  position:
+    x: 549.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_right_6
+  actions:
+    pluck_right_6:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/tom-02.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.right.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 1.230 + ((1 - (@hub.tracker.hands.right.fingers.index.tip.y ??
+          0.5)) - 0.5) * 0.72 + ((@hub.tracker.gesture.right.palm_tilt_fb ?? 0) *
+          0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: R7
+      - path: vm.harp.right.channel
+        operation: set
+        value: 6
+      - path: vm.harp.right.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.right.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.right.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.right.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_down_confidence ?? 0 }}"
+- id: right_string_line_7
+  context: canvas
+  type: rectangle
+  position:
+    x: 592.5
+    y: 76.0
+  size:
+    width: 3.0
+    height: 244.0
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ?
+      '#ff9f8a' : '#5a3d37' }}"
+- id: right_string_hit_7
+  context: canvas
+  type: rectangle
+  position:
+    x: 579.0
+    y: 76.0
+  size:
+    width: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ? 30.0
+      : 0 }}"
+    height: 244.0
+  style:
+    fillStyle: rgba(255,255,255,0.001)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+  watchHub: tracker.hands.right.fingers.index.tip.y
+  hubHitTest:
+    pointPath: tracker.hands.right.fingers.index.tip
+    normalized: true
+    cooldownSeconds: 0.11
+  callbacks:
+    onHubHit: pluck_right_7
+  actions:
+    pluck_right_7:
+      playSound:
+        src: assets/audio/drumkit/pearl_master_studio/tom-03.wav
+        volume: "{{ 0.25 + ((@hub.tracker.gesture.right.palm_down_confidence ?? 0)
+          * 0.55) }}"
+        pitch: "{{ 1.315 + ((1 - (@hub.tracker.hands.right.fingers.index.tip.y ??
+          0.5)) - 0.5) * 0.72 + ((@hub.tracker.gesture.right.palm_tilt_fb ?? 0) *
+          0.2) }}"
+      stateMutations:
+      - path: vm.lastPluck
+        operation: set
+        value: R8
+      - path: vm.harp.right.channel
+        operation: set
+        value: 7
+      - path: vm.harp.right.valueY
+        operation: set
+        value: "{{ @hub.tracker.hands.right.fingers.index.tip.y ?? 0.5 }}"
+      - path: vm.harp.right.tilt
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_tilt_fb ?? 0 }}"
+      - path: vm.harp.right.palmDown
+        operation: set
+        value: "{{ @hub.tracker.gesture.right.palm_down_confidence ?? 0 }}"
+- id: left_hand_cursor
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (@hub.tracker.hands.left.fingers.index.tip.x ?? 0.5) * 640 }}"
+    y: "{{ (@hub.tracker.hands.left.fingers.index.tip.y ?? 0.5) * 360 }}"
+  size:
+    radius: 10
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.left.palm_down_confidence ?? 0) > 0.62 ?
+      '#7aa8ff' : '#5f6678' }}"
+    strokeStyle: "#ffffff"
+    lineWidth: 1.5
+- id: right_hand_cursor
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (@hub.tracker.hands.right.fingers.index.tip.x ?? 0.5) * 640 }}"
+    y: "{{ (@hub.tracker.hands.right.fingers.index.tip.y ?? 0.5) * 360 }}"
+  size:
+    radius: 10
+  style:
+    fillStyle: "{{ (@hub.tracker.gesture.right.palm_down_confidence ?? 0) > 0.62 ?
+      '#ff9f8a' : '#7a6059' }}"
+    strokeStyle: "#ffffff"
+    lineWidth: 1.5
+domLayer:
+- id: air_harp_title
+  context: dom
+  type: div
+  position:
+    x: 0
+    y: 12
+  size:
+    width: 640.0
+  properties:
+    text: AIR HARP  |  LEFT = RHYTHM  RIGHT = MELODY
+  style:
+    color: "#f4f5f8"
+    fontSize: 15
+    fontWeight: bold
+    textAlign: center
+- id: air_harp_hint
+  context: dom
+  type: div
+  position:
+    x: 0
+    y: 32
+  size:
+    width: 640.0
+  properties:
+    text: Open palm + palm-down to arm strings. Move hand vertically for pitch, tilt
+      to modulate.
+  style:
+    color: "#9ea7bb"
+    fontSize: 12
+    textAlign: center
+- id: left_harp_status
+  context: dom
+  type: div
+  position:
+    x: 26
+    y: 338
+  size:
+    width: 286
+  properties:
+    text: LEFT ch={{ @vm.harp.left.channel }} y={{ @vm.harp.left.valueY ?? 0 }} tilt={{
+      @vm.harp.left.tilt ?? 0 }} gate={{ @vm.harp.left.palmDown ?? 0 }}
+  style:
+    color: "#7aa8ff"
+    fontSize: 11
+    fontWeight: '600'
+- id: right_harp_status
+  context: dom
+  type: div
+  position:
+    x: 348
+    y: 338
+  size:
+    width: 286
+  properties:
+    text: RIGHT ch={{ @vm.harp.right.channel }} y={{ @vm.harp.right.valueY ?? 0 }}
+      tilt={{ @vm.harp.right.tilt ?? 0 }} gate={{ @vm.harp.right.palmDown ?? 0 }}
+  style:
+    color: "#ff9f8a"
+    fontSize: 11
+    fontWeight: '600'
+- id: last_pluck_status
+  context: dom
+  type: div
+  position:
+    x: 0
+    y: 338
+  size:
+    width: 640.0
+  properties:
+    text: 'Last Pluck: {{ @vm.lastPluck }}'
+  style:
+    color: "#f2d18f"
+    fontSize: 12
+    fontWeight: bold
+    textAlign: center

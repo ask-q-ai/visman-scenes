@@ -1,0 +1,49 @@
+---
+type: visualization
+pulse:
+  bpm: 180
+vm_state:
+  count: 0
+canvasLayer:
+- id: spawner
+  type: circle
+  position:
+    x: 320
+    y: 180
+  size:
+    radius: 20
+  style:
+    fillStyle: white
+    opacity: 0.5
+  callbacks:
+    onBeat: spawn_note
+  actions:
+    spawn_note:
+      spawn:
+        template:
+          type: circle
+          size:
+            radius: 10
+          style:
+            fillStyle: red
+          physics:
+            bodyType: dynamic
+            vy: -200
+            destroyOutOfBounds: true
+        count: 1
+        velocitySpread: 50
+      stateMutations:
+      - path: vm.count
+        operation: increment
+        value: 1
+- id: score_display
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 20
+  style:
+    color: white
+    fontSize: 24
+  properties:
+    text: 'Spawned: {{ @vm.count }}'

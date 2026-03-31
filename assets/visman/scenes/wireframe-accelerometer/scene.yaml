@@ -1,0 +1,118 @@
+---
+viewport:
+  width: 640
+  height: 360
+  fit: contain
+  align: center
+inputs:
+  accelerometer:
+    enabled: true
+    rateHz: 60
+    smoothing: 0.2
+    gravityCompensation: true
+    normalize: true
+    deadzone: 0.03
+    axisMap:
+      x: x
+      y: y
+      z: z
+canvasLayer:
+- id: bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 640
+    height: 360
+  style:
+    fillStyle: "#0B1020"
+    strokeStyle: "#0B1020"
+    lineWidth: 1
+- id: frame
+  context: canvas
+  type: rectangle
+  position:
+    x: 80
+    y: 40
+  size:
+    width: 480
+    height: 280
+  style:
+    fillStyle: "#1A2A3A"
+    strokeStyle: "#6EE7FF"
+    lineWidth: 2
+  properties:
+    wireframe: true
+- id: tilt-ship
+  context: canvas
+  type: polygon
+  position:
+    x: "{{ 320 + (@vm.device.accel.x * 180) }}"
+    y: "{{ 180 + (@vm.device.accel.y * 110) }}"
+  properties:
+    points:
+    - x: 0
+      y: -20
+    - x: 14
+      y: 12
+    - x: -14
+      y: 12
+    wireframe: true
+  style:
+    fillStyle: "#FFFFFF"
+    strokeStyle: "#00FFD1"
+    lineWidth: 2
+  rotation:
+    z: "{{ @vm.device.accel.x * 0.6 }}"
+- id: tilt-orb
+  context: canvas
+  type: circle
+  position:
+    x: "{{ 320 + (@vm.device.accel.x * 180) }}"
+    y: "{{ 180 + (@vm.device.accel.y * 110) }}"
+  size:
+    radius: 34
+  properties:
+    wireframe: true
+  style:
+    fillStyle: "#FFFFFF"
+    strokeStyle: "#FF9A00"
+    lineWidth: 2
+- id: tilt-readout-x
+  context: canvas
+  type: text
+  position:
+    x: 100
+    y: 60
+  properties:
+    text: 'accel x: {{ @vm.device.accel.x }}'
+  style:
+    fontSize: 14
+    fontFamily: monospace
+    color: "#9AE6B4"
+- id: tilt-readout-y
+  context: canvas
+  type: text
+  position:
+    x: 100
+    y: 80
+  properties:
+    text: 'accel y: {{ @vm.device.accel.y }}'
+  style:
+    fontSize: 14
+    fontFamily: monospace
+    color: "#9AE6B4"
+- id: hint
+  context: canvas
+  type: text
+  position:
+    x: 100
+    y: 302
+  properties:
+    text: Tilt phone to move wireframe objects
+  style:
+    fontSize: 13
+    fontFamily: monospace
+    color: "#E2E8F0"

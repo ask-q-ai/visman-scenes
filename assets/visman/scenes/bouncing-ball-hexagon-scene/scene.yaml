@@ -1,0 +1,281 @@
+---
+vm_state:
+  bounces: 0
+canvasLayer:
+- id: hex-outer
+  context: canvas
+  type: polygon
+  position:
+    x: 320
+    y: 180
+  properties:
+    sides: 6
+    radius: 155
+    skip:
+    - 0
+  style:
+    strokeStyle: "#00FFFF"
+    lineWidth: 3
+  physics:
+    bodyType: kinematic
+    angularVelocity: 0.3
+    fixedRotation: false
+    bounce: 1.0
+    friction: 0
+  collision:
+    collisionGroups:
+    - walls
+- id: hex-mid
+  context: canvas
+  type: polygon
+  position:
+    x: 320
+    y: 180
+  properties:
+    sides: 6
+    radius: 105
+    skip:
+    - 3
+  style:
+    strokeStyle: "#FF00FF"
+    lineWidth: 3
+  physics:
+    bodyType: kinematic
+    angularVelocity: -0.4
+    fixedRotation: false
+    bounce: 1.0
+    friction: 0
+  collision:
+    collisionGroups:
+    - walls
+- id: hex-inner
+  context: canvas
+  type: polygon
+  position:
+    x: 320
+    y: 180
+  properties:
+    sides: 6
+    radius: 55
+    skip:
+    - 5
+  style:
+    strokeStyle: "#FFD700"
+    lineWidth: 3
+  physics:
+    bodyType: kinematic
+    angularVelocity: 0.6
+    fixedRotation: false
+    bounce: 1.0
+    friction: 0
+  collision:
+    collisionGroups:
+    - walls
+- id: ball-1
+  context: canvas
+  type: circle
+  position:
+    x: 310.0
+    y: 170.0
+  size:
+    radius: 4
+  style:
+    fillStyle: "#FFFFFF"
+    strokeStyle: "#00FFFF"
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: 140.0
+    vy: -80.0
+    ay: 80
+    bounce: 1.0
+    friction: 0
+    mass: 0.3
+  collision:
+    collisionGroups:
+    - ball
+    collidesWith:
+    - walls
+- id: ball-2
+  context: canvas
+  type: circle
+  position:
+    x: 330.0
+    y: 160.0
+  size:
+    radius: 4
+  style:
+    fillStyle: "#FF8888"
+    strokeStyle: "#FF4444"
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: -120.0
+    vy: 100.0
+    ay: 80
+    bounce: 1.0
+    friction: 0
+    mass: 0.3
+  collision:
+    collisionGroups:
+    - ball
+    collidesWith:
+    - walls
+- id: ball-3
+  context: canvas
+  type: circle
+  position:
+    x: 315.0
+    y: 190.0
+  size:
+    radius: 4
+  style:
+    fillStyle: "#88FF88"
+    strokeStyle: "#44FF44"
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: 100.0
+    vy: 150.0
+    ay: 80
+    bounce: 1.0
+    friction: 0
+    mass: 0.3
+  collision:
+    collisionGroups:
+    - ball
+    collidesWith:
+    - walls
+- id: ball-4
+  context: canvas
+  type: circle
+  position:
+    x: 325.0
+    y: 175.0
+  size:
+    radius: 4
+  style:
+    fillStyle: "#8888FF"
+    strokeStyle: "#4444FF"
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: -90.0
+    vy: -130.0
+    ay: 80
+    bounce: 1.0
+    friction: 0
+    mass: 0.3
+  collision:
+    collisionGroups:
+    - ball
+    collidesWith:
+    - walls
+- id: ball-5
+  context: canvas
+  type: circle
+  position:
+    x: 320.0
+    y: 185.0
+  size:
+    radius: 4
+  style:
+    fillStyle: "#FFFF88"
+    strokeStyle: "#FFFF00"
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: 170.0
+    vy: 60.0
+    ay: 80
+    bounce: 1.0
+    friction: 0
+    mass: 0.3
+  collision:
+    collisionGroups:
+    - ball
+    collidesWith:
+    - walls
+- id: ball-6
+  context: canvas
+  type: circle
+  position:
+    x: 318.0
+    y: 172.0
+  size:
+    radius: 4
+  style:
+    fillStyle: "#FF88FF"
+    strokeStyle: "#FF00FF"
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: -50.0
+    vy: -170.0
+    ay: 80
+    bounce: 1.0
+    friction: 0
+    mass: 0.3
+  collision:
+    collisionGroups:
+    - ball
+    collidesWith:
+    - walls
+- id: ball-7
+  context: canvas
+  type: circle
+  position:
+    x: 322.0
+    y: 188.0
+  size:
+    radius: 4
+  style:
+    fillStyle: "#88FFFF"
+    strokeStyle: "#00FFFF"
+    lineWidth: 1
+  physics:
+    kinematic: true
+    bodyType: dynamic
+    vx: 130.0
+    vy: -100.0
+    ay: 80
+    bounce: 1.0
+    friction: 0
+    mass: 0.3
+  collision:
+    collisionGroups:
+    - ball
+    collidesWith:
+    - walls
+domLayer:
+- id: title
+  context: dom
+  type: div
+  position:
+    x: 155
+    y: 5
+  properties:
+    text: BOUNCING BALL IN HEXAGONS
+  style:
+    color: "#00FFFF"
+    fontSize: 16
+    fontWeight: bold
+    fontFamily: monospace
+- id: subtitle
+  context: dom
+  type: div
+  position:
+    x: 210
+    y: 340
+  properties:
+    text: 7 BALLS  ·  3 RINGS  ·  GRAVITY
+  style:
+    color: "#555555"
+    fontSize: 11
+    fontFamily: monospace

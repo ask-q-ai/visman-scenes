@@ -1,0 +1,15 @@
+{
+  "id": "angry-birds",
+  "name": "Angry Birds",
+  "description": "Exported from embedded Flutter VisMan demo scene \"angry-birds\".",
+  "tags": [
+    "angry",
+    "birds"
+  ],
+  "source": "flutter-embedded-demo",
+  "generatedAt": "2026-03-01T11:16:37.081133Z",
+  "sceneFile": "scene.yaml",
+  "objectCount": 66,
+  "hasPhysics": true,
+  "has3D": false
+}

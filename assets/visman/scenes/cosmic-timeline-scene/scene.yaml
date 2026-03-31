@@ -1,0 +1,796 @@
+---
+viewport:
+  width: 960
+  height: 540
+  fit: contain
+  align: center
+pulse:
+  bpm: 72
+  beatsPerBar: 4
+effects:
+  fluid:
+    enabled: true
+    color: "#334CC8"
+    particleCount: 180
+    renderMode: blobs
+    gravityMagnitude: 0
+    interactionRadius: 68
+    stiffness: 1.2
+    reactToObjects: false
+  shader:
+    preset: vignette
+    intensity: 0.28
+objects:
+- id: space-bg
+  context: canvas
+  type: rectangle
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 960
+    height: 540
+  style:
+    fillGradient:
+      type: linear
+      from:
+        x: 0.0
+        y: 0.0
+      to:
+        x: 1.0
+        y: 1.0
+      colors:
+      - "#051126"
+      - "#0A2042"
+      - "#081833"
+      stops:
+      - 0.0
+      - 0.52
+      - 1.0
+    fillStyle: "#081A34"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: cosmic-grid-v-{i}
+  repeat:
+    count: 14
+  context: canvas
+  type: line
+  position:
+    x: "{{ i * 74 }}"
+    y: 0
+  properties:
+    x2: "{{ i * 74 }}"
+    y2: 540
+  style:
+    strokeStyle: rgba(120,160,255,0.07)
+    lineWidth: 1
+- id: cosmic-grid-h-{i}
+  repeat:
+    count: 8
+  context: canvas
+  type: line
+  position:
+    x: 0
+    y: "{{ 42 + i * 62 }}"
+  properties:
+    x2: 960
+    y2: "{{ 42 + i * 62 }}"
+  style:
+    strokeStyle: rgba(120,160,255,0.06)
+    lineWidth: 1
+- id: nebula-a
+  context: canvas
+  type: circle
+  position:
+    x: 240
+    y: 160
+  size:
+    radius: 210
+  opacity: "{{ 0.22 + (Math.sin(@vm.time.seconds * 0.35 + 0.4) * 0.05) }}"
+  style:
+    fillGradient:
+      type: radial
+      center:
+        x: 0.4
+        y: 0.45
+      radius: 0.95
+      colors:
+      - rgba(170,210,255,0.70)
+      - rgba(82,126,238,0.18)
+      - rgba(12,22,45,0.0)
+      stops:
+      - 0.0
+      - 0.45
+      - 1.0
+    fillStyle: rgba(82,126,238,0.2)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: nebula-b
+  context: canvas
+  type: circle
+  position:
+    x: 740
+    y: 210
+  size:
+    radius: 238
+  opacity: "{{ 0.18 + (Math.sin(@vm.time.seconds * 0.31 + 1.2) * 0.04) }}"
+  style:
+    fillGradient:
+      type: radial
+      center:
+        x: 0.55
+        y: 0.5
+      radius: 1.0
+      colors:
+      - rgba(150,196,255,0.60)
+      - rgba(75,116,210,0.15)
+      - rgba(10,18,38,0.0)
+      stops:
+      - 0.0
+      - 0.52
+      - 1.0
+    fillStyle: rgba(72,115,217,0.16)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: cmb-glow
+  context: canvas
+  type: circle
+  position:
+    x: 104
+    y: 220
+  size:
+    radius: "{{ 70 + (Math.sin(@vm.time.seconds * 0.8) * 4) }}"
+  opacity: "{{ 0.66 + (Math.sin(@vm.time.seconds * 1.8 + 0.2) * 0.12) }}"
+  style:
+    fillGradient:
+      type: radial
+      center:
+        x: 0.4
+        y: 0.35
+      radius: 1.0
+      colors:
+      - rgba(255,238,145,0.9)
+      - rgba(255,155,120,0.75)
+      - rgba(88,181,255,0.28)
+      - rgba(0,0,0,0.0)
+      stops:
+      - 0.0
+      - 0.28
+      - 0.7
+      - 1.0
+    fillStyle: "#E0F3FF"
+    strokeStyle: rgba(255,255,255,0.55)
+    lineWidth: 1.5
+    shadowColor: rgba(190,225,255,0.65)
+    shadowBlur: 20
+- id: tube-main
+  context: canvas
+  type: rectangle
+  position:
+    x: 80
+    y: 118
+  size:
+    width: 810
+    height: 206
+  opacity: "{{ 0.83 + (Math.sin(@vm.time.seconds * 0.55 + 0.9) * 0.05) }}"
+  style:
+    borderRadius: 104
+    fillGradient:
+      type: linear
+      from:
+        x: 0.0
+        y: 0.5
+      to:
+        x: 1.0
+        y: 0.5
+      colors:
+      - rgba(52,165,210,0.52)
+      - rgba(74,182,225,0.27)
+      - rgba(62,200,244,0.5)
+      stops:
+      - 0.0
+      - 0.58
+      - 1.0
+    fillStyle: rgba(66,165,218,0.35)
+    strokeGradient:
+      type: linear
+      from:
+        x: 0.0
+        y: 0.0
+      to:
+        x: 1.0
+        y: 1.0
+      colors:
+      - rgba(195,238,255,0.5)
+      - rgba(88,198,245,0.3)
+    strokeStyle: rgba(168,234,255,0.4)
+    lineWidth: 2
+    shadowColor: rgba(107,205,255,0.42)
+    shadowBlur: 18
+- id: tube-core
+  context: canvas
+  type: rectangle
+  position:
+    x: 96
+    y: 138
+  size:
+    width: 778
+    height: 166
+  style:
+    borderRadius: 82
+    fillGradient:
+      type: linear
+      from:
+        x: 0.0
+        y: 0.5
+      to:
+        x: 1.0
+        y: 0.5
+      colors:
+      - rgba(30,72,132,0.18)
+      - rgba(18,40,90,0.05)
+      - rgba(18,54,108,0.18)
+      stops:
+      - 0.0
+      - 0.5
+      - 1.0
+    fillStyle: rgba(30,72,132,0.12)
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: era-0
+  context: canvas
+  type: rectangle
+  position:
+    x: 94
+    y: 130
+  size:
+    width: 74
+    height: 182
+  style:
+    borderRadius: 38
+    fillGradient:
+      type: radial
+      center:
+        x: 0.38
+        y: 0.34
+      radius: 1.2
+      colors:
+      - rgba(165,220,255,0.6)
+      - rgba(100,170,230,0.2)
+      - rgba(20,35,66,0.04)
+      stops:
+      - 0.0
+      - 0.42
+      - 1.0
+    fillStyle: rgba(116,184,238,0.26)
+    strokeStyle: rgba(213,240,255,0.5)
+    lineWidth: 1.2
+- id: era-1
+  context: canvas
+  type: rectangle
+  position:
+    x: 178
+    y: 128
+  size:
+    width: 76
+    height: 186
+  style:
+    borderRadius: 38
+    fillGradient:
+      type: radial
+      center:
+        x: 0.45
+        y: 0.3
+      radius: 1.15
+      colors:
+      - rgba(174,223,255,0.58)
+      - rgba(96,161,226,0.2)
+      - rgba(18,31,56,0.04)
+      stops:
+      - 0.0
+      - 0.4
+      - 1.0
+    fillStyle: rgba(106,175,236,0.24)
+    strokeStyle: rgba(212,239,255,0.46)
+    lineWidth: 1.2
+- id: era-2
+  context: canvas
+  type: rectangle
+  position:
+    x: 274
+    y: 126
+  size:
+    width: 78
+    height: 188
+  style:
+    borderRadius: 39
+    fillGradient:
+      type: radial
+      center:
+        x: 0.46
+        y: 0.28
+      radius: 1.1
+      colors:
+      - rgba(170,214,255,0.5)
+      - rgba(86,138,212,0.18)
+      - rgba(16,28,55,0.05)
+      stops:
+      - 0.0
+      - 0.43
+      - 1.0
+    fillStyle: rgba(88,144,215,0.25)
+    strokeStyle: rgba(199,232,255,0.42)
+    lineWidth: 1.2
+- id: era-3
+  context: canvas
+  type: rectangle
+  position:
+    x: 380
+    y: 124
+  size:
+    width: 82
+    height: 190
+  style:
+    borderRadius: 41
+    fillGradient:
+      type: radial
+      center:
+        x: 0.5
+        y: 0.3
+      radius: 1.08
+      colors:
+      - rgba(165,206,255,0.48)
+      - rgba(78,124,198,0.16)
+      - rgba(14,24,48,0.06)
+      stops:
+      - 0.0
+      - 0.46
+      - 1.0
+    fillStyle: rgba(74,126,202,0.24)
+    strokeStyle: rgba(186,226,255,0.4)
+    lineWidth: 1.3
+- id: era-4
+  context: canvas
+  type: rectangle
+  position:
+    x: 500
+    y: 122
+  size:
+    width: 86
+    height: 192
+  style:
+    borderRadius: 43
+    fillGradient:
+      type: radial
+      center:
+        x: 0.52
+        y: 0.3
+      radius: 1.05
+      colors:
+      - rgba(152,194,255,0.45)
+      - rgba(69,110,182,0.15)
+      - rgba(10,18,38,0.08)
+      stops:
+      - 0.0
+      - 0.48
+      - 1.0
+    fillStyle: rgba(67,108,185,0.22)
+    strokeStyle: rgba(173,215,252,0.38)
+    lineWidth: 1.3
+- id: era-5
+  context: canvas
+  type: rectangle
+  position:
+    x: 630
+    y: 120
+  size:
+    width: 90
+    height: 194
+  style:
+    borderRadius: 45
+    fillGradient:
+      type: radial
+      center:
+        x: 0.52
+        y: 0.32
+      radius: 1.02
+      colors:
+      - rgba(145,187,255,0.43)
+      - rgba(58,96,171,0.14)
+      - rgba(8,15,34,0.1)
+      stops:
+      - 0.0
+      - 0.5
+      - 1.0
+    fillStyle: rgba(55,95,170,0.2)
+    strokeStyle: rgba(163,207,248,0.36)
+    lineWidth: 1.3
+- id: era-6
+  context: canvas
+  type: rectangle
+  position:
+    x: 768
+    y: 118
+  size:
+    width: 94
+    height: 198
+  style:
+    borderRadius: 47
+    fillGradient:
+      type: radial
+      center:
+        x: 0.55
+        y: 0.34
+      radius: 1.0
+      colors:
+      - rgba(132,176,255,0.42)
+      - rgba(48,84,158,0.13)
+      - rgba(8,13,30,0.12)
+      stops:
+      - 0.0
+      - 0.54
+      - 1.0
+    fillStyle: rgba(46,82,156,0.2)
+    strokeStyle: rgba(153,200,246,0.35)
+    lineWidth: 1.4
+- id: era-7
+  context: canvas
+  type: rectangle
+  position:
+    x: 872
+    y: 106
+  size:
+    width: 76
+    height: 222
+  style:
+    borderRadius: 38
+    fillGradient:
+      type: linear
+      from:
+        x: 0.0
+        y: 0.0
+      to:
+        x: 1.0
+        y: 1.0
+      colors:
+      - rgba(6,16,40,0.95)
+      - rgba(10,22,55,0.9)
+      - rgba(4,9,24,0.98)
+      stops:
+      - 0.0
+      - 0.45
+      - 1.0
+    fillStyle: rgba(8,18,42,0.95)
+    strokeGradient:
+      type: linear
+      from:
+        x: 0.0
+        y: 0.0
+      to:
+        x: 1.0
+        y: 1.0
+      colors:
+      - rgba(195,238,255,0.62)
+      - rgba(109,192,243,0.24)
+    strokeStyle: rgba(164,224,255,0.45)
+    lineWidth: 1.8
+    shadowColor: rgba(114,205,255,0.38)
+    shadowBlur: 14
+- id: era-core-{i}
+  repeat:
+    count: 8
+  context: canvas
+  type: circle
+  position:
+    x: "{{ i == 0 ? 131 : i == 1 ? 216 : i == 2 ? 313 : i == 3 ? 421 : i == 4 ? 543
+      : i == 5 ? 675 : i == 6 ? 815 : 910 }}"
+    y: "{{ i == 7 ? 220 : 222 + (Math.sin(@vm.time.seconds * 0.7 + i) * 4) }}"
+  size:
+    radius: "{{ i == 7 ? 16 : 10 + (i * 0.6) }}"
+  opacity: "{{ 0.46 + (Math.sin(@vm.time.seconds * 2.0 + i * 0.8) * 0.18) }}"
+  style:
+    fillGradient:
+      type: radial
+      center:
+        x: 0.45
+        y: 0.4
+      radius: 1.0
+      colors:
+      - rgba(250,252,255,0.95)
+      - rgba(170,215,255,0.45)
+      - rgba(70,128,220,0.0)
+      stops:
+      - 0.0
+      - 0.45
+      - 1.0
+    fillStyle: "#E8F6FF"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+    shadowColor: rgba(194,232,255,0.65)
+    shadowBlur: 12
+- id: timeline-stars-{i}
+  repeat:
+    count: 110
+  context: canvas
+  type: circle
+  position:
+    x: "{{ (i * 79) % 960 }}"
+    y: "{{ (i * 53) % 540 }}"
+  size:
+    radius: "{{ 0.7 + ((i % 4) * 0.35) }}"
+  opacity: "{{ 0.22 + (Math.sin(@vm.time.seconds * 1.6 + i * 0.13) * 0.10) }}"
+  style:
+    fillGradient:
+      type: radial
+      center:
+        x: 0.5
+        y: 0.5
+      radius: 0.95
+      colors:
+      - rgba(255,255,255,0.95)
+      - rgba(215,235,255,0.0)
+      stops:
+      - 0.0
+      - 1.0
+    fillStyle: "#FFFFFF"
+    strokeStyle: rgba(0,0,0,0)
+    lineWidth: 0
+- id: connector-0
+  context: canvas
+  type: line
+  position:
+    x: 131
+    y: 316
+  properties:
+    x2: 131
+    y2: 430
+  style:
+    strokeStyle: rgba(220,236,255,0.72)
+    lineWidth: 1.4
+    strokeDashArray:
+    - 3.0
+    - 6.0
+    shadowColor: rgba(220,236,255,0.42)
+    shadowBlur: 6
+- id: connector-1
+  context: canvas
+  type: line
+  position:
+    x: 216
+    y: 316
+  properties:
+    x2: 216
+    y2: 430
+  style:
+    strokeStyle: rgba(220,236,255,0.72)
+    lineWidth: 1.4
+    strokeDashArray:
+    - 3.0
+    - 6.0
+- id: connector-2
+  context: canvas
+  type: line
+  position:
+    x: 313
+    y: 316
+  properties:
+    x2: 313
+    y2: 430
+  style:
+    strokeStyle: rgba(220,236,255,0.72)
+    lineWidth: 1.4
+    strokeDashArray:
+    - 3.0
+    - 6.0
+- id: connector-3
+  context: canvas
+  type: line
+  position:
+    x: 421
+    y: 316
+  properties:
+    x2: 421
+    y2: 430
+  style:
+    strokeStyle: rgba(220,236,255,0.72)
+    lineWidth: 1.4
+    strokeDashArray:
+    - 3.0
+    - 6.0
+- id: connector-4
+  context: canvas
+  type: line
+  position:
+    x: 543
+    y: 316
+  properties:
+    x2: 543
+    y2: 430
+  style:
+    strokeStyle: rgba(220,236,255,0.72)
+    lineWidth: 1.4
+    strokeDashArray:
+    - 3.0
+    - 6.0
+- id: connector-5
+  context: canvas
+  type: line
+  position:
+    x: 675
+    y: 316
+  properties:
+    x2: 675
+    y2: 430
+  style:
+    strokeStyle: rgba(220,236,255,0.72)
+    lineWidth: 1.4
+    strokeDashArray:
+    - 3.0
+    - 6.0
+- id: connector-6
+  context: canvas
+  type: line
+  position:
+    x: 815
+    y: 316
+  properties:
+    x2: 815
+    y2: 430
+  style:
+    strokeStyle: rgba(220,236,255,0.72)
+    lineWidth: 1.4
+    strokeDashArray:
+    - 3.0
+    - 6.0
+- id: connector-7
+  context: canvas
+  type: line
+  position:
+    x: 910
+    y: 330
+  properties:
+    x2: 910
+    y2: 430
+  style:
+    strokeStyle: rgba(220,236,255,0.72)
+    lineWidth: 1.4
+    strokeDashArray:
+    - 3.0
+    - 6.0
+- id: timeline-axis
+  context: canvas
+  type: line
+  position:
+    x: 74
+    y: 434
+  properties:
+    x2: 926
+    y2: 434
+  style:
+    strokeStyle: rgba(220,236,255,0.65)
+    lineWidth: 2
+domLayer:
+- id: title
+  context: dom
+  type: div
+  position:
+    x: 276
+    y: 24
+  properties:
+    text: COSMIC EXPANSION TIMELINE
+  style:
+    color: "#EAF6FF"
+    fontSize: 28
+    fontFamily: monospace
+    fontWeight: bold
+    shadowColor: rgba(173,220,255,0.65)
+    shadowBlur: 12
+- id: subtitle
+  context: dom
+  type: div
+  position:
+    x: 244
+    y: 58
+  properties:
+    text: Inflation -> particles -> nuclei -> first light -> stars -> galaxies ->
+      dark energy -> today
+  style:
+    color: "#B9DDF8"
+    fontSize: 12
+    fontFamily: monospace
+- id: label-0
+  context: dom
+  type: div
+  position:
+    x: 76
+    y: 442
+  properties:
+    text: 10^-32 sec  INFLATION
+  style:
+    color: "#EAF6FF"
+    fontSize: 11
+    fontFamily: monospace
+- id: label-1
+  context: dom
+  type: div
+  position:
+    x: 172
+    y: 442
+  properties:
+    text: 1 us  PARTICLES
+  style:
+    color: "#EAF6FF"
+    fontSize: 11
+    fontFamily: monospace
+- id: label-2
+  context: dom
+  type: div
+  position:
+    x: 270
+    y: 442
+  properties:
+    text: 3 min  NUCLEI
+  style:
+    color: "#EAF6FF"
+    fontSize: 11
+    fontFamily: monospace
+- id: label-3
+  context: dom
+  type: div
+  position:
+    x: 360
+    y: 442
+  properties:
+    text: 380k y  FIRST LIGHT
+  style:
+    color: "#EAF6FF"
+    fontSize: 11
+    fontFamily: monospace
+- id: label-4
+  context: dom
+  type: div
+  position:
+    x: 482
+    y: 442
+  properties:
+    text: 200M y  FIRST STARS
+  style:
+    color: "#EAF6FF"
+    fontSize: 11
+    fontFamily: monospace
+- id: label-5
+  context: dom
+  type: div
+  position:
+    x: 612
+    y: 442
+  properties:
+    text: 400M y  GALAXIES
+  style:
+    color: "#EAF6FF"
+    fontSize: 11
+    fontFamily: monospace
+- id: label-6
+  context: dom
+  type: div
+  position:
+    x: 748
+    y: 442
+  properties:
+    text: 10B y  DARK ENERGY
+  style:
+    color: "#EAF6FF"
+    fontSize: 11
+    fontFamily: monospace
+- id: label-7
+  context: dom
+  type: div
+  position:
+    x: 860
+    y: 442
+  properties:
+    text: 13.8B y  TODAY
+  style:
+    color: "#EAF6FF"
+    fontSize: 11
+    fontFamily: monospace

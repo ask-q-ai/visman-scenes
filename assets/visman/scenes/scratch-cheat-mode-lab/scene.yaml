@@ -1,0 +1,433 @@
+---
+viewport:
+  width: 1280
+  height: 720
+features_enabled:
+  audio:
+    enabled: true
+    audio_backend: soloud
+inputs:
+  controls:
+    enabled: true
+    deadzone: 0.02
+    directionDebounceMs: 12
+    cutThreshold: 0.05
+    smoothingAlpha: 0.25
+    quantize: 'off'
+resources:
+  byPath:
+    presets/scratch/core-v1.json:
+      kind: preset-pack
+      domain: audio
+      feature: scratch
+initial_vm_state:
+  controls:
+    timelineIndex: 0
+    timelines:
+    - baby
+    - chirp
+    - transformer
+    - flare-1
+    - flare-2
+    - orbit-flare
+    - crab-burst
+    - tear
+    controllers:
+      scratch-a:
+        active: false
+        settingsPath: presets/scratch/core-v1.json
+        timelineId: baby
+        deck:
+          channel: deck_a
+          cueBeat: 8
+        platter:
+          positionNorm: 0.5
+          velocityNorm: 0
+          direction: 0
+        fader:
+          positionNorm: 0.5
+          gate: 1
+        timing:
+          quantizeGrid: 'off'
+          swing: 0
+          humanizeMs: 0
+objects:
+- id: scene-root
+  type: group
+  context: canvas
+  position:
+    x: 0
+    y: 0
+  size:
+    width: 1280
+    height: 720
+  render: false
+  children:
+  - id: deck-a-frame
+    context: canvas
+    type: rectangle
+    position:
+      x: 20
+      y: 0
+    size:
+      width: 1240
+      height: 540
+    style:
+      fillStyle: "#020617"
+      strokeStyle: "#1e293b"
+      lineWidth: 2
+      borderRadius: 24
+  - id: deck-a-header
+    context: canvas
+    type: text
+    position:
+      x: 40
+      y: 36
+    size:
+      width: 200
+      height: 24
+    properties:
+      text: DECK A
+    style:
+      fillStyle: "#64748b"
+      fontSize: 16
+      fontWeight: bold
+  - id: source-selector
+    context: dom
+    type: viewer
+    position:
+      x: 40
+      y: 10
+    size:
+      width: 1200
+      height: 100
+    properties:
+      viewer:
+        kind: app
+        renderType: track_source_selector
+        metadata:
+          channel: deck_a
+          autoPlay: false
+  - id: spectrum-view
+    context: dom
+    type: viewer
+    position:
+      x: 40
+      y: 130
+    size:
+      width: 590
+      height: 110
+    properties:
+      viewer:
+        kind: app
+        renderType: qpectrum-live-view
+        metadata:
+          channel: deck_a
+          mode: bars
+          bins: 64
+          accentColor: "#22d3ee"
+  - id: timeline-view
+    context: dom
+    type: viewer
+    position:
+      x: 650
+      y: 130
+    size:
+      width: 590
+      height: 110
+    properties:
+      viewer:
+        kind: app
+        renderType: deck-track-timeline
+        metadata:
+          channel: deck_a
+          showCueMarkers: true
+          showLoopRegion: true
+          showBeatTicks: true
+  - id: transport-row-bg
+    context: canvas
+    type: rectangle
+    position:
+      x: 40
+      y: 245
+    size:
+      width: 1200
+      height: 30
+    style:
+      fillStyle: "#1e293b"
+      borderRadius: 4
+  - id: bpm-label
+    context: canvas
+    type: text
+    position:
+      x: 100
+      y: 260
+    size:
+      width: 200
+      height: 16
+    properties:
+      text: 'BPM: {{ @vm.audio.channels.deck_a.transport.bpm ?? 0 }}'
+    style:
+      fillStyle: "#94a3b8"
+      fontSize: 14
+      fontWeight: bold
+  - id: pos-label
+    context: canvas
+    type: text
+    position:
+      x: 640
+      y: 260
+    size:
+      width: 200
+      height: 16
+    properties:
+      text: 'POS: {{ (@vm.audio.channels.deck_a.transport.positionSeconds ?? 0).toFixed(2)
+        }}s'
+    style:
+      fillStyle: "#94a3b8"
+      fontSize: 14
+      fontWeight: bold
+      textAlign: center
+  - id: beat-label
+    context: canvas
+    type: text
+    position:
+      x: 1140
+      y: 260
+    size:
+      width: 200
+      height: 16
+    properties:
+      text: 'BEAT: {{ (@vm.audio.channels.deck_a.transport.currentBeat ?? 0).toFixed(1)
+        }}'
+    style:
+      fillStyle: "#94a3b8"
+      fontSize: 14
+      fontWeight: bold
+      textAlign: center
+  - id: play-btn
+    context: canvas
+    type: rectangle
+    position:
+      x: 40
+      y: 280
+    size:
+      width: 380
+      height: 100
+    style:
+      fillStyle: "#14532d"
+      strokeStyle: "#22c55e"
+      lineWidth: 4
+      borderRadius: 12
+    callbacks:
+      onPress: play
+    actions:
+      play:
+        audio:
+          op: play
+          channel: deck_a
+          loop: true
+  - id: play-label
+    context: canvas
+    type: text
+    position:
+      x: 172
+      y: 320
+    size:
+      width: 120
+      height: 28
+    properties:
+      text: PLAY
+    style:
+      fillStyle: "#dcfce7"
+      fontSize: 24
+      fontWeight: bold
+      textAlign: center
+  - id: stop-btn
+    context: canvas
+    type: rectangle
+    position:
+      x: 450
+      y: 280
+    size:
+      width: 380
+      height: 100
+    style:
+      fillStyle: "#7f1d1d"
+      strokeStyle: "#ef4444"
+      lineWidth: 4
+      borderRadius: 12
+    callbacks:
+      onPress: stop
+    actions:
+      stop:
+        audio:
+          op: stop
+          channel: deck_a
+  - id: stop-label
+    context: canvas
+    type: text
+    position:
+      x: 582
+      y: 320
+    size:
+      width: 120
+      height: 28
+    properties:
+      text: STOP
+    style:
+      fillStyle: "#fee2e2"
+      fontSize: 24
+      fontWeight: bold
+      textAlign: center
+  - id: scratch-toggle-btn
+    context: canvas
+    type: rectangle
+    position:
+      x: 860
+      y: 280
+    size:
+      width: 380
+      height: 100
+    style:
+      fillStyle: "{{ (@vm.controls.controllers.scratch-a.active ?? false) ? '#1e3a8a'
+        : '#111827' }}"
+      strokeStyle: "{{ (@vm.controls.controllers.scratch-a.active ?? false) ? '#93c5fd'
+        : '#334155' }}"
+      lineWidth: 4
+      borderRadius: 12
+    callbacks:
+      onPress: toggle_scratch
+    actions:
+      toggle_scratch:
+        sequence:
+        - set_active
+        - apply_control
+      set_active:
+        stateMutations:
+        - path: vm.controls.controllers.scratch-a.active
+          operation: toggle
+      apply_control:
+        audio:
+          op: scratchControl
+          channel: deck_a
+          controllerId: scratch-a
+          settingsPath: presets/scratch/core-v1.json
+          timelineId: "{{ @vm.controls.controllers.scratch-a.timelineId }}"
+  - id: scratch-label
+    context: canvas
+    type: text
+    position:
+      x: 934
+      y: 320
+    size:
+      width: 232
+      height: 28
+    properties:
+      text: "{{ (@vm.controls.controllers.scratch-a.active ?? false) ? 'SCRATCH ON'
+        : 'SCRATCH OFF' }}"
+    style:
+      fillStyle: "#dbeafe"
+      fontSize: 24
+      fontWeight: bold
+      textAlign: center
+  - id: timeline-panel
+    context: canvas
+    type: rectangle
+    position:
+      x: 40
+      y: 420
+    size:
+      width: 1200
+      height: 100
+    style:
+      fillStyle: "#0f172a"
+      strokeStyle: "#1e293b"
+      lineWidth: 2
+      borderRadius: 12
+  - id: timeline-label
+    context: canvas
+    type: text
+    position:
+      x: 100
+      y: 466
+    size:
+      width: 200
+      height: 28
+    properties:
+      text: 'PATTERN:'
+    style:
+      fillStyle: "#94a3b8"
+      fontSize: 20
+      fontWeight: bold
+  - id: current-timeline-text
+    context: canvas
+    type: text
+    position:
+      x: 640
+      y: 466
+    size:
+      width: 400
+      height: 28
+    properties:
+      text: "{{ @vm.controls.controllers.scratch-a.timelineId.toUpperCase() }}"
+    style:
+      fillStyle: "#38bdf8"
+      fontSize: 32
+      fontWeight: bold
+      textAlign: center
+  - id: next-timeline-btn
+    context: canvas
+    type: rectangle
+    position:
+      x: 1040
+      y: 430
+    size:
+      width: 160
+      height: 80
+    style:
+      fillStyle: "#1e293b"
+      strokeStyle: "#334155"
+      lineWidth: 2
+      borderRadius: 8
+    callbacks:
+      onPress: next_timeline
+    actions:
+      next_timeline:
+        sequence:
+        - increment_index
+        - set_timeline_id
+        - reapply_scratch
+      increment_index:
+        stateMutations:
+        - path: vm.controls.timelineIndex
+          operation: set
+          value: "{{ (@vm.controls.timelineIndex + 1) % 8 }}"
+      set_timeline_id:
+        stateMutations:
+        - path: vm.controls.controllers.scratch-a.timelineId
+          value: "{{ @vm.controls.timelines[@vm.controls.timelineIndex] }}"
+      reapply_scratch:
+        showWhen: "{{ @vm.controls.controllers.scratch-a.active }}"
+        audio:
+          op: scratchControl
+          channel: deck_a
+          controllerId: scratch-a
+          settingsPath: presets/scratch/core-v1.json
+          timelineId: "{{ @vm.controls.controllers.scratch-a.timelineId }}"
+  - id: next-btn-label
+    context: canvas
+    type: text
+    position:
+      x: 1120
+      y: 460
+    size:
+      width: 80
+      height: 24
+    properties:
+      text: NEXT
+    style:
+      fillStyle: "#f1f5f9"
+      fontSize: 18
+      fontWeight: bold
+      textAlign: center

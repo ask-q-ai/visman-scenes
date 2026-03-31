@@ -1,0 +1,16 @@
+{
+  "id": "flight-sim-city",
+  "name": "Flight Sim City",
+  "description": "Exported from embedded Flutter VisMan demo scene \"flight-sim-city\".",
+  "tags": [
+    "city",
+    "flight",
+    "sim"
+  ],
+  "source": "flutter-embedded-demo",
+  "generatedAt": "2026-02-23T08:11:45.557246Z",
+  "sceneFile": "scene.yaml",
+  "objectCount": 36,
+  "hasPhysics": true,
+  "has3D": true
+}

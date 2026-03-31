@@ -1,0 +1,16 @@
+{
+  "id": "mother-q-home",
+  "name": "Mother Q Home",
+  "description": "Exported from embedded Flutter VisMan demo scene \"mother-q-home\".",
+  "tags": [
+    "home",
+    "mother",
+    "q"
+  ],
+  "source": "flutter-embedded-demo",
+  "generatedAt": "2026-02-23T08:11:45.557246Z",
+  "sceneFile": "scene.yaml",
+  "objectCount": 4,
+  "hasPhysics": true,
+  "has3D": true
+}

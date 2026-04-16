@@ -1,5 +1,4 @@
 ---
-type: visualization
 viewport:
   fit: cover
 background:
@@ -44,7 +43,21 @@ lights:
     x: -22
     y: -10
     z: -20
-threeJsLayer:
+objects:
+- id: mother-minecraft-title
+  context: dom
+  type: div
+  position:
+    x: 24
+    y: 24
+  properties:
+    text: MOTHER // MINECRAFT Q
+  style:
+    color: "#f5f8ff"
+    fontSize: 28
+    fontWeight: '700'
+    fontFamily: monospace
+    textShadow: 0 0 14px rgba(138,190,255,0.8)
 - id: q-voxel-instanced
   context: threejs
   type: box
@@ -225,18 +238,3 @@ threeJsLayer:
         x: 0.01
         y: 0.01
         z: 0.01
-domLayer:
-- id: mother-minecraft-title
-  context: dom
-  type: div
-  position:
-    x: 24
-    y: 24
-  properties:
-    text: MOTHER // MINECRAFT Q
-  style:
-    color: "#f5f8ff"
-    fontSize: 28
-    fontWeight: '700'
-    fontFamily: monospace
-    textShadow: 0 0 14px rgba(138,190,255,0.8)

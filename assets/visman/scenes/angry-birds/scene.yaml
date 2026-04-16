@@ -25,7 +25,7 @@ initial_vm_state:
   pig1Alive: true
   pig2Alive: true
   pig3Alive: true
-canvasLayer:
+objects:
 - id: sky
   context: canvas
   type: rectangle
@@ -1280,7 +1280,6 @@ canvasLayer:
   actions:
     restart_game:
       restart: true
-domLayer:
 - id: ui-title
   context: dom
   type: div

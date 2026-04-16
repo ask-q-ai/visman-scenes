@@ -9,12 +9,6 @@ pulse:
   beatsPerBar: 4
   subdivisions: 16
   swing: 0
-vm_state:
-  phaseGate: 0
-  accentGate: 0
-  hueFlip: 0
-  slideOffset: 0
-  liftOffset: 0
 objects:
 - id: music-wall-cb-bg
   context: canvas
@@ -251,3 +245,9 @@ objects:
     color: rgba(232,254,255,0.84)
     fontSize: 12
     fontFamily: monospace
+initial_vm_state:
+  phaseGate: 0
+  accentGate: 0
+  hueFlip: 0
+  slideOffset: 0
+  liftOffset: 0

@@ -1,0 +1,104 @@
+---
+objects:
+- id: floor
+  context: canvas
+  type: rectangle
+  position:
+    x: 20
+    y: 310
+  size:
+    width: 600
+    height: 16
+  style:
+    fillStyle: "#1F2830"
+    strokeStyle: "#415261"
+    lineWidth: 1
+  physics:
+    bodyType: static
+    kinematic: true
+  collision:
+    collisionGroups:
+    - floor
+- id: left
+  context: canvas
+  type: circle
+  position:
+    x: 180
+    y: 110
+  size:
+    radius: 18
+  style:
+    fillStyle: "#52B3D9"
+    strokeStyle: "#1D6D95"
+    lineWidth: 2
+  physics:
+    bodyType: dynamic
+    kinematic: true
+    mass: 1.8
+    drag: 0.05
+  collision:
+    collisionGroups:
+    - link
+    collidesWith:
+    - floor
+- id: right
+  context: canvas
+  type: circle
+  position:
+    x: 280
+    y: 110
+  size:
+    radius: 18
+  style:
+    fillStyle: "#F28B54"
+    strokeStyle: "#A9522A"
+    lineWidth: 2
+  physics:
+    bodyType: dynamic
+    kinematic: true
+    mass: 1.8
+    drag: 0.05
+  collision:
+    collisionGroups:
+    - link
+    collidesWith:
+    - floor
+- id: link-guide
+  context: canvas
+  type: line
+  position:
+    x: 180
+    y: 110
+  properties:
+    x2: 280
+    y2: 110
+  style:
+    strokeStyle: "#E4EEF7"
+    lineWidth: 2
+- id: caption
+  context: dom
+  type: text
+  position:
+    x: 24
+    y: 20
+  size:
+    width: 320
+    height: 24
+  properties:
+    text: Distance holds the two anchors at a fixed rod length.
+  style:
+    color: "#F4F7FB"
+    fontSize: 18
+    fontWeight: '600'
+joints:
+- id: rod-link
+  type: distance
+  bodyA: left
+  bodyB: right
+  anchor:
+    x: 180
+    y: 110
+  targetAnchor:
+    x: 280
+    y: 110
+  length: 100

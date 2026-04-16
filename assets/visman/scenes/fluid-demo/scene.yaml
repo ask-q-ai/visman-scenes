@@ -116,7 +116,6 @@ objects:
     - balls
     collidesWith:
     - balls
-domLayer:
 - id: title
   context: dom
   type: div

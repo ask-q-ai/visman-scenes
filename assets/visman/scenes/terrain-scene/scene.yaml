@@ -19,19 +19,17 @@ camera:
   fov: 60
   enableControls: true
 lights:
-- id: terrain-ambient
-  type: ambient
+- type: ambient
   color: 16777215
   intensity: 1.0
-- id: terrain-directional
-  type: directional
+- type: directional
   color: 16777215
   intensity: 2.0
   position:
     x: 10
     y: 20
     z: 10
-threeJsLayer:
+objects:
 - id: procedural-terrain
   context: threejs
   type: terrain

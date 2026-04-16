@@ -4,7 +4,7 @@ initial_vm_state:
   gameOver: false
 pulse:
   bpm: 30
-canvasLayer:
+objects:
 - id: bg
   context: canvas
   type: rectangle
@@ -127,12 +127,12 @@ canvasLayer:
     stop_world:
       target: bird
       physics:
-        ay: 0
         vy: 0
         vx: 0
     hide_bird:
       transform:
         translate:
+          x: 0
           y: 1000
 - id: bird-eye
   context: canvas
@@ -148,8 +148,8 @@ canvasLayer:
     lineWidth: 1
 - id: spawner
   context: canvas
-  type: circle
-  visible: false
+  type: group
+  render: false
   position:
     x: 640
     y: 0
@@ -191,6 +191,7 @@ canvasLayer:
     s_top_80:
       spawn:
         offset:
+          x: 0
           y: 0.0
         template:
           type: rectangle
@@ -218,6 +219,7 @@ canvasLayer:
     s_bot_200:
       spawn:
         offset:
+          x: 0
           y: 200.0
         template:
           type: rectangle
@@ -245,6 +247,7 @@ canvasLayer:
     s_top_110:
       spawn:
         offset:
+          x: 0
           y: 0.0
         template:
           type: rectangle
@@ -272,6 +275,7 @@ canvasLayer:
     s_bot_230:
       spawn:
         offset:
+          x: 0
           y: 230.0
         template:
           type: rectangle
@@ -299,6 +303,7 @@ canvasLayer:
     s_top_140:
       spawn:
         offset:
+          x: 0
           y: 0.0
         template:
           type: rectangle
@@ -326,6 +331,7 @@ canvasLayer:
     s_bot_260:
       spawn:
         offset:
+          x: 0
           y: 260.0
         template:
           type: rectangle
@@ -353,6 +359,7 @@ canvasLayer:
     s_top_170:
       spawn:
         offset:
+          x: 0
           y: 0.0
         template:
           type: rectangle
@@ -380,6 +387,7 @@ canvasLayer:
     s_bot_290:
       spawn:
         offset:
+          x: 0
           y: 290.0
         template:
           type: rectangle
@@ -407,6 +415,7 @@ canvasLayer:
     s_top_200:
       spawn:
         offset:
+          x: 0
           y: 0.0
         template:
           type: rectangle
@@ -434,6 +443,7 @@ canvasLayer:
     s_bot_320:
       spawn:
         offset:
+          x: 0
           y: 320.0
         template:
           type: rectangle
@@ -623,7 +633,6 @@ canvasLayer:
             - path: vm.score
               operation: increment
               value: 1
-domLayer:
 - id: score-display
   context: dom
   type: div

@@ -1,5 +1,5 @@
 ---
-canvasLayer:
+objects:
 - id: pacman
   context: canvas
   type: arc

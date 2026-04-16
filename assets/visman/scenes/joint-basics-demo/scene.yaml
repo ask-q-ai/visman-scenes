@@ -1,0 +1,97 @@
+---
+objects:
+- id: bob
+  context: canvas
+  type: circle
+  position:
+    x: 160
+    y: 138
+  size:
+    radius: 18
+  style:
+    fillStyle: "#F3D266"
+    strokeStyle: "#AF8A1D"
+    lineWidth: 2
+  physics:
+    bodyType: dynamic
+    kinematic: true
+    mass: 1.6
+    drag: 0.02
+  collision:
+    collisionGroups:
+    - pendulum
+- id: rail-car
+  context: canvas
+  type: rectangle
+  position:
+    x: 360
+    y: 150
+  size:
+    width: 56
+    height: 24
+  style:
+    fillStyle: "#8E7CF0"
+    strokeStyle: "#5441B4"
+    lineWidth: 2
+  physics:
+    bodyType: dynamic
+    kinematic: true
+    mass: 1.2
+    drag: 0
+  collision:
+    collisionGroups:
+    - slider
+- id: rail-guide
+  context: canvas
+  type: line
+  position:
+    x: 360
+    y: 70
+  properties:
+    x2: 360
+    y2: 250
+  style:
+    strokeStyle: "#D5DAE4"
+    lineWidth: 2
+- id: caption
+  context: dom
+  type: text
+  position:
+    x: 24
+    y: 20
+  size:
+    width: 420
+    height: 24
+  properties:
+    text: Revolute gives a pendulum pivot. Prismatic keeps the car on one rail.
+  style:
+    color: "#F4F7FB"
+    fontSize: 18
+    fontWeight: '600'
+joints:
+- id: pendulum-hinge
+  type: revolute
+  bodyA: world
+  bodyB: bob
+  anchor:
+    x: 160
+    y: 70
+  enableLimit: true
+  lowerAngle: -1.0
+  upperAngle: 1.0
+- id: lift-rail
+  type: prismatic
+  bodyA: world
+  bodyB: rail-car
+  anchor:
+    x: 360
+    y: 150
+  axis:
+    x: 0
+    y: 1
+  enableLimit: true
+  lowerTranslation: -50
+  upperTranslation: 70
+  enableMotor: true
+  motorSpeed: 1.5
+  maxMotorForce: 80

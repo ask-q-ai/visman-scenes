@@ -1,5 +1,10 @@
 ---
-vm_state:
+viewport:
+  width: 640.0
+  height: 360.0
+  fit: contain
+  align: center
+initial_vm_state:
   crossfader: 0.0
   mixLabel: CENTER
   deckA:
@@ -31,12 +36,7 @@ vm_state:
     loopLabel: 'off'
     scratchHits: 0
   lastGesture: none
-viewport:
-  width: 640.0
-  height: 360.0
-  fit: contain
-  align: center
-canvasLayer:
+objects:
 - id: dj_bg
   context: canvas
   type: rectangle
@@ -3272,7 +3272,6 @@ canvasLayer:
     fillStyle: rgba(255,132,181,0.32)
     strokeStyle: "#ffc2dc"
     lineWidth: 1
-domLayer:
 - id: dj_title
   context: dom
   type: div

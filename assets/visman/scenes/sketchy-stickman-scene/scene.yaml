@@ -1,5 +1,5 @@
 ---
-canvasLayer:
+objects:
 - id: body-render
   context: canvas
   type: tracked-stickman

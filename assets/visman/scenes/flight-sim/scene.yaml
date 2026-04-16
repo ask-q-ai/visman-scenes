@@ -46,19 +46,42 @@ camera:
   fov: 75
   enableControls: false
 lights:
-- id: sun
-  type: directional
+- type: directional
   color: "#FFFFFF"
   intensity: 1.5
   position:
     x: 100
     y: 100
     z: 50
-- id: ambient
-  type: ambient
+- type: ambient
   color: "#FFFFFF"
   intensity: 0.5
-threeJsLayer:
+objects:
+- id: hud
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 15
+  properties:
+    text: SPD {{ @vm.speed }} | YAW {{ @vm.yaw }}
+  style:
+    color: "#00FF00"
+    fontSize: 16
+    fontFamily: monospace
+    fontWeight: bold
+- id: controls
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 330
+  properties:
+    text: ARROWS steer | W/S throttle
+  style:
+    color: rgba(255,255,255,0.6)
+    fontSize: 13
+    fontFamily: monospace
 - id: plane
   context: threejs
   type: box
@@ -155,29 +178,3 @@ threeJsLayer:
     onKeyUp:
       ArrowLeft: reset_roll
       ArrowRight: reset_roll
-domLayer:
-- id: hud
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 15
-  properties:
-    text: SPD {{ @vm.speed }} | YAW {{ @vm.yaw }}
-  style:
-    color: "#00FF00"
-    fontSize: 16
-    fontFamily: monospace
-    fontWeight: bold
-- id: controls
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 330
-  properties:
-    text: ARROWS steer | W/S throttle
-  style:
-    color: rgba(255,255,255,0.6)
-    fontSize: 13
-    fontFamily: monospace

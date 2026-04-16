@@ -4,7 +4,7 @@ pulse:
   beatsPerBar: 4
 effects:
   shader: crt
-canvasLayer:
+objects:
 - id: bg
   context: canvas
   type: rectangle
@@ -116,7 +116,6 @@ canvasLayer:
   style:
     strokeStyle: "#00FFFF"
     lineWidth: 1.5
-domLayer:
 - id: title
   context: dom
   type: div

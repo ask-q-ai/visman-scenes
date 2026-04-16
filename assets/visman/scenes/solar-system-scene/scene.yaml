@@ -30,7 +30,7 @@ lights:
     x: -15
     y: 10
     z: 10
-threeJsLayer:
+objects:
 - id: sun
   context: threejs
   type: sphere

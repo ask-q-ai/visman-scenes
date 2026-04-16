@@ -1,0 +1,6 @@
+{
+  "id": "q-audio-e2e",
+  "name": "Q Audio E2E",
+  "description": "Skill-pack scene that imports the q-audio surface component for end-to-end package validation.",
+  "tags": ["audio", "dj", "scratch", "sequencer", "e2e"]
+}

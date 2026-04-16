@@ -27,35 +27,80 @@ atmosphere:
   fogFar: 190
   exposure: 0.92
 lights:
-- id: ambient
-  type: ambient
+- type: ambient
   color: "#FFFFFF"
   intensity: 0.3
-- id: spot
-  type: directional
+- type: directional
   color: "#FFFFFF"
   intensity: 1.2
   position:
     x: 0
     y: 10
     z: 5
-- id: left-neon
-  type: point
+- type: point
   color: "#FF4974"
   intensity: 0.7
   position:
     x: -2.2
     y: 2.4
     z: -8
-- id: right-neon
-  type: point
+- type: point
   color: "#52A7FF"
   intensity: 0.7
   position:
     x: 2.2
     y: 2.4
     z: -8
-threeJsLayer:
+objects:
+- id: score-display
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 15
+  properties:
+    text: SCORE {{ @vm.score }}
+  style:
+    color: "#FFFFFF"
+    fontSize: 28
+    fontFamily: monospace
+    fontWeight: bold
+- id: combo-display
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 50
+  properties:
+    text: COMBO x{{ @vm.combo }}
+  style:
+    color: "#FFD700"
+    fontSize: 18
+    fontFamily: monospace
+- id: missed-display
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 74
+  properties:
+    text: MISSED {{ @vm.missed }}
+  style:
+    color: "#FF8A80"
+    fontSize: 16
+    fontFamily: monospace
+- id: controls
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 330
+  properties:
+    text: WASD left saber | ARROWS right saber | downbeat = doubles
+  style:
+    color: rgba(255,255,255,0.5)
+    fontSize: 13
+    fontFamily: monospace
 - id: runway
   context: threejs
   type: box
@@ -178,17 +223,21 @@ threeJsLayer:
       transform:
         translate:
           x: -0.1
+          y: 0
     swing_right:
       transform:
         translate:
           x: 0.1
+          y: 0
     swing_up:
       transform:
         translate:
+          x: 0
           y: 0.1
     swing_down:
       transform:
         translate:
+          x: 0
           y: -0.1
   callbacks:
     onKeyHeld:
@@ -259,17 +308,21 @@ threeJsLayer:
       transform:
         translate:
           x: -0.1
+          y: 0
     swing_right:
       transform:
         translate:
           x: 0.1
+          y: 0
     swing_up:
       transform:
         translate:
+          x: 0
           y: 0.1
     swing_down:
       transform:
         translate:
+          x: 0
           y: -0.1
   callbacks:
     onKeyHeld:
@@ -494,53 +547,3 @@ threeJsLayer:
   callbacks:
     onBeat: spawn_random
     onDownbeat: spawn_double_random
-domLayer:
-- id: score-display
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 15
-  properties:
-    text: SCORE {{ @vm.score }}
-  style:
-    color: "#FFFFFF"
-    fontSize: 28
-    fontFamily: monospace
-    fontWeight: bold
-- id: combo-display
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 50
-  properties:
-    text: COMBO x{{ @vm.combo }}
-  style:
-    color: "#FFD700"
-    fontSize: 18
-    fontFamily: monospace
-- id: missed-display
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 74
-  properties:
-    text: MISSED {{ @vm.missed }}
-  style:
-    color: "#FF8A80"
-    fontSize: 16
-    fontFamily: monospace
-- id: controls
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 330
-  properties:
-    text: WASD left saber | ARROWS right saber | downbeat = doubles
-  style:
-    color: rgba(255,255,255,0.5)
-    fontSize: 13
-    fontFamily: monospace

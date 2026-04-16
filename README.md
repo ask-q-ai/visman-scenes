@@ -9,11 +9,10 @@ repo.
 
 - `SKILL.md`: canonical package identity and asset declarations
 - `assets/visman/scenes/<scene-id>/scene.yaml`: canonical VisMan scene asset paths
-- `references/`: human-facing package docs
 
 ## Current Catalog
 
-The package currently includes the full scene catalog:
+The package currently includes the curated scene catalog:
 
 - `air-harp`
 - `angry-birds`
@@ -32,12 +31,15 @@ The package currently includes the full scene catalog:
 - `explosion-demo`
 - `firing-range-3d-scene`
 - `firing-range-scene`
+- `falling-ball-physics-demo`
 - `flappy-bird-scene`
 - `flight-sim`
-- `flight-sim-city`
 - `flight-sim-city-lite`
 - `fluid-demo`
 - `halo-galaxy-scene`
+- `joint-basics-demo`
+- `distance-link-demo`
+- `rigid-assembly-demo`
 - `mother-minecraft-q-home`
 - `mother-q-home`
 - `music-dance-grid-wall`
@@ -47,6 +49,7 @@ The package currently includes the full scene catalog:
 - `pinball-scene`
 - `pong-hand-tracking-scene`
 - `pong-scene`
+- `q-audio-e2e`
 - `scratch-cheat-mode-lab`
 - `sequencer-demo`
 - `sketchy-stickman-scene`
@@ -57,6 +60,9 @@ The package currently includes the full scene catalog:
 - `space-invaders-scene`
 - `synthwave-grid`
 - `terrain-scene`
+- `triangle-primitives-demo`
+- `triangle-seesaw-demo`
+- `unbalanced-lever-demo`
 - `virtual-drumkit`
 - `virtual-sticks-scene`
 - `wireframe-3d`

@@ -1,7 +1,7 @@
 ---
-name: Breakout
 objects:
 - id: ball
+  context: canvas
   type: circle
   position:
     x: 320
@@ -34,6 +34,7 @@ objects:
     - bricks
     - walls
 - id: paddle
+  context: canvas
   type: rectangle
   position:
     x: 270
@@ -58,16 +59,19 @@ objects:
       transform:
         translate:
           x: -10
+          y: 0
     move_right:
       transform:
         translate:
           x: 10
+          y: 0
   collision:
     collisionGroups:
     - paddle
     collidesWith:
     - ball
 - id: brick-{row}-{col}
+  context: canvas
   repeat:
     rows: 4
     cols: 10
@@ -112,6 +116,7 @@ objects:
     fontSize: 20
     fontWeight: bold
 - id: game-manager
+  context: canvas
   type: circle
   position:
     x: -100
@@ -133,6 +138,7 @@ objects:
         operation: set
         value: '{{ countTags("bricks") }}'
 - id: drain
+  context: canvas
   type: rectangle
   position:
     x: 0

@@ -1,5 +1,4 @@
 ---
-name: Pinball
 objects:
 - id: ball
   type: circle

@@ -25,7 +25,7 @@ initial_vm_state:
   tail10y: 180
 pulse:
   bpm: 360
-canvasLayer:
+objects:
 - id: arena-bg
   context: canvas
   type: rectangle
@@ -519,7 +519,6 @@ canvasLayer:
         position:
           x: 440
           y: 320
-domLayer:
 - id: snake-title
   context: dom
   type: div

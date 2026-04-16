@@ -1,0 +1,81 @@
+---
+viewport:
+  width: 900
+  height: 520
+  fit: contain
+  align: center
+
+objects:
+  - id: accent-bar
+    context: canvas
+    type: rectangle
+    position:
+      x: 40
+      y: 420
+    size:
+      width: 820
+      height: 22
+    style:
+      fillStyle: "#0F172A"
+      strokeStyle: "#1E293B"
+      lineWidth: 1
+
+  - id: warning-triangle
+    context: canvas
+    type: triangle
+    position:
+      x: 160
+      y: 170
+    size:
+      width: 120
+      height: 120
+    style:
+      fillStyle: "#F59E0B"
+      strokeStyle: "#B45309"
+      lineWidth: 3
+
+  - id: play-triangle
+    context: canvas
+    type: triangle
+    position:
+      x: 380
+      y: 170
+    size:
+      width: 140
+      height: 110
+    rotation:
+      z: 1.5708
+    style:
+      fillStyle: "#38BDF8"
+      strokeStyle: "#0369A1"
+      lineWidth: 3
+
+  - id: fulcrum-triangle
+    context: canvas
+    type: triangle
+    position:
+      x: 660
+      y: 310
+    size:
+      width: 120
+      height: 160
+    style:
+      fillStyle: "#475569"
+      strokeStyle: "#CBD5E1"
+      lineWidth: 3
+
+  - id: caption
+    context: dom
+    type: text
+    position:
+      x: 24
+      y: 20
+    size:
+      width: 760
+      height: 24
+    properties:
+      text: "Triangle primitive examples: upright sign, rotated play shape, and a large wedge fulcrum."
+    style:
+      color: "#E2E8F0"
+      fontSize: 18
+      fontWeight: "600"

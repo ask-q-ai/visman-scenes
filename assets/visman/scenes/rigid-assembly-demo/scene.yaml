@@ -1,0 +1,92 @@
+---
+objects:
+- id: floor
+  context: canvas
+  type: rectangle
+  position:
+    x: 40
+    y: 300
+  size:
+    width: 560
+    height: 20
+  style:
+    fillStyle: "#24313A"
+    strokeStyle: "#3C5563"
+    lineWidth: 1
+  physics:
+    bodyType: static
+    kinematic: true
+  collision:
+    collisionGroups:
+    - floor
+- id: handle
+  context: canvas
+  type: rectangle
+  position:
+    x: 170
+    y: 120
+  size:
+    width: 120
+    height: 14
+  style:
+    fillStyle: "#D88C3F"
+    strokeStyle: "#8A5423"
+    lineWidth: 2
+  physics:
+    bodyType: dynamic
+    kinematic: true
+    mass: 1.2
+    drag: 0.1
+    fixedRotation: false
+  collision:
+    collisionGroups:
+    - assembly
+    collidesWith:
+    - floor
+- id: head
+  context: canvas
+  type: rectangle
+  position:
+    x: 255
+    y: 104
+  size:
+    width: 34
+    height: 46
+  style:
+    fillStyle: "#A6B6C2"
+    strokeStyle: "#5C6A74"
+    lineWidth: 2
+  physics:
+    bodyType: dynamic
+    kinematic: true
+    mass: 3.4
+    drag: 0.1
+    fixedRotation: false
+  collision:
+    collisionGroups:
+    - assembly
+    collidesWith:
+    - floor
+- id: caption
+  context: dom
+  type: text
+  position:
+    x: 24
+    y: 20
+  size:
+    width: 300
+    height: 24
+  properties:
+    text: Weld keeps the handle and head locked as one rigid body.
+  style:
+    color: "#F4F7FB"
+    fontSize: 18
+    fontWeight: '600'
+joints:
+- id: hammer-head
+  type: weld
+  bodyA: handle
+  bodyB: head
+  anchor:
+    x: 238
+    y: 127

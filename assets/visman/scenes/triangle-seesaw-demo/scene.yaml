@@ -1,0 +1,139 @@
+---
+viewport:
+  width: 900
+  height: 600
+  fit: contain
+  align: center
+
+objects:
+  - id: fulcrum
+    context: canvas
+    type: triangle
+    position:
+      x: 410
+      y: 330
+    size:
+      width: 60
+      height: 120
+    style:
+      fillStyle: "#475569"
+      strokeStyle: "#CBD5E1"
+      lineWidth: 2
+    physics:
+      bodyType: static
+      kinematic: true
+
+  - id: board
+    context: canvas
+    type: rectangle
+    position:
+      x: 260
+      y: 320
+    size:
+      width: 360
+      height: 18
+    style:
+      fillStyle: "#38BDF8"
+      strokeStyle: "#0369A1"
+      lineWidth: 2
+    physics:
+      bodyType: dynamic
+      kinematic: true
+      mass: 2
+      ay: 900
+      drag: 0.02
+      fixedRotation: false
+
+  - id: left-person
+    context: canvas
+    type: circle
+    position:
+      x: 310
+      y: 290
+    size:
+      radius: 26
+    style:
+      fillStyle: "#22C55E"
+      strokeStyle: "#166534"
+      lineWidth: 2
+    physics:
+      bodyType: dynamic
+      kinematic: true
+      mass: 3.5
+      ay: 900
+      drag: 0.02
+      fixedRotation: false
+
+  - id: right-person
+    context: canvas
+    type: circle
+    position:
+      x: 540
+      y: 290
+    size:
+      radius: 34
+    style:
+      fillStyle: "#F97316"
+      strokeStyle: "#9A3412"
+      lineWidth: 2
+    physics:
+      bodyType: dynamic
+      kinematic: true
+      mass: 8
+      ay: 900
+      drag: 0.02
+      fixedRotation: false
+
+  - id: pivot-pin
+    context: canvas
+    type: circle
+    position:
+      x: 440
+      y: 329
+    size:
+      radius: 10
+    style:
+      fillStyle: "#F8FAFC"
+      strokeStyle: "#0F172A"
+      lineWidth: 2
+
+  - id: caption
+    context: dom
+    type: text
+    position:
+      x: 24
+      y: 20
+    size:
+      width: 760
+      height: 24
+    properties:
+      text: "See-saw test: the heavier rider on the right should drive the board clockwise."
+    style:
+      color: "#E2E8F0"
+      fontSize: 18
+      fontWeight: "600"
+
+joints:
+  - id: board-pivot
+    type: revolute
+    bodyA: world
+    bodyB: board
+    anchor:
+      x: 440
+      y: 329
+
+  - id: left-rider
+    type: weld
+    bodyA: board
+    bodyB: left-person
+    anchor:
+      x: 310
+      y: 320
+
+  - id: right-rider
+    type: weld
+    bodyA: board
+    bodyB: right-person
+    anchor:
+      x: 540
+      y: 320

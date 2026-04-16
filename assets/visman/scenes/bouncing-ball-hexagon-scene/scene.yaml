@@ -1,7 +1,7 @@
 ---
-vm_state:
+initial_vm_state:
   bounces: 0
-canvasLayer:
+objects:
 - id: hex-outer
   context: canvas
   type: polygon
@@ -253,7 +253,6 @@ canvasLayer:
     - ball
     collidesWith:
     - walls
-domLayer:
 - id: title
   context: dom
   type: div

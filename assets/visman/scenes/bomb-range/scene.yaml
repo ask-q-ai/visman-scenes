@@ -21,19 +21,103 @@ atmosphere:
   fogFar: 320
   exposure: 0.86
 lights:
-- id: ambient
-  type: ambient
+- type: ambient
   color: "#FFFFFF"
   intensity: 0.4
-- id: sun
-  type: directional
+- type: directional
   color: "#FFFFFF"
   intensity: 1.2
   position:
     x: 10
     y: 20
     z: 10
-threeJsLayer:
+objects:
+- id: title
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 15
+  properties:
+    text: BOMB RANGE
+  style:
+    color: "#FF4444"
+    fontSize: 28
+    fontFamily: monospace
+    fontWeight: bold
+- id: counter
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 50
+  properties:
+    text: 'DETONATED: {{ @vm.detonated }} / 4'
+  style:
+    color: "#FFAA00"
+    fontSize: 18
+    fontFamily: monospace
+- id: label-1
+  context: dom
+  type: div
+  position:
+    x: 30
+    y: 300
+  properties:
+    text: "[1] Pop"
+  style:
+    color: "#888888"
+    fontSize: 13
+    fontFamily: monospace
+- id: label-2
+  context: dom
+  type: div
+  position:
+    x: 170
+    y: 300
+  properties:
+    text: "[2] Flash Bang"
+  style:
+    color: "#888888"
+    fontSize: 13
+    fontFamily: monospace
+- id: label-3
+  context: dom
+  type: div
+  position:
+    x: 340
+    y: 300
+  properties:
+    text: "[3] Fireball"
+  style:
+    color: "#888888"
+    fontSize: 13
+    fontFamily: monospace
+- id: label-4
+  context: dom
+  type: div
+  position:
+    x: 490
+    y: 300
+  properties:
+    text: "[4] MEGA BLAST"
+  style:
+    color: "#FF4444"
+    fontSize: 13
+    fontFamily: monospace
+    fontWeight: bold
+- id: instructions
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 330
+  properties:
+    text: Press 1-4 to detonate
+  style:
+    color: rgba(255,255,255,0.5)
+    fontSize: 13
+    fontFamily: monospace
 - id: ground
   context: threejs
   type: box
@@ -614,90 +698,3 @@ threeJsLayer:
   callbacks:
     onKeyDown:
       '4': press
-domLayer:
-- id: title
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 15
-  properties:
-    text: BOMB RANGE
-  style:
-    color: "#FF4444"
-    fontSize: 28
-    fontFamily: monospace
-    fontWeight: bold
-- id: counter
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 50
-  properties:
-    text: 'DETONATED: {{ @vm.detonated }} / 4'
-  style:
-    color: "#FFAA00"
-    fontSize: 18
-    fontFamily: monospace
-- id: label-1
-  context: dom
-  type: div
-  position:
-    x: 30
-    y: 300
-  properties:
-    text: "[1] Pop"
-  style:
-    color: "#888888"
-    fontSize: 13
-    fontFamily: monospace
-- id: label-2
-  context: dom
-  type: div
-  position:
-    x: 170
-    y: 300
-  properties:
-    text: "[2] Flash Bang"
-  style:
-    color: "#888888"
-    fontSize: 13
-    fontFamily: monospace
-- id: label-3
-  context: dom
-  type: div
-  position:
-    x: 340
-    y: 300
-  properties:
-    text: "[3] Fireball"
-  style:
-    color: "#888888"
-    fontSize: 13
-    fontFamily: monospace
-- id: label-4
-  context: dom
-  type: div
-  position:
-    x: 490
-    y: 300
-  properties:
-    text: "[4] MEGA BLAST"
-  style:
-    color: "#FF4444"
-    fontSize: 13
-    fontFamily: monospace
-    fontWeight: bold
-- id: instructions
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 330
-  properties:
-    text: Press 1-4 to detonate
-  style:
-    color: rgba(255,255,255,0.5)
-    fontSize: 13
-    fontFamily: monospace

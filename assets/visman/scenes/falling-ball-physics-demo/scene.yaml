@@ -1,0 +1,60 @@
+---
+viewport:
+  width: 800
+  height: 600
+  fit: contain
+  align: center
+
+objects:
+  - id: floor
+    context: canvas
+    type: rectangle
+    position:
+      x: 40
+      y: 520
+    size:
+      width: 720
+      height: 24
+    style:
+      fillStyle: "#23303A"
+      strokeStyle: "#415261"
+      lineWidth: 1
+    physics:
+      kinematic: true
+      bodyType: static
+
+  - id: ball
+    context: canvas
+    type: circle
+    position:
+      x: 400
+      y: 140
+    size:
+      radius: 30
+    style:
+      fillStyle: "#F97316"
+      strokeStyle: "#9A3412"
+      lineWidth: 2
+    physics:
+      kinematic: true
+      bodyType: dynamic
+      ay: 750
+      bounce: 0.2
+      drag: 0
+      mass: 1.0
+
+  - id: caption
+    context: dom
+    type: text
+    position:
+      x: 24
+      y: 20
+    size:
+      width: 520
+      height: 24
+    properties:
+      text: Ball should fall under ay=750 and settle onto the floor.
+    style:
+      color: "#E2E8F0"
+      fontSize: 18
+      fontWeight: "600"

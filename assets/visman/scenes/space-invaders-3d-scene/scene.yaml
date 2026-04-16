@@ -31,7 +31,32 @@ lights:
     x: 12
     y: 24
     z: 16
-threeJsLayer:
+objects:
+- id: score
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 20
+  properties:
+    text: 'SCORE: {{ @vm.score }}'
+  style:
+    color: "#00FF00"
+    fontSize: 28
+    fontFamily: monospace
+    fontWeight: bold
+- id: instructions
+  context: dom
+  type: div
+  position:
+    x: 200
+    y: 330
+  properties:
+    text: "← → MOVE | SPACE SHOOT"
+  style:
+    color: "#888888"
+    fontSize: 14
+    fontFamily: monospace
 - id: player
   context: threejs
   type: box
@@ -151,29 +176,3 @@ threeJsLayer:
         operation: increment
         value: 10
       destroy: true
-domLayer:
-- id: score
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 20
-  properties:
-    text: 'SCORE: {{ @vm.score }}'
-  style:
-    color: "#00FF00"
-    fontSize: 28
-    fontFamily: monospace
-    fontWeight: bold
-- id: instructions
-  context: dom
-  type: div
-  position:
-    x: 200
-    y: 330
-  properties:
-    text: "← → MOVE | SPACE SHOOT"
-  style:
-    color: "#888888"
-    fontSize: 14
-    fontFamily: monospace

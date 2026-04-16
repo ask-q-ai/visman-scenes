@@ -29,7 +29,20 @@ lights:
     x: 8
     y: 14
     z: 12
-threeJsLayer:
+objects:
+- id: wire-title
+  context: dom
+  type: div
+  position:
+    x: 18
+    y: 14
+  properties:
+    text: 3D WIREFRAME DEMO
+  style:
+    color: "#E2E8F0"
+    fontSize: 20
+    fontFamily: monospace
+    fontWeight: bold
 - id: wire-grid-floor
   context: threejs
   type: box
@@ -98,17 +111,3 @@ threeJsLayer:
     color: "#F72585"
     wireframe: true
     usePbr: false
-domLayer:
-- id: wire-title
-  context: dom
-  type: div
-  position:
-    x: 18
-    y: 14
-  properties:
-    text: 3D WIREFRAME DEMO
-  style:
-    color: "#E2E8F0"
-    fontSize: 20
-    fontFamily: monospace
-    fontWeight: bold

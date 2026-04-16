@@ -1,5 +1,4 @@
 ---
-type: visualization
 background:
   skydome: true
   builtInTexture: stars
@@ -31,7 +30,7 @@ lights:
     x: 18
     y: 24
     z: 12
-threeJsLayer:
+objects:
 - id: sun
   context: threejs
   type: sphere

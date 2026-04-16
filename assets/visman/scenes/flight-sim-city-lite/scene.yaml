@@ -76,12 +76,10 @@ postProcessing:
   bloomEnabled: false
   filmEnabled: false
 lights:
-- id: city-ambient-lite
-  type: ambient
+- type: ambient
   color: "#F3F6FB"
   intensity: 0.8
-- id: sun-lite
-  type: directional
+- type: directional
   color: "#FFF7E6"
   intensity: 1.0
   position:
@@ -89,7 +87,32 @@ lights:
     y: 60
     z: 30
   castShadow: false
-threeJsLayer:
+objects:
+- id: hud-lite
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 15
+  properties:
+    text: CITY FLIGHT LITE  SPD {{ @vm.speed }}  YAW {{ @vm.yaw }}
+  style:
+    color: "#72E1FF"
+    fontSize: 16
+    fontFamily: monospace
+    fontWeight: bold
+- id: controls-lite
+  context: dom
+  type: div
+  position:
+    x: 20
+    y: 330
+  properties:
+    text: ARROWS steer | W/S throttle | C camera
+  style:
+    color: rgba(255,255,255,0.72)
+    fontSize: 13
+    fontFamily: monospace
 - id: city-foundation-lite
   context: threejs
   type: box
@@ -647,29 +670,3 @@ threeJsLayer:
       W: throttle_up
       S: throttle_down
       C: toggle_camera
-domLayer:
-- id: hud-lite
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 15
-  properties:
-    text: CITY FLIGHT LITE  SPD {{ @vm.speed }}  YAW {{ @vm.yaw }}
-  style:
-    color: "#72E1FF"
-    fontSize: 16
-    fontFamily: monospace
-    fontWeight: bold
-- id: controls-lite
-  context: dom
-  type: div
-  position:
-    x: 20
-    y: 330
-  properties:
-    text: ARROWS steer | W/S throttle | C camera
-  style:
-    color: rgba(255,255,255,0.72)
-    fontSize: 13
-    fontFamily: monospace

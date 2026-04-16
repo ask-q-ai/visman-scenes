@@ -1,10 +1,9 @@
 ---
-type: visualization
 pulse:
   bpm: 180
-vm_state:
+initial_vm_state:
   count: 0
-canvasLayer:
+objects:
 - id: spawner
   type: circle
   position:

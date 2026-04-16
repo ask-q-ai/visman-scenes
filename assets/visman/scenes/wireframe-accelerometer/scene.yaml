@@ -16,7 +16,7 @@ inputs:
       x: x
       y: y
       z: z
-canvasLayer:
+objects:
 - id: bg
   context: canvas
   type: rectangle

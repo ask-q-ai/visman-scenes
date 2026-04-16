@@ -1,7 +1,4 @@
 ---
-vm_state:
-  lastHit: None
-  hitCount: 0
 pulse:
   bpm: 120
   beatsPerBar: 4
@@ -84,7 +81,10 @@ inputs:
               actionName: seq_hat
       createdAtMs: 1700000000000
       updatedAtMs: 1700000000000
-canvasLayer:
+initial_vm_state:
+  lastHit: None
+  hitCount: 0
+objects:
 - id: pad_kick
   context: canvas
   type: circle

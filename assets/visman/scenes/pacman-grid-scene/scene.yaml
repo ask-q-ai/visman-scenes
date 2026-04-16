@@ -113,7 +113,6 @@ objects:
     fillStyle: "#F48FB1"
     strokeStyle: "#C2185B"
     lineWidth: 1
-domLayer:
 - id: score-label
   context: dom
   type: div

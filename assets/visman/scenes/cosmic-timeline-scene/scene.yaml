@@ -669,7 +669,6 @@ objects:
   style:
     strokeStyle: rgba(220,236,255,0.65)
     lineWidth: 2
-domLayer:
 - id: title
   context: dom
   type: div

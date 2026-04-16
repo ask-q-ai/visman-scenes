@@ -1,0 +1,111 @@
+---
+viewport:
+  width: 800
+  height: 600
+  fit: contain
+  align: center
+
+objects:
+  - id: pivot-post
+    context: canvas
+    type: rectangle
+    position:
+      x: 388
+      y: 170
+    size:
+      width: 24
+      height: 240
+    style:
+      fillStyle: "#334155"
+      strokeStyle: "#64748B"
+      lineWidth: 2
+    physics:
+      bodyType: static
+      kinematic: true
+
+  - id: lever
+    context: canvas
+    type: rectangle
+    position:
+      x: 400
+      y: 220
+    size:
+      width: 340
+      height: 16
+    style:
+      fillStyle: "#38BDF8"
+      strokeStyle: "#0369A1"
+      lineWidth: 2
+    physics:
+      bodyType: dynamic
+      kinematic: true
+      mass: 1.2
+      ay: 750
+      drag: 0.01
+      fixedRotation: false
+
+  - id: weight
+    context: canvas
+    type: circle
+    position:
+      x: 540
+      y: 220
+    size:
+      radius: 34
+    style:
+      fillStyle: "#F97316"
+      strokeStyle: "#9A3412"
+      lineWidth: 2
+    physics:
+      bodyType: dynamic
+      kinematic: true
+      mass: 8
+      ay: 750
+      drag: 0.01
+      fixedRotation: false
+
+  - id: pivot-pin
+    context: canvas
+    type: circle
+    position:
+      x: 400
+      y: 220
+    size:
+      radius: 10
+    style:
+      fillStyle: "#F8FAFC"
+      strokeStyle: "#0F172A"
+      lineWidth: 2
+
+  - id: caption
+    context: dom
+    type: text
+    position:
+      x: 24
+      y: 20
+    size:
+      width: 680
+      height: 24
+    properties:
+      text: "Unbalanced lever: the welded mass on the right should rotate the beam clockwise."
+    style:
+      color: "#E2E8F0"
+      fontSize: 18
+      fontWeight: "600"
+
+joints:
+  - id: lever-pivot
+    type: revolute
+    bodyA: world
+    bodyB: lever
+    anchor:
+      x: 400
+      y: 220
+
+  - id: lever-weight
+    type: weld
+    bodyA: lever
+    bodyB: weight
+    anchor:
+      x: 540
+      y: 220

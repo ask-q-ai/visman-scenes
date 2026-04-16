@@ -1,5 +1,5 @@
 ---
-vm_state:
+initial_vm_state:
   lastPluck: none
   harp:
     left:
@@ -12,7 +12,7 @@ vm_state:
       valueY: 0.5
       tilt: 0.0
       palmDown: 0.0
-canvasLayer:
+objects:
 - id: air_harp_bg
   context: canvas
   type: rectangle
@@ -882,7 +882,6 @@ canvasLayer:
       '#ff9f8a' : '#7a6059' }}"
     strokeStyle: "#ffffff"
     lineWidth: 1.5
-domLayer:
 - id: air_harp_title
   context: dom
   type: div

@@ -1,54 +1,108 @@
----
-type: visualization
-canvasLayer:
-- id: wall_left
-  type: rectangle
-  position:
-    x: 0
-    y: 0
-  size:
-    width: 10
-    height: 360
-  physics:
-    bodyType: static
-  collision:
-    collisionGroups:
-    - wall
-- id: wall_right
-  type: rectangle
-  position:
-    x: 630
-    y: 0
-  size:
-    width: 10
-    height: 360
-  physics:
-    bodyType: static
-  collision:
-    collisionGroups:
-    - wall
-- repeat:
-    count: 50
-  id: ball_{index}
-  type: circle
-  position:
-    x: 320
-    y: 180
-  size:
-    radius: 5
-  style:
-    fillStyle: hsl({{index * 7}}, 70%, 50%)
-  physics:
-    bodyType: dynamic
-    vx: "{{ (index % 10 - 5) * 40 }}"
-    vy: "{{ (index / 10 - 2.5) * 40 }}"
-    bounce: 1.0
-    bounded: true
-    substeps: 4
-    separationBias: 1.5
-  collision:
-    collisionGroups:
-    - balls
-    collidesWith:
-    - wall
-    - balls
+objects:
+  - id: scene-root
+    context: canvas
+    type: group
+    render: false
+    position:
+      x: 0
+      y: 0
+    children:
+      - id: wall-left
+        context: canvas
+        type: rectangle
+        position:
+          x: 0
+          y: 0
+        size:
+          width: 10
+          height: 360
+        physics:
+          bodyType: static
+        collision:
+          collisionGroups:
+            - wall
+
+      - id: wall-right
+        context: canvas
+        type: rectangle
+        position:
+          x: 630
+          y: 0
+        size:
+          width: 10
+          height: 360
+        physics:
+          bodyType: static
+        collision:
+          collisionGroups:
+            - wall
+
+      - id: wall-top
+        context: canvas
+        type: rectangle
+        position:
+          x: 0
+          y: 0
+        size:
+          width: 640
+          height: 10
+        physics:
+          bodyType: static
+        collision:
+          collisionGroups:
+            - wall
+
+      - id: wall-bottom
+        context: canvas
+        type: rectangle
+        position:
+          x: 0
+          y: 350
+        size:
+          width: 640
+          height: 10
+        physics:
+          bodyType: static
+        collision:
+          collisionGroups:
+            - wall
+
+      - id: ball-template
+        define: stress-ball
+        context: canvas
+        type: circle
+        render: false
+        position:
+          x: 0
+          y: 0
+        size:
+          radius: 5
+        style:
+          fillStyle: "#60A5FA"
+        physics:
+          bodyType: dynamic
+          vx: 30
+          vy: 20
+          bounce: 1.0
+          bounded: true
+          substeps: 4
+          separationBias: 1.5
+        collision:
+          collisionGroups:
+            - balls
+          collidesWith:
+            - wall
+            - balls
+
+      - id: ball-{row}-{col}
+        context: canvas
+        type: circle
+        from: stress-ball
+        repeat:
+          rows: 5
+          cols: 10
+        position:
+          x: "{{ 140 + col * 32 }}"
+          y: "{{ 60 + row * 32 }}"
+        style:
+          fillStyle: "{{ ['#38BDF8', '#818CF8', '#F472B6', '#F59E0B', '#34D399'][row % 5] }}"

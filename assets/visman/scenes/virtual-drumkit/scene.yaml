@@ -1,7 +1,7 @@
 ---
-vm_state:
+initial_vm_state:
   lastDrum: None
-canvasLayer:
+objects:
 - id: kick
   context: canvas
   type: circle
@@ -251,7 +251,6 @@ canvasLayer:
     fillStyle: rgba(255, 0, 0, 0.5)
     strokeStyle: "#ff0000"
     lineWidth: 2
-domLayer:
 - id: title
   context: dom
   type: div

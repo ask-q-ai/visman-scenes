@@ -1,5 +1,5 @@
 ---
-canvasLayer:
+objects:
 - id: ball
   context: canvas
   type: circle

@@ -48,7 +48,7 @@ lights:
     x: 5
     y: 8
     z: 6
-canvasLayer:
+objects:
 - id: skeleton
   context: canvas
   type: tracked-stickman
@@ -63,7 +63,21 @@ canvasLayer:
   style:
     strokeStyle: "#FFFFFF"
     lineWidth: 2
-threeJsLayer:
+- id: status
+  context: dom
+  type: div
+  position:
+    x: 24
+    y: 24
+  properties:
+    text: "{{ (((@hub.render.avatar.hands.left.joints.wrist.x ?? @hub.render.body.joints.left_wrist.x
+      ?? @hub.tracker.hands.left.position.x ?? 0.5) > -1.5) || ((@hub.render.avatar.hands.right.joints.wrist.x
+      ?? @hub.render.body.joints.right_wrist.x ?? @hub.tracker.hands.right.position.x
+      ?? 0.5) > -1.5)) ? 'Hand Mesh Overlay Active' : 'Waiting for hand tracking'
+      }}"
+  style:
+    color: "#FFFFFF"
+    fontSize: 16
 - id: hand-left-open
   context: threejs
   type: gltf
@@ -406,19 +420,3 @@ threeJsLayer:
     ?? 'open') == 'thumbs_up' }}"
   castShadow: true
   receiveShadow: true
-domLayer:
-- id: status
-  context: dom
-  type: div
-  position:
-    x: 24
-    y: 24
-  properties:
-    text: "{{ (((@hub.render.avatar.hands.left.joints.wrist.x ?? @hub.render.body.joints.left_wrist.x
-      ?? @hub.tracker.hands.left.position.x ?? 0.5) > -1.5) || ((@hub.render.avatar.hands.right.joints.wrist.x
-      ?? @hub.render.body.joints.right_wrist.x ?? @hub.tracker.hands.right.position.x
-      ?? 0.5) > -1.5)) ? 'Hand Mesh Overlay Active' : 'Waiting for hand tracking'
-      }}"
-  style:
-    color: "#FFFFFF"
-    fontSize: 16

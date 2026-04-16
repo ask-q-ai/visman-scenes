@@ -1,5 +1,4 @@
 ---
-type: visualization
 viewport:
   fit: cover
 background:
@@ -36,7 +35,7 @@ lights:
     x: 10
     y: 15
     z: 6
-threeJsLayer:
+objects:
 - id: anchor-hidden
   context: threejs
   type: sphere

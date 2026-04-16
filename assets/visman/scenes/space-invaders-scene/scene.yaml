@@ -1,7 +1,7 @@
 ---
-vm_state:
+initial_vm_state:
   score: 0
-canvasLayer:
+objects:
 - id: player
   context: canvas
   type: path
@@ -125,7 +125,6 @@ canvasLayer:
   actions:
     destroy_self:
       destroy: true
-domLayer:
 - id: score
   context: dom
   type: div

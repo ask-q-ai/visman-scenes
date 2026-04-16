@@ -1,5 +1,4 @@
 ---
-type: visualization
 viewport:
   fit: cover
 background:
@@ -44,7 +43,21 @@ lights:
     x: -30
     y: -12
     z: -22
-threeJsLayer:
+objects:
+- id: mother-home-title
+  context: dom
+  type: div
+  position:
+    x: 24
+    y: 24
+  properties:
+    text: MOTHER
+  style:
+    color: "#f5f8ff"
+    fontSize: 34
+    fontWeight: '700'
+    fontFamily: monospace
+    textShadow: 0 0 14px rgba(138,190,255,0.8)
 - id: q-ring-instanced
   context: threejs
   type: sphere
@@ -262,18 +275,3 @@ threeJsLayer:
           x: "{{ 0.01 + (row * 0.01) }}"
           y: "{{ 0.02 + (col * 0.005) }}"
           z: "{{ 0.006 + (row * 0.004) }}"
-domLayer:
-- id: mother-home-title
-  context: dom
-  type: div
-  position:
-    x: 24
-    y: 24
-  properties:
-    text: MOTHER
-  style:
-    color: "#f5f8ff"
-    fontSize: 34
-    fontWeight: '700'
-    fontFamily: monospace
-    textShadow: 0 0 14px rgba(138,190,255,0.8)

@@ -9,11 +9,6 @@ pulse:
   beatsPerBar: 4
   subdivisions: 16
   swing: 0
-vm_state:
-  tileBase: 32
-  tilePulse: 10
-  wallLift: 12
-  wallSlide: 5
 objects:
 - id: music-wall-bg
   context: canvas
@@ -180,3 +175,8 @@ objects:
     color: rgba(232,254,255,0.84)
     fontSize: 12
     fontFamily: monospace
+initial_vm_state:
+  tileBase: 32
+  tilePulse: 10
+  wallLift: 12
+  wallSlide: 5

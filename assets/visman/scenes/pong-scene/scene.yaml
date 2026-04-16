@@ -1,8 +1,8 @@
 ---
-vm_state:
+initial_vm_state:
   scoreLeft: 0
   scoreRight: 0
-canvasLayer:
+objects:
 - id: ball
   context: canvas
   type: circle
@@ -36,8 +36,8 @@ canvasLayer:
           x: 320
           y: 180
       velocity:
-        vx: 250
-        vy: 180
+        x: 250
+        y: 180
 - id: left-paddle
   context: canvas
   type: rectangle
@@ -59,10 +59,12 @@ canvasLayer:
     move_up:
       transform:
         translate:
+          x: 0
           y: -10
     move_down:
       transform:
         translate:
+          x: 0
           y: 10
   callbacks:
     onKeyHeld:
@@ -92,10 +94,12 @@ canvasLayer:
     move_up:
       transform:
         translate:
+          x: 0
           y: -10
     move_down:
       transform:
         translate:
+          x: 0
           y: 10
   callbacks:
     onKeyHeld:
@@ -156,7 +160,6 @@ canvasLayer:
       target: ball
       sequence:
       - reset
-domLayer:
 - id: title
   context: dom
   type: div

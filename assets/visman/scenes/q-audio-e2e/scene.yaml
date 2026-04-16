@@ -1,0 +1,402 @@
+---
+viewport:
+  width: 1360
+  height: 820
+  fit: contain
+  align: center
+pulse:
+  bpm: 124
+  beatsPerBar: 4
+  subdivisions: 16
+  swing: 0
+features_enabled:
+  audio:
+    enabled: true
+    audio_backend: soloud
+inputs:
+  controls:
+    enabled: true
+    deadzone: 0.02
+    directionDebounceMs: 12
+    cutThreshold: 0.05
+    smoothingAlpha: 0.25
+    quantize: 'off'
+  sequencer:
+    enabled: true
+    loopBars: 1
+    recordKey: r
+    playKey: p
+    stopKey: s
+    session:
+      id: q_audio_drums
+      version: 1
+      tempo:
+        bpm: 124.0
+        beatsPerBar: 4
+      transport:
+        mode: stopped
+        playheadBeat: 0.0
+        loopStartBeat: 0.0
+        loopEndBeat: 4.0
+        countInBeats: 0
+      trackOrder:
+      - drums
+      tracks:
+        drums:
+          id: drums
+          name: Drums
+          index: 0
+          armed: true
+          mute: false
+          solo: false
+          outputTarget:
+            targetType: visman_action
+            targetId:
+          defaultQuantize:
+            enabled: true
+            mode: record
+            grid: g1_16
+            strength: 1.0
+            swing: 0.0
+            windowBeats:
+          clipIds:
+          - drums-main
+          clips:
+            drums-main:
+              id: drums-main
+              trackId: drums
+              startBeat: 0.0
+              lengthBeats: 4.0
+              enabled: true
+              recordMode: overdub
+              quantizeOverride:
+              events: []
+          inputBindings:
+            key:f:
+              targetType: visman_action
+              objectId: pad-kick
+              actionName: trigger_kick
+            key:g:
+              targetType: visman_action
+              objectId: pad-snare
+              actionName: trigger_snare
+            key:h:
+              targetType: visman_action
+              objectId: pad-hat
+              actionName: trigger_hat
+            key:j:
+              targetType: visman_action
+              objectId: pad-clap
+              actionName: trigger_clap
+      createdAtMs: 1764556800000
+      updatedAtMs: 1764556800000
+resources:
+  byPath:
+    presets/scratch/core-v1.json:
+      kind: preset-pack
+      domain: audio
+      feature: scratch
+      timelines:
+      - id: baby
+        name: Baby
+        cycleMicros: 120000
+        loop: true
+        tracks:
+        - id: scratch-main
+          adapter: scratch
+          events:
+          - timeMicros: 0
+            values:
+              velocityNorm: 0.7
+              gate: 1
+          - timeMicros: 60000
+            values:
+              velocityNorm: -0.7
+              gate: 1
+      - id: chirp
+        name: Chirp
+        cycleMicros: 120000
+        loop: true
+        tracks:
+        - id: scratch-main
+          adapter: scratch
+          events:
+          - timeMicros: 0
+            values:
+              velocityNorm: 0.75
+              gate: 1
+          - timeMicros: 26000
+            values:
+              gate: 0
+          - timeMicros: 60000
+            values:
+              velocityNorm: -0.75
+              gate: 1
+          - timeMicros: 86000
+            values:
+              gate: 0
+      - id: transformer
+        name: Transformer
+        cycleMicros: 120000
+        loop: true
+        tracks:
+        - id: scratch-main
+          adapter: scratch
+          events:
+          - timeMicros: 0
+            values:
+              velocityNorm: 0.45
+              gate: 1
+          - timeMicros: 15000
+            values:
+              gate: 0
+          - timeMicros: 30000
+            values:
+              gate: 1
+          - timeMicros: 45000
+            values:
+              gate: 0
+          - timeMicros: 60000
+            values:
+              velocityNorm: -0.45
+              gate: 1
+          - timeMicros: 75000
+            values:
+              gate: 0
+          - timeMicros: 90000
+            values:
+              gate: 1
+          - timeMicros: 105000
+            values:
+              gate: 0
+vm_state:
+  mixCrossfader: 0.5
+  fx:
+    target: A
+    targetId: deck_a
+    processorId: fx_target_a
+    mode: OPEN
+  scratch:
+    target: A
+    patterns:
+    - baby
+    - chirp
+    - transformer
+  drum:
+    lastPad: none
+initial_vm_state:
+  controls:
+    controllers:
+      scratch-a:
+        active: false
+        settingsPath: presets/scratch/core-v1.json
+        timelineId: baby
+        timelineIndex: 0
+        deck:
+          channel: deck_a
+          cueBeat: 8
+      scratch-b:
+        active: false
+        settingsPath: presets/scratch/core-v1.json
+        timelineId: baby
+        timelineIndex: 0
+        deck:
+          channel: deck_b
+          cueBeat: 8
+  loom:
+    graphs:
+      main:
+        activeTarget: master
+        routes:
+          deck_a_to_master:
+            from: deck_a
+            to: master
+            enabled: true
+            weight: 1.0
+          deck_b_to_master:
+            from: deck_b
+            to: master
+            enabled: true
+            weight: 1.0
+        processors: {}
+        macros: {}
+        presets: {}
+        channels:
+          deck_a:
+            gain: 0.5
+          deck_b:
+            gain: 0.5
+          staged:
+            gain: 1.0
+          drum_kick:
+            gain: 1.0
+          drum_snare:
+            gain: 1.0
+          drum_hat:
+            gain: 1.0
+          drum_clap:
+            gain: 1.0
+          pad_hit: {}
+objects:
+  - id: audio_rig_root
+    context: canvas
+    type: group
+    render: false
+    position:
+      x: 0
+      y: 0
+    children:
+      - id: q_audio_bg
+        context: canvas
+        type: rectangle
+        position:
+          x: 0
+          y: 0
+        size:
+          width: 1360
+          height: 820
+        style:
+          fillStyle: "#09111d"
+      - id: q_audio_title
+        context: dom
+        type: div
+        position:
+          x: 38
+          y: 20
+        properties:
+          text: Q-AUDIO
+        style:
+          color: "#f3f8ff"
+          fontSize: 18
+          fontFamily: monospace
+          fontWeight: bold
+      - id: staged_selector
+        context: dom
+        type: viewer
+        position:
+          x: 130
+          y: 22
+        size:
+          width: 640
+          height: 72
+        properties:
+          viewer:
+            kind: app
+            renderType: track_source_selector
+            metadata:
+              channel: staged
+              autoPlay: false
+      - id: load_a
+        context: dom
+        type: div
+        position:
+          x: 792
+          y: 34
+        size:
+          width: 76
+          height: 32
+        properties:
+          text: LOAD A
+        style:
+          color: "#d8e7fb"
+          backgroundColor: "#294462"
+          fontSize: 12
+          fontFamily: monospace
+          textAlign: center
+          padding: 8
+          borderRadius: 10
+        callbacks:
+          onClick: dispatch
+        actions:
+          dispatch:
+            target: shared_audio_actions
+            sequence:
+            - load_a
+      - id: load_b
+        context: dom
+        type: div
+        position:
+          x: 884
+          y: 34
+        size:
+          width: 76
+          height: 32
+        properties:
+          text: LOAD B
+        style:
+          color: "#ffe4f2"
+          backgroundColor: "#5b3148"
+          fontSize: 12
+          fontFamily: monospace
+          textAlign: center
+          padding: 8
+          borderRadius: 10
+        callbacks:
+          onClick: dispatch
+        actions:
+          dispatch:
+            target: shared_audio_actions
+            sequence:
+            - load_b
+      - componentRef:
+          path: ../../../../../q-audio/components/dj_deck.yaml
+          name: deck
+        bindings:
+          deckId: deck_a
+          deckLabel: DECK A
+          channel: deck_a
+          panelX: 28
+          panelFill: "#111d2f"
+          accentStroke: "#3e74bd"
+          playX: 56
+          stopX: 196
+          playLabelX: 90
+          stopLabelX: 230
+          titleX: 50
+          timelineX: 54
+          spectrumX: 54
+          labelColor: "#7cb8ff"
+          spectrumAccent: "#58b4ff"
+          actionTargetId: shared_audio_actions
+          playAction: play_a
+          stopAction: stop_a
+      - componentRef:
+          path: ../../../../../q-audio/components/dj_deck.yaml
+          name: deck
+        bindings:
+          deckId: deck_b
+          deckLabel: DECK B
+          channel: deck_b
+          panelX: 864
+          panelFill: "#23142a"
+          accentStroke: "#c56caa"
+          playX: 892
+          stopX: 1032
+          playLabelX: 926
+          stopLabelX: 1066
+          titleX: 886
+          timelineX: 890
+          spectrumX: 890
+          labelColor: "#ff9ccc"
+          spectrumAccent: "#ff84c1"
+          actionTargetId: shared_audio_actions
+          playAction: play_b
+          stopAction: stop_b
+      - componentRef:
+          path: ../../../../../q-audio/components/mix_fx_panel.yaml
+          name: mixer
+        bindings:
+          actionTargetId: shared_audio_actions
+      - componentRef:
+          path: ../../../../../q-audio/components/scratch_panel.yaml
+          name: scratch_panel
+        bindings:
+          actionTargetId: shared_audio_actions
+      - componentRef:
+          path: ../../../../../q-audio/components/drum_pad.yaml
+          name: drum_pad
+      - componentRef:
+          path: ../../../../../q-audio/components/transport_actions.yaml
+          name: transport_actions
+        bindings:
+          actionTargetId: shared_audio_actions
